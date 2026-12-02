@@ -174,9 +174,9 @@
       --pw: 210mm; --margin: 15mm; --fs: 10.5pt;
       --font: Arial, Helvetica, "Liberation Sans", sans-serif;
       position: relative; width: var(--pw); padding: var(--margin);
-      background: #fff; color: #111; box-shadow: 0 4px 24px rgb(0 0 0 / .18);
+      background: #fff; color: #222; box-shadow: 0 4px 24px rgb(0 0 0 / .18);
       font-family: var(--font); font-size: var(--fs); line-height: 1.35;
-      transform-origin: top left; color-scheme: light;
+      transform-origin: top left; color-scheme: light; -webkit-font-smoothing: auto;
     }
     .r-body { display: flow-root; }
     .r-empty { margin: 40mm 0 0; color: #8a96a1; font-family: var(--sans); font-size: 14px; text-align: center; }
@@ -418,7 +418,7 @@
         awards: '',
         languages: '',
         layout: { order: Object.keys(SECTIONS), hidden: [], titles: {}, place: { ...DEFAULT_PLACE } },
-        settings: { template: 'two', accent: 'blue', font: 'arial', size: 'normal', paper: 'a4', margin: '15' },
+        settings: { template: 'two', accent: 'blue', font: 'calibri', size: 'normal', paper: 'a4', margin: '15' },
       });
 
       // Rajat's own resume doubles as the example every first-time visitor sees.
