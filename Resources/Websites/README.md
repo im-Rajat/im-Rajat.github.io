@@ -49,7 +49,7 @@
 - Useful Git Repositories    →    <https://github.com/im-Rajat?tab=stars>
 - You can access all Medium articles for free    -    <https://freedium-mirror.cfd/>
 - OSINT4ALL: Curated masterboard and toolkit for Open Source Intelligence    -    <https://start.me/p/L1rEYQ/osint4all>
-- Resume Template    -    <https://atsresume.vercel.app/>
+- Resume Template    -    <https://im-rajat.github.io/Resume/>
 - CheatSheets: Quick Reference Cheat Sheets    -    <https://cheatsheets.zip/>
 - Learn algorithms and data structures visually    -    <https://algomaster.io/>
 - SWE180: DSA, CS fundamentals, system design, projects, resume    -    <https://www.swe180.com/>
@@ -83,6 +83,7 @@
 <hr>
 
 ### Softwares :
+- Open Source Tools. No Signups. Right in our browser    -    <https://nosignups.net/>
 - FileCR: Download software/apps    -    <https://filecr.com>
 - Google index search: Provide Links    -    <https://lumpysoft.com>
 - Find serial numbers    -    <https://smartserials.com>
