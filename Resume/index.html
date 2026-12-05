@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resume Builder · Rajat Kumar</title>
-  <meta name="description" content="Free ATS-friendly resume builder. Fill in the form, watch the live preview, and save it as a PDF. Your data stays in your browser.">
+  <meta name="description" content="Free ATS-friendly resume builder. Fill in the form, watch the live preview, and save it as a PDF or Word file. Your data stays in your browser.">
   <script>try { const t = localStorage.getItem('resume-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
   <style id="page-rule"></style>
   <style>
@@ -132,6 +132,7 @@
       background: var(--bg); color: var(--text); font-size: 14px;
     }
     .sec-row select { flex: none; width: 118px; padding: 8px 6px; }
+    .sec-row input[type="text"] { min-width: 0; }
     .field textarea { min-height: 60px; resize: vertical; line-height: 1.45; }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     input::placeholder, textarea::placeholder { color: var(--muted); opacity: .6; }
@@ -172,7 +173,7 @@
     .stage { margin: 0 auto; }
     .paper {
       --pw: 210mm; --margin: 15mm; --fs: 10.5pt;
-      --font: Arial, Helvetica, "Liberation Sans", sans-serif;
+      --font: Calibri, Carlito, "Segoe UI", Arial, sans-serif;
       position: relative; width: var(--pw); padding: var(--margin);
       background: #fff; color: #111; box-shadow: 0 4px 24px rgb(0 0 0 / .18);
       font-family: var(--font); font-size: var(--fs); line-height: 1.35;
@@ -191,7 +192,9 @@
       font-size: 1.08em; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
       break-after: avoid;
     }
-    .r-entry { break-inside: avoid; }
+    /* Long entries may continue on the next page, but a title line never ends a page and a bullet is never split. */
+    .r-entry > .r-row { break-after: avoid; }
+    .r-entry li, .r-side .r-entry { break-inside: avoid; }
     .r-entry + .r-entry { margin-top: .7em; }
     .r-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .r-left { min-width: 0; overflow-wrap: anywhere; }
@@ -207,12 +210,14 @@
     /* Two-column template: full-width header, main column + side column, then optional full-width pages */
     .t-two .r-head { padding-bottom: .7em; border-bottom: 1px solid #d5dbe1; text-align: center; }
     .t-two .r-name { letter-spacing: .02em; text-transform: uppercase; }
-    .r-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: .25em 1.1em; margin: .5em 0 0; font-size: .92em; }
+    .r-icons { display: flex; flex-wrap: wrap; justify-content: center; gap: .25em .9em; margin: .5em 0 0; font-size: .92em; }
     .r-icons > span { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
     .r-icons svg { flex: none; width: 1.05em; height: 1.05em; color: var(--accent); }
-    .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) 34%; gap: 0 7mm; }
+    .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 0 6mm; }
+    .r-top > .r-section:first-child { margin-top: .95em; }
     .t-two .r-section { margin-top: .95em; }
     .t-two .r-section h3 { margin-bottom: .4em; border-bottom-color: #d5dbe1; letter-spacing: .04em; }
+    .r-side { font-size: .95em; } /* a touch smaller, so skill lists wrap less in the narrow column */
     .r-side .r-entry + .r-entry, .r-side .r-skill + .r-skill { margin-top: .55em; }
     .r-side .r-list { padding-left: 1.1em; }
     .r-after:not(:first-child) { break-before: page; }
@@ -271,7 +276,8 @@
         <button id="clear" class="btn" type="button" data-icon="trash" title="Empty every field"><span class="lbl">Clear</span></button>
         <button id="import" class="btn" type="button" data-icon="upload" title="Load a resume JSON file (this site's format or JSON Resume)"><span class="lbl">Import</span></button>
         <button id="export" class="btn" type="button" data-icon="download" title="Save your data as a JSON file (Ctrl+S)"><span class="lbl">Export</span></button>
-        <button id="print" class="btn primary" type="button" data-icon="printer" title="Opens the print dialog: choose Save as PDF">Download PDF</button>
+        <button id="word" class="btn" type="button" data-icon="doc" title="Save as a Word document (.docx) in the design you picked"><span class="lbl">Word</span></button>
+        <button id="print" class="btn primary" type="button" data-icon="printer" title="Opens the print dialog: set Destination to Save as PDF (Microsoft Print to PDF drops the links)">Download PDF</button>
         <button id="theme" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
         </button>
@@ -310,11 +316,13 @@
         education: 'Education', certifications: 'Certifications', awards: 'Awards & Achievements', languages: 'Languages',
       };
       // Where each section sits in the two-column template; "page" sections start a new full-width page.
-      const PLACES = { main: ['Main column'], side: ['Side column'], page: ['Next page'] };
+      const PLACES = { top: ['Above columns'], main: ['Main column'], side: ['Side column'], page: ['Next page'] };
       const DEFAULT_PLACE = {
-        summary: 'main', experience: 'main', projects: 'page', skills: 'side',
+        summary: 'top', experience: 'main', projects: 'main', skills: 'side',
         education: 'side', certifications: 'side', awards: 'side', languages: 'side',
       };
+      // Skills sit right under the summary so a recruiter's first scan hits the keywords; experience follows.
+      const DEFAULT_ORDER = ['summary', 'skills', 'experience', 'projects', 'education', 'certifications', 'awards', 'languages'];
       const TEMPLATES = { two: ['Two columns'], classic: ['Single column'] };
       const ACCENTS = { blue: ['Blue', '#2e74b5'], teal: ['Teal', '#0f766e'], maroon: ['Maroon', '#9f1239'], black: ['Black', '#111111'] };
       const FONTS = {
@@ -339,7 +347,7 @@
             { key: 'end', label: 'End', ph: 'Present' },
             { key: 'location', label: 'Location', ph: 'Bengaluru, India · Remote', full: true },
             { key: 'description', label: 'Description (optional)', type: 'area', rows: 2, ph: 'One line about the team or product.' },
-            { key: 'highlights', label: 'Key achievements', type: 'area', rows: 5, ph: 'Cut API latency 40% by adding a Redis cache', hint: 'One per line. Each line becomes a bullet point.' },
+            { key: 'highlights', label: 'Key achievements', type: 'area', rows: 5, ph: 'Cut API latency 40% by adding a Redis cache', hint: 'One per line. Each line becomes a bullet point. Wrap words in **double asterisks** to make them bold.' },
           ],
         },
         projects: {
@@ -350,7 +358,7 @@
             { key: 'start', label: 'Start', ph: '2023' },
             { key: 'end', label: 'End', ph: 'Present' },
             { key: 'description', label: 'Description (optional)', type: 'area', rows: 2, ph: 'What it is, in one line.' },
-            { key: 'highlights', label: 'Key achievements', type: 'area', rows: 4, ph: 'Handles 5K writes/second on a single VM', hint: 'One per line. Each line becomes a bullet point.' },
+            { key: 'highlights', label: 'Key achievements', type: 'area', rows: 4, ph: 'Handles 5K writes/second on a single VM', hint: 'One per line. Each line becomes a bullet point. Wrap words in **double asterisks** to make them bold.' },
           ],
         },
         education: {
@@ -398,6 +406,7 @@
         upload: 'M12 15V4m-5 5 5-5 5 5M5 20h14',
         download: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
         printer: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',
+        doc: 'M14 3H6v18h12V7zM14 3v4h4M8 12l1.5 5 2.5-4 2.5 4 1.5-5',
         sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',
         // contact icons in the two-column header
         mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
@@ -417,8 +426,8 @@
         skills: [{ title: 'Technical Skills', items: '' }, { title: 'Soft Skills', items: '' }],
         awards: '',
         languages: '',
-        layout: { order: Object.keys(SECTIONS), hidden: [], titles: {}, place: { ...DEFAULT_PLACE } },
-        settings: { template: 'two', accent: 'blue', font: 'arial', size: 'normal', paper: 'a4', margin: '15' },
+        layout: { order: [...DEFAULT_ORDER], hidden: [], titles: {}, place: { ...DEFAULT_PLACE } },
+        settings: { template: 'two', accent: 'blue', font: 'calibri', size: 'normal', paper: 'a4', margin: '15' },
       });
 
       // Rajat's own resume doubles as the example every first-time visitor sees.
@@ -428,102 +437,59 @@
           phone: '+91-**********', location: '', website: 'im-rajat.github.io',
         },
         links: ['linkedin.com/in/imRajat', 'github.com/im-Rajat'],
-        summary: 'Staff Engineer with 7+ years of experience in C++, currently contributing to a real-time payment platform in the automobile domain. Drove its Windows-to-Linux migration (75% faster startup), moved its AWS services from public to private networking, and retired Jenkins for GitHub Actions. Earlier: firmware, IoT and backend projects in C, C++ and Python.',
+        summary: 'Staff Engineer with 7+ years in C++, Linux and AWS. For the past 4+ years, a core engineer on a real-time C++20 payment platform for auto dealers: led its Windows-to-Linux migration (75% faster startup), moved its AWS services to private networking across two regions, and replaced Jenkins with GitHub Actions. Started out in embedded C/C++ firmware and IoT on Linux, a grounding in memory, performance and low-level debugging.',
+        // Detail goes to the last four years; older work is condensed to its strongest lines. The full project list lives on LinkedIn.
         experience: [
           {
             role: 'Staff Engineer', company: 'Nagarro', start: 'May 2025', end: 'Present',
-            description: 'Contributing since Jun 2022 to a real-time C++ payment platform in the automobile domain: the software that calculates lease, finance and cash deals for auto dealers, applying taxes, lender rules, incentives and trade-ins.',
-            highlights: 'Took the Windows-to-Linux migration live in production: wrote the runbook the team followed and released with no pager incidents. Startup time fell from 20 min to 4 min (75%).\nMoved the platform\'s AWS services from public to private networking: evaluated ALB vs NLB, then rolled out private load balancers, VPC-bound traffic, security groups and Route 53 failover across two regions.\nRetired Jenkins: moved builds, releases, deploys and scheduled jobs to GitHub Actions and ECS Fargate.\nShare AWS, CI/CD and AI-assisted development practices with the team.',
+            description: 'Real-time C++20 payment platform in the automobile domain (since Jun 2022): prices lease, finance and cash deals for auto dealers, applying taxes, lender rules, incentives and trade-ins.',
+            highlights: 'Took the Windows-to-Linux migration live in production with a runbook the team followed and no pager incidents. Startup time fell from 20 min to 4 min (75%) and CPU spikes on restart went away.\nOwned the move of the platform\'s AWS services from public to private networking across two regions: evaluated ALB vs NLB, then rolled out private load balancers, VPC-bound traffic, security groups, Route 53 failover and Lambda health checks in Terraform.\nRetired Jenkins: moved builds, tagged releases and multi-region deploys to GitHub Actions, and scheduled jobs to ECS Fargate with EventBridge Scheduler.',
           },
           {
             role: 'Associate Staff Engineer', company: 'Nagarro', start: 'Oct 2023', end: 'Apr 2025',
-            highlights: 'Drove the Windows-to-Linux migration: ran the investigation and spikes, decoupled Windows dependencies to make the code base Linux-compatible, then removed Windows-only code and builds and moved to CMake presets and a shared Docker dev image.\nDelivered product features and enhancements on the payment platform across the full feature life cycle in agile/scrum.\nInvestigated and fixed product and production defects.\nImproved reliability: added graceful shutdown on signals, clang-format and static security scanning in CI, and ran a spike on adding a Redis cache.',
+            highlights: 'Drove the Windows-to-Linux migration from investigation and spikes onward: decoupled Windows dependencies, removed Windows-only code and builds, and moved to CMake presets and a shared Docker dev image.\nImproved reliability: graceful shutdown on signals, clang-format and Veracode static security scanning in CI, and a Redis cache.\nShipped features and fixed production defects on the platform across the full life cycle in agile/scrum.',
           },
           {
             role: 'Senior Engineer', company: 'Nagarro', start: 'Apr 2022', end: 'Sep 2023',
-            highlights: 'Healthcare device firmware: merged three firmware code bases into one built per variant with preprocessor flags, wrote HAL wrappers for each subsystem, made the application layer hardware-independent, and ported the firmware from STM32L1 to STM32L0.\nJoined the automotive C++ payment platform in June 2022: wrote features to requirement across the full life cycle in scrum.\nHandled PagerDuty and production issues, and improved existing code as part of continuous process improvement (CPI).',
+            highlights: 'Joined the payment platform in Jun 2022: built real-time tax calculations from city, county and state rules, and lender configurations per deal type for conditional incentives, trade-ins and down payments.\nCarried PagerDuty on-call for the platform, resolving production incidents and improving existing code through continuous process improvement (CPI).\nHealthcare device firmware: merged three firmware code bases into one built per variant with preprocessor flags, wrote HAL wrappers so the application layer is hardware-independent, and ported it from STM32L1 to STM32L0.',
           },
           {
-            role: 'Engineer', company: 'Nagarro', start: 'Oct 2020', end: 'Mar 2022',
-            highlights: 'Thermal scanning & mask detection (COVID): face and mask detection in Python/OpenCV, forehead-targeted thermal scanning and encrypted QR employee checks. Moved from Raspberry Pi to NVIDIA Jetson Nano for performance.\nRF traffic logging: wrote C/C++ in a smart-home controller to turn RF traffic logging on and off remotely and serve the logs over the network, replacing a standalone sniffer tool.\nVirtual consultation platform: built workflows, actions and transitions on a RESTful state-machine service for a multitenant IVR/WhatsApp health platform, plus Python scripts to provision and test every transition.',
-          },
-          {
-            role: 'Junior Engineer', company: 'Nagarro', start: 'Sep 2019', end: 'Sep 2020',
-            highlights: 'One of the founding developers of Nagarro\'s Embedded practice (Sigma – Practice ISV).\nRan BACnet servers in Docker containers on AWS EC2, created and terminated on demand, so physical hubs could be load-tested without hardware.\nAdded WritePropertyMultiple and Create/Delete Object services to the open-source BACnet stack.\nBuilt a cloud BACnet client that backs up a device\'s configuration to EC2 so it can be restored.\nBuilt a Modbus-to-BACnet bridge in C on Linux, and PC → Raspberry Pi → Arduino smart-home control over BACnet and Zigbee, debugging with Wireshark, GDB and tcpdump.',
+            role: 'Engineer', company: 'Nagarro', start: 'Sep 2019', end: 'Mar 2022',
+            description: 'Joined as Junior Engineer; one of the founding developers of Nagarro\'s Embedded practice. IoT, embedded and backend work in C, C++ and Python.',
+            highlights: 'Built a contactless office-entry system (COVID): face and mask detection in Python/OpenCV, forehead-targeted thermal scanning and encrypted QR checks; moved it from Raspberry Pi to NVIDIA Jetson Nano for performance.\nAdded remote RF traffic logging in C/C++ to a smart-home controller, replacing a standalone sniffer tool; built state-machine workflows and Python test scripts for a multitenant IVR/WhatsApp health platform.\nRan BACnet servers in Docker on AWS EC2 so hubs could be load-tested without hardware, added WritePropertyMultiple and Create/Delete Object services to the open-source BACnet stack, and built a Modbus-to-BACnet bridge in C on Linux.',
           },
         ],
         projects: [
           {
             name: 'rkformat (open source)', link: 'github.com/im-Rajat/rkformat', start: '2026', end: '',
             description: 'A file format that bundles a Markdown document and every image it references into one .rkf file you can just send someone.',
-            highlights: 'ZIP-based container that stores images as raw bytes, de-duplicated by SHA-256, with integrity checks and byte-identical output.\nPython library and rk CLI (pack, check, render, share and more), an installable offline web editor and a VS Code extension.\nHardened readers: path-traversal and zip-bomb limits, magic-byte type sniffing and allowlist HTML sanitizing.',
+            highlights: 'ZIP-based container with SHA-256 de-duplicated images, integrity checks and byte-identical output; hardened readers with path-traversal and zip-bomb limits and allowlist HTML sanitizing.\nPython library and rk CLI, an offline web editor and a VS Code extension, built with AI-assisted development, owning the design, code review and testing.',
           },
           {
-            name: 'Resume Builder (side project)', link: 'im-rajat.github.io/Resume', start: 'Oct 2026', end: 'Present',
-            description: 'A free, ATS-friendly resume builder that runs entirely in the browser.',
-            highlights: 'Live print-ready preview with two-column and single-column templates, PDF export, and JSON import/export including JSON Resume.\nNo server or sign-up: data stays in the browser\'s local storage.',
+            name: 'Resume Builder', link: 'im-rajat.github.io/Resume', start: 'Oct 2026', end: 'Present',
+            description: 'A free, ATS-friendly resume builder that runs entirely in the browser: live print-ready preview, PDF and Word export, JSON Resume import, and no server or sign-up. Built with AI-assisted development.',
           },
           {
             name: 'Personal Knowledge Base', link: 'im-rajat.github.io/Notes',
-            description: 'Public notes site built with MkDocs and GitHub Actions.',
-            highlights: 'Notes on C/C++, system design, operating systems, networks, DBMS and DevOps, with 40+ interactive explainers, a prompt library and a curated tools list.',
-          },
-          {
-            name: 'Unified Firmware Architecture', start: 'Dec 2021', end: 'May 2022',
-            highlights: 'Merged 3 firmware code bases of a handheld healthcare device into 1, building each variant with preprocessor flags.\nDeveloped and tested the HAL for several subsystems and ported the firmware from STM32L1 to STM32L0.',
-          },
-          {
-            name: 'Thermal Scanning & Mask Detection', start: 'Oct 2020', end: 'Feb 2021',
-            description: 'Contactless office entry solution for the post-COVID workplace.',
-            highlights: 'Scanned temperature with a thermal camera, detected face masks and verified employees with encrypted QR codes; moved from Raspberry Pi to NVIDIA Jetson Nano for performance.',
-          },
-          {
-            name: 'Virtual Consultation', start: 'Jul 2021', end: 'Sep 2021',
-            description: 'Multitenant system for virtual consultations with health providers over IVR and WhatsApp, for COVID, mental health and more.',
-            highlights: 'Built the workflow, actions and transitions on a RESTful state-machine service, plus Python scripts that provision workflows and test every state transition.',
-          },
-          {
-            name: 'RF Sniffer Functionality', start: 'Mar 2021', end: 'Jun 2021',
-            highlights: 'Added remote enable/disable of RF traffic logging to a smart-home controller, replacing the standalone RF sniffer tool, and served the captured logs over the network for root-cause analysis.',
-          },
-          {
-            name: 'BACnet Servers in Docker Containers on the Cloud', start: 'Jun 2020', end: 'Sep 2020',
-            highlights: 'Ran BACnet servers in Docker containers on AWS EC2, created and terminated on demand, so physical hubs can be load-tested without hardware.\nThe same BACnet client talks to both the cloud servers and physical BACnet servers.',
-          },
-          {
-            name: 'Open-Source BACnet Stack: New Services', start: 'Jul 2020', end: 'Aug 2020',
-            highlights: 'Added WritePropertyMultiple and Create/Delete Object services missing from the open-source BACnet Stack 0.8.6, by analyzing existing service packets in Wireshark and building the new ones from them.',
-          },
-          {
-            name: 'Modbus to BACnet Bridge', start: 'May 2020',
-            highlights: 'Bridged two industrial IoT protocols on Linux in C, mapping BACnet read/write services to Modbus coils and holding registers so data survives a BACnet server restart.',
-          },
-          {
-            name: 'Cloud Backup for BACnet Devices', start: 'Apr 2020',
-            highlights: 'Built a cloud-compatible BACnet client that writes a physical server\'s configuration to both the device and servers on AWS EC2, so the configuration can be restored if the device loses it.',
-          },
-          {
-            name: 'Raspberry Pi – BACnet – Arduino Communication', start: 'Feb 2020', end: 'Mar 2020',
-            highlights: 'Controlled lights and switches on an Arduino from a PC: the PC talks to a Raspberry Pi over BACnet on Wi-Fi, and the Pi talks to the Arduino over Zigbee.',
+            description: 'Public notes on C/C++, system design, operating systems, networks, DBMS and DevOps, with 40+ interactive explainers; built with MkDocs and GitHub Actions.',
           },
         ],
         education: [
           {
             school: 'Indraprastha Institute of Information Technology', location: 'Delhi', degree: 'B.Tech in Electronics and Communication Engineering',
             start: 'Aug 2015', end: 'May 2019',
-            details: 'Technical electives: Data Structures and Algorithms, Competitive Programming, Advanced Programming',
           },
         ],
         skills: [
           { title: 'Languages', items: 'C++ (11–20), C, Python, Java, Bash, SQL' },
-          { title: 'Cloud & DevOps', items: 'AWS (ECS Fargate, ALB, Route 53, Lambda, EventBridge, CloudWatch, IAM, S3, EC2), Terraform, Docker, GitHub Actions, Jenkins, Nginx' },
-          { title: 'Build & Tools', items: 'CMake, Ninja, Conan, Git, clang-format, GDB, Wireshark, VS Code' },
-          { title: 'Data & Observability', items: 'Oracle, Redis, SQLite, New Relic, Splunk, Veracode' },
-          { title: 'Embedded & IoT', items: 'STM32, HAL, Linux, Raspberry Pi, Jetson Nano, Arduino, BACnet, Modbus, Zigbee' },
-          { title: 'Practices', items: 'Agile/Scrum, on-call support, AI-assisted development (Claude Code)' },
+          { title: 'Cloud & DevOps', items: 'AWS (ECS Fargate, ALB, NLB, VPC, Route 53, Lambda, EventBridge, CloudWatch, IAM, S3, EC2), Terraform, Docker, GitHub Actions, Jenkins, Nginx' },
+          { title: 'Build & Tools', items: 'CMake, Ninja, Conan, Git, clang-format, Veracode, GDB, Wireshark, Postman, Visual Studio, VS Code' },
+          { title: 'Data & Observability', items: 'Oracle, Redis, SQLite, New Relic, Splunk' },
+          { title: 'Embedded & IoT', items: 'STM32, HAL, Linux, Raspberry Pi, Jetson Nano, BACnet, Modbus' },
+          { title: 'Practices', items: 'Microservices, Agile/Scrum, on-call (PagerDuty), AI-assisted development' },
         ],
         certifications: [],
-        awards: '"Brightest Mind" award, Nagarro Excellence Awards.\nEngineering Excellence Award for outstanding contribution to client delivery.\nFeatured three times on the Cheer Board for excellent performance.',
+        awards: '**Brightest Mind Award**, Nagarro Excellence Awards (2026).\n**Engineering Excellence Award** (2023) for client delivery.\nFeatured three times on the **Cheer Board for Excellent Performance**.',
         languages: '',
       };
 
@@ -561,10 +527,13 @@
       const pick = (src, keys) => Object.fromEntries(keys.map((k) => [k, str(src?.[k])]));
 
       // Coerces anything (saved state, an imported file) into the exact shape the app expects.
+      // Own keys only: `in` would also accept inherited names such as "constructor" from an imported file.
+      const has = (map, key) => Object.prototype.hasOwnProperty.call(map, key);
+
       function normalize(raw) {
         const out = blank();
         if (!raw || typeof raw !== 'object') return out;
-        if (raw.basics) raw = fromJsonResume(raw);
+        if (raw.basics) raw = { ...fromJsonResume(raw), layout: raw.layout, settings: raw.settings };
         out.personal = pick(raw.personal, Object.keys(out.personal));
         if (Array.isArray(raw.links)) out.links = raw.links.map((l) => (typeof l === 'object' ? str(l?.url) : str(l)));
         out.summary = str(raw.summary);
@@ -575,19 +544,19 @@
         }
         const layout = raw.layout || {};
         if (Array.isArray(layout.order)) {
-          const known = [...new Set(layout.order.filter((k) => k in SECTIONS))];
+          const known = [...new Set(layout.order.filter((k) => has(SECTIONS, k)))];
           out.layout.order = [...known, ...Object.keys(SECTIONS).filter((k) => !known.includes(k))];
         }
-        if (Array.isArray(layout.hidden)) out.layout.hidden = layout.hidden.filter((k) => k in SECTIONS);
+        if (Array.isArray(layout.hidden)) out.layout.hidden = layout.hidden.filter((k) => has(SECTIONS, k));
         for (const k of Object.keys(SECTIONS)) if (typeof layout.titles?.[k] === 'string') out.layout.titles[k] = layout.titles[k];
-        for (const k of Object.keys(SECTIONS)) if (layout.place?.[k] in PLACES) out.layout.place[k] = layout.place[k];
+        for (const k of Object.keys(SECTIONS)) if (has(PLACES, layout.place?.[k])) out.layout.place[k] = layout.place[k];
         const s = raw.settings || {};
-        if (s.template in TEMPLATES) out.settings.template = s.template;
-        if (s.accent in ACCENTS) out.settings.accent = s.accent;
-        if (s.font in FONTS) out.settings.font = s.font;
-        if (s.size in SIZES) out.settings.size = s.size;
-        if (s.paper in PAPERS) out.settings.paper = s.paper;
-        if (String(s.margin) in MARGINS) out.settings.margin = String(s.margin);
+        if (has(TEMPLATES, s.template)) out.settings.template = s.template;
+        if (has(ACCENTS, s.accent)) out.settings.accent = s.accent;
+        if (has(FONTS, s.font)) out.settings.font = s.font;
+        if (has(SIZES, s.size)) out.settings.size = s.size;
+        if (has(PAPERS, s.paper)) out.settings.paper = s.paper;
+        if (has(MARGINS, String(s.margin))) out.settings.margin = String(s.margin);
         return out;
       }
 
@@ -612,10 +581,10 @@
           projects: list(r.projects).map((p) => ({ name: p.name, link: p.url, ...span(p), description: p.description, highlights: p.highlights })),
           education: list(r.education).map((e) => ({
             school: e.institution, degree: [e.studyType, e.area].filter(Boolean).join(' in '), location: '', ...span(e),
-            details: [e.score && `Score: ${e.score}`, Array.isArray(e.courses) && e.courses.length && `Coursework: ${e.courses.join(', ')}`].filter(Boolean).join(' · '),
+            details: [e.score && `Score: ${e.score}`, Array.isArray(e.courses) && e.courses.length && `Coursework: ${e.courses.map(str).filter(Boolean).join(', ')}`].filter(Boolean).join(' · '),
           })),
-          skills: list(r.skills).map((s) => ({ title: s.name, items: Array.isArray(s.keywords) ? s.keywords.join(', ') : '' })),
-          languages: list(r.languages).map((l) => (l.fluency ? `${l.language} (${l.fluency})` : l.language)).filter(Boolean).join(', '),
+          skills: list(r.skills).map((s) => ({ title: s.name, items: Array.isArray(s.keywords) ? s.keywords.map(str).filter(Boolean).join(', ') : '' })),
+          languages: list(r.languages).filter((l) => l.language).map((l) => (l.fluency ? `${l.language} (${l.fluency})` : l.language)).join(', '),
           certifications: list(r.certificates).map((c) => ({ name: c.name, issuer: c.issuer, date: date(c.date), link: c.url })),
           awards: list(r.awards).map((a) => [a.title, a.awarder && `— ${a.awarder}`, a.date && `(${date(a.date)})`].filter(Boolean).join(' ')).join('\n'),
         };
@@ -720,9 +689,18 @@
         languages: () => card('languages', SECTIONS.languages,
           [field('languages', { label: 'Languages you speak', ph: 'English (fluent), Hindi (native)', hint: 'Separate with commas.', full: true })], hiddenTag('languages')),
         awards: () => card('awards', SECTIONS.awards,
-          [field('awards', { label: 'Awards and achievements', type: 'area', rows: 4, ph: 'Won the Engineering Excellence Award for client delivery', hint: 'One per line. Each line becomes a bullet point.' })], hiddenTag('awards')),
+          [field('awards', { label: 'Awards and achievements', type: 'area', rows: 4, ph: 'Won the Engineering Excellence Award for client delivery', hint: 'One per line. Each line becomes a bullet point. Wrap words in **double asterisks** to make them bold.' })], hiddenTag('awards')),
       };
       for (const key of Object.keys(LISTS)) FORMS[key] = () => listCard(key);
+
+      // Each section card opens with the heading it prints under, so renaming sits where people look for it.
+      function sectionCard(k) {
+        const node = FORMS[k]();
+        node.querySelector('.card-body').prepend(field(`layout.titles.${k}`, {
+          label: 'Section heading', ph: SECTIONS[k], full: true, hint: `Leave empty to print "${SECTIONS[k]}".`,
+        }));
+        return node;
+      }
 
       function personalCard() {
         const links = state.links.map((_, i) => h('div', { class: 'row' },
@@ -786,7 +764,8 @@
           tip('Keep standard headings.', 'Parsers look for Experience, Education and Skills. Rename sections sparingly.'),
           tip('Columns or not.', 'Two columns read fine in most modern ATS. For older portals, switch Design to "Single column" under Layout & style.'),
           tip('Aim for one page.', 'Two at most. The dashed red line in the preview marks where a new page starts.'),
-          tip('Save as PDF.', 'In the print dialog pick "Save as PDF" and turn off "Headers and footers". The PDF keeps real, selectable text.'),
+          tip('Save as PDF.', 'In the print dialog set Destination to "Save as PDF" and turn off "Headers and footers". The PDF keeps real, selectable text and clickable links; "Microsoft Print to PDF" drops the links.'),
+          tip('Need Word?', 'Some portals and recruiters ask for .docx. The Word button saves the same content in the design you picked; Single column is the safest for older ATS portals.'),
           tip('Back it up.', 'Your data is saved in this browser only. Export a JSON file to keep a copy or move to another device.'))]);
       }
 
@@ -795,7 +774,7 @@
           h('p', { class: 'lede' }, 'Fill in the sections and the preview updates as you type. When you are done, press ', h('b', {}, 'Download PDF'), '.'),
           layoutCard(),
           personalCard(),
-          ...state.layout.order.map((k) => FORMS[k]()),
+          ...state.layout.order.map(sectionCard),
           tipsCard());
       }
 
@@ -803,6 +782,8 @@
         const path = e.target.dataset.path;
         if (!path) return;
         setPath(path, e.target.value);
+        // A section heading can be edited in its card and under Layout & style; keep both boxes showing the same text.
+        for (const twin of editor.querySelectorAll(`[data-path="${path}"]`)) if (twin !== e.target) twin.value = e.target.value;
         if (path === 'settings.template') return update(() => {}, { focus: path }); // column pickers come and go
         const item = e.target.closest('.item');
         if (item) {
@@ -815,7 +796,10 @@
       // ---------- preview ----------
 
       const clean = (s) => s.trim();
-      const bullets = (text) => text.split('\n').map((l) => l.replace(/^\s*[-•*▪◦·]\s*/, '').trim()).filter(Boolean);
+      // A leading bullet character is dropped; - and * only when a space follows, so "-40% latency" and **bold** survive.
+      const bullets = (text) => text.split('\n').map((l) => l.replace(/^\s*(?:[•▪◦·]|[-*](?=\s))\s*/, '').trim()).filter(Boolean);
+      // **double asterisks** mark bold words, such as an award's name; the asterisks never print.
+      const rich = (t) => t.split(/\*\*(.+?)\*\*/).map((part, k) => (k % 2 ? h('strong', {}, part) : part));
       const csv = (text) => text.split(/[,\n]/).map(clean).filter(Boolean).join(', ');
       const filled = (o) => Object.values(o).some((v) => v.trim());
       const range = (a, b) => [a, b].map(clean).filter(Boolean).join(' – ');
@@ -833,8 +817,8 @@
       function row(left, right) {
         return h('div', { class: 'r-row' }, h('div', { class: 'r-left' }, left), right && h('div', { class: 'r-right' }, right));
       }
-      const text = (t) => t.trim() && h('p', { class: 'r-text' }, t.trim());
-      const list = (t) => { const l = bullets(t); return l.length ? h('ul', { class: 'r-list' }, l.map((x) => h('li', {}, x))) : null; };
+      const text = (t) => t.trim() && h('p', { class: 'r-text' }, rich(t.trim()));
+      const list = (t) => { const l = bullets(t); return l.length ? h('ul', { class: 'r-list' }, l.map((x) => h('li', {}, rich(x)))) : null; };
 
       // Bold line over an italic line (e.g. Company / Location over Role / Dates); collapses to one line when half is missing.
       function twoLine(top, topRight, bottom, bottomRight) {
@@ -853,7 +837,7 @@
         experience: () => entries('experience', (e) => [
           twoLine(e.company, e.location, e.role, range(e.start, e.end)), text(e.description), list(e.highlights)]),
         projects: () => entries('projects', (p) => [
-          row([h('strong', {}, p.name.trim()), p.link.trim() && [' | ', link(p.link, pretty(p.link))]], range(p.start, p.end)),
+          row([h('strong', {}, p.name.trim()), p.link.trim() && [p.name.trim() && ' | ', link(p.link, pretty(p.link))]], range(p.start, p.end)),
           text(p.description), list(p.highlights)]),
         education: () => entries('education', (e) => [
           twoLine(e.school, e.location, e.degree, range(e.start, e.end)), text(e.details)]),
@@ -875,11 +859,11 @@
       const meta2 = (...bits) => { const t = bits.map(clean).filter(Boolean).join(' · '); return t && h('div', { class: 'r-meta' }, t); };
       const TWO = {
         experience: () => entries('experience', (e) => [
-          row([h('strong', {}, e.company.trim()), e.company.trim() && e.role.trim() && ', ', e.role.trim()], range(e.start, e.end)),
+          row([h('strong', {}, clean(e.company)), clean(e.company) && clean(e.role) && ', ', clean(e.role)], range(e.start, e.end)),
           meta2(e.location), text(e.description), list(e.highlights)]),
         education: () => entries('education', (e) => [
           h('div', {}, h('strong', {}, e.school.trim()), e.school.trim() && e.location.trim() && ', ', e.location.trim()),
-          e.degree.trim() && h('div', {}, e.degree.trim()),
+          e.degree.trim() && h('div', {}, rich(e.degree.trim())),
           meta2(range(e.start, e.end)), text(e.details)]),
         skills: () => {
           const groups = state.skills.filter((g) => csv(g.items));
@@ -938,8 +922,10 @@
         const parts = head.length ? [h('header', { class: 'r-head' }, head)] : [];
         let after = null;
         if (two) {
-          const main = sections('main'), side = sections('side'), rest = sections('page');
-          if (main.length || side.length) parts.push(h('div', { class: 'r-cols' }, h('div', { class: 'r-main' }, main), h('div', { class: 'r-side' }, side)));
+          const top = sections('top'), main = sections('main'), side = sections('side'), rest = sections('page');
+          if (top.length) parts.push(h('div', { class: 'r-top' }, top));
+          if (main.length && side.length) parts.push(h('div', { class: 'r-cols' }, h('div', { class: 'r-main' }, main), h('div', { class: 'r-side' }, side)));
+          else if (main.length || side.length) parts.push(h('div', { class: 'r-top' }, main.length ? main : side)); // one column has nothing: use the full width
           if (rest.length) parts.push(after = h('div', { class: 'r-after' }, rest));
         } else {
           parts.push(...sections());
@@ -947,8 +933,9 @@
 
         const body = h('div', { class: 'r-body' }, parts.length ? parts : h('p', { class: 'r-empty' }, 'Start typing on the left and your resume appears here.'));
         paper.replaceChildren(body);
+        oneLine(paper.querySelector('.r-icons'));
 
-        // Page-break guides. The browser also moves whole entries to the next page, so this is an estimate.
+        // Page-break guides. The browser also moves title lines and bullets to the next page, so this is an estimate.
         const margin = s.margin * MM, perPage = height * MM - 2 * margin;
         if (after && after.previousSibling) {
           // Print starts these sections on a fresh page; push them to the next page boundary here so the preview matches.
@@ -960,8 +947,17 @@
           paper.append(h('div', { class: 'guide', style: `top:${margin + k * perPage}px` }, h('span', {}, `Page ${k + 1}`)));
         }
         paper.style.minHeight = `${pages * height}mm`;
-        meta.textContent = `${PAPERS[s.paper][0]} · about ${pages} page${pages > 1 ? 's' : ''}`;
+        const pageInfo = `${PAPERS[s.paper][0]} · about ${pages} page${pages > 1 ? 's' : ''}`;
+        if (meta.textContent !== pageInfo) meta.textContent = pageInfo; // it is a live region: announce changes only
         fit();
+      }
+
+      // Shrink the contact row a little at a time until it fits on one line; past the floor it is allowed to wrap.
+      function oneLine(row) {
+        const items = row?.children;
+        if (!items?.length || !row.offsetWidth) return;
+        const wraps = () => items[items.length - 1].offsetTop > items[0].offsetTop + 1;
+        for (let em = 0.92; wraps() && em > 0.78; em -= 0.02) row.style.fontSize = `${(em - 0.02).toFixed(2)}em`;
       }
 
       // Scale the real-size page down to fit the pane; layout and print stay at true size.
@@ -973,7 +969,240 @@
         stage.style.width = `${paper.offsetWidth * scale}px`;
         stage.style.height = `${paper.offsetHeight * scale}px`;
       }
-      new ResizeObserver(fit).observe(pane);
+      // Re-render, not just rescale: page guides and the one-line contact row need a visible, measured preview.
+      new ResizeObserver(() => { if (state) renderPreview(); }).observe(pane);
+
+      // ---------- Word (.docx) ----------
+      // A real Office Open XML file, written here and zipped without compression: no library, nothing uploaded.
+
+      const CRC = Array.from({ length: 256 }, (_, n) => {
+        for (let k = 0; k < 8; k++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1;
+        return n >>> 0;
+      });
+      function crc32(bytes) {
+        let c = 0xffffffff;
+        for (const b of bytes) c = CRC[(c ^ b) & 0xff] ^ (c >>> 8);
+        return (c ^ 0xffffffff) >>> 0;
+      }
+
+      // files: [[path, text]] -> one ZIP archive (stored entries, UTF-8 names) as bytes.
+      function zip(files) {
+        const enc = new TextEncoder(), local = [], central = [];
+        let offset = 0;
+        for (const [path, text] of files) {
+          const name = enc.encode(path), data = enc.encode(text), crc = crc32(data);
+          const lh = new DataView(new ArrayBuffer(30));
+          lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+          lh.setUint16(12, 0x21, true); // 1 Jan 1980; the date is required but unused
+          lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+          lh.setUint16(26, name.length, true);
+          const ch = new DataView(new ArrayBuffer(46));
+          ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true);
+          ch.setUint16(14, 0x21, true);
+          ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true);
+          ch.setUint16(28, name.length, true); ch.setUint32(42, offset, true);
+          local.push(lh, name, data);
+          central.push(ch, name);
+          offset += 30 + name.length + data.length;
+        }
+        const size = central.reduce((n, part) => n + part.byteLength, 0);
+        const end = new DataView(new ArrayBuffer(22));
+        end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+        end.setUint32(12, size, true); end.setUint32(16, offset, true);
+        const out = new Uint8Array(offset + size + 22);
+        let at = 0;
+        for (const part of [...local, ...central, end]) {
+          out.set(new Uint8Array(part.buffer, part.byteOffset, part.byteLength), at);
+          at += part.byteLength;
+        }
+        return out;
+      }
+
+      // XML-safe text: escape markup and drop control characters XML forbids.
+      const xml = (s) => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, '')
+        .replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+
+      function buildDocx() {
+        const { personal: p, settings: s } = state;
+        const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+        const R = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+        const twip = (mm) => Math.round(mm * 1440 / 25.4);
+        const [, , wMm, hMm] = PAPERS[s.paper];
+        const margin = twip(+s.margin), textWidth = twip(wMm) - 2 * margin;
+        const base = parseFloat(SIZES[s.size][1]) * 2; // half-points, as Word counts font size
+        const sz = (em) => { const v = Math.round(base * em); return `<w:sz w:val="${v}"/><w:szCs w:val="${v}"/>`; };
+        const font = FONTS[s.font][0].split(' / ')[0];
+        const accent = ACCENTS[s.accent][1].slice(1);
+        // Word's "single" line is a different height per font; scale it so lines come out 1.35em, as in the preview.
+        const singleLine = { arial: 1.15, calibri: 1.22, georgia: 1.14, times: 1.15 }[s.font] || 1.15;
+        const lineSpacing = Math.round(240 * 1.35 / singleLine);
+
+        // Two-column design: a borderless two-cell table, so each column flows down its own side across pages like the preview.
+        const two = s.template === 'two';
+        const sideWidth = Math.round(textWidth * 0.30), gapWidth = twip(6), mainWidth = textWidth - sideWidth - gapWidth;
+        const rule = two ? 'D5DBE1' : '111111';
+        let tabAt = textWidth; // right-aligned dates sit at the edge of whichever column is being written
+        // "Keep with next" on a cell's first paragraph makes Word move the whole table row to the next page,
+        // so it is switched off there; later paragraphs keep it, so titles stay with their bullets.
+        let inSide = false;
+
+        const links = [];
+        const run = (t, { b, i, meta, em } = {}) => {
+          const pr = (b ? '<w:b/>' : '') + (i ? '<w:i/>' : '')
+            + (meta ? `<w:color w:val="5B6570"/>${sz(inSide ? 0.87 : 0.92)}` : em ? sz(em) : inSide ? sz(0.95) : '');
+          return String(t).split('\n').map((line, k) =>
+            `<w:r>${pr && `<w:rPr>${pr}</w:rPr>`}${k ? '<w:br/>' : ''}<w:t xml:space="preserve">${xml(line)}</w:t></w:r>`).join('');
+        };
+        const linkTo = (url, t) => { links.push(url); return `<w:hyperlink r:id="rLink${links.length}" w:history="1">${run(t)}</w:hyperlink>`; };
+        const hyper = (url, t) => (href(url) ? linkTo(href(url), t) : run(t));
+        const para = (style, inner, ppr = '') => {
+          const pr = (style ? `<w:pStyle w:val="${style}"/>` : '') + ppr
+            + (inSide && style === 'EntryTitle' ? '<w:spacing w:before="110"/>' : ''); // the side column's tighter rhythm
+          return `<w:p>${pr && `<w:pPr>${pr}</w:pPr>`}${inner}</w:p>`;
+        };
+        const tabbed = (style, left, right) => (right
+          ? para(style, `${left}<w:r><w:tab/></w:r>${run(right)}`, `<w:tabs><w:tab w:val="right" w:pos="${tabAt}"/></w:tabs>`)
+          : para(style, left));
+        const richRuns = (t) => t.split(/\*\*(.+?)\*\*/).map((part, k) => (part ? run(part, { b: k % 2 === 1 }) : '')).join('');
+        const textPara = (t) => (t.trim() ? para('', richRuns(t.trim())) : '');
+        const metaPara = (t) => (t.trim() ? para('', run(t.trim(), { meta: true })) : '');
+        const bulletParas = (t) => bullets(t).map((x) => para('ListBullet', richRuns(x))).join('');
+        const joined = (a, b) => run(clean(a), { b: true }) + (clean(a) && clean(b) ? run(', ') : '') + run(clean(b));
+        // Same arrangement as the single-column preview: bold line over an italic line.
+        function twoLine(top, topRight, bottom, bottomRight) {
+          [top, topRight, bottom, bottomRight] = [top, topRight, bottom, bottomRight].map(clean);
+          if (!top) return tabbed('EntryTitle', run(bottom, { b: true }), [topRight, bottomRight].filter(Boolean).join(' | '));
+          return tabbed('EntryTitle', run(top, { b: true }), topRight) + (bottom || bottomRight ? tabbed('EntrySub', run(bottom, { i: true }), bottomRight) : '');
+        }
+
+        const SECTION = {
+          summary: () => textPara(state.summary),
+          experience: () => state.experience.filter(filled).map((e) =>
+            twoLine(e.company, e.location, e.role, range(e.start, e.end)) + textPara(e.description) + bulletParas(e.highlights)).join(''),
+          projects: () => state.projects.filter(filled).map((x) =>
+            tabbed('EntryTitle', run(x.name.trim(), { b: true }) + (x.link.trim() ? (x.name.trim() ? run(' | ') : '') + hyper(x.link, pretty(x.link)) : ''), range(x.start, x.end))
+            + textPara(x.description) + bulletParas(x.highlights)).join(''),
+          education: () => state.education.filter(filled).map((e) =>
+            twoLine(e.school, e.location, e.degree, range(e.start, e.end)) + textPara(e.details)).join(''),
+          skills: () => state.skills.filter((g) => csv(g.items)).map((g) =>
+            para('', (g.title.trim() ? run(`${g.title.trim()}: `, { b: true }) : '') + run(csv(g.items)))).join(''),
+          certifications: () => state.certifications.filter(filled).map((c) => para('ListBullet',
+            (c.name.trim() ? (c.link.trim() ? hyper(c.link, c.name.trim()) : run(c.name.trim())) : '')
+            + (c.issuer.trim() ? run(` — ${c.issuer.trim()}`) : '') + (c.date.trim() ? run(` (${c.date.trim()})`) : ''))).join(''),
+          awards: () => bulletParas(state.awards),
+          languages: () => textPara(csv(state.languages)),
+        };
+        // Two-column variants, mirroring TWO in the preview.
+        const SECTION_TWO = {
+          experience: () => state.experience.filter(filled).map((e) =>
+            tabbed('EntryTitle', joined(e.company, e.role), range(e.start, e.end)) + metaPara(e.location) + textPara(e.description) + bulletParas(e.highlights)).join(''),
+          education: () => state.education.filter(filled).map((e) =>
+            para('EntryTitle', joined(e.school, e.location)) + textPara(e.degree) + metaPara(range(e.start, e.end)) + textPara(e.details)).join(''),
+          skills: () => state.skills.filter((g) => csv(g.items)).map((g) =>
+            (g.title.trim() ? para('EntryTitle', run(g.title.trim(), { b: true })) : '') + para('', run(csv(g.items)))).join(''),
+        };
+
+        // [key, content] for each visible section in `where` (main, side, page; none = all), in layout order.
+        const sections = (where) => state.layout.order
+          .filter((k) => !state.layout.hidden.includes(k) && (!where || state.layout.place[k] === where))
+          .map((k) => { const content = ((two && SECTION_TWO[k]) || SECTION[k])(); return content && [k, content]; })
+          .filter(Boolean);
+        const heading = (k, ppr) => para('Heading1', run(sectionTitle(k), { em: inSide && 1.08 * 0.95 }),
+          ppr + (inSide ? '<w:spacing w:before="180" w:after="70"/>' : '')); // side column: spacing scaled like its text
+        const block = (list, inCell) => list.map(([k, content], i) => heading(k, inCell && !i ? '<w:keepNext w:val="0"/>' : '') + content).join('');
+
+        const body = [];
+        if (p.name.trim()) body.push(para('Title', run(p.name.trim())));
+        if (p.title.trim()) body.push(para('Subtitle', run(p.title.trim())));
+        const email = p.email.trim() && (p.email.includes('@') ? linkTo(`mailto:${p.email.trim()}`, p.email.trim()) : run(p.email.trim()));
+        const phone = p.phone.trim() && run(p.phone.trim());
+        const contact = [
+          ...(two ? [phone, email] : [email, phone]), // same order as each design's preview
+          p.location.trim() && run(p.location.trim()),
+          p.website.trim() && hyper(p.website, pretty(p.website)),
+          ...state.links.filter(clean).map((u) => hyper(u, pretty(u))),
+        ].filter(Boolean);
+        if (contact.length) body.push(para('Contact', contact.join(run(two ? '   ' : ' | '))));
+
+        if (two) {
+          const top = block(sections('top')); // full width, above the table
+          if (top) body.push(top);
+          tabAt = mainWidth; let main = block(sections('main'), true);
+          tabAt = sideWidth; inSide = true; let side = block(sections('side'), true); inSide = false;
+          tabAt = textWidth;
+          if (!main !== !side) { body.push(block(sections(main ? 'main' : 'side'))); main = side = ''; } // one column has nothing: use the full width
+          const rest = sections('page');
+          if (main && side) {
+            const cell = (width, inner, mar = '') => `<w:tc><w:tcPr><w:tcW w:w="${width}" w:type="dxa"/>${mar}</w:tcPr>${inner || '<w:p/>'}</w:tc>`;
+            const none = ['top', 'left', 'bottom', 'right', 'insideH', 'insideV'].map((b) => `<w:${b} w:val="nil"/>`).join('');
+            body.push(`<w:tbl><w:tblPr><w:tblW w:w="${textWidth}" w:type="dxa"/><w:tblBorders>${none}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar></w:tblPr>`
+              + `<w:tblGrid><w:gridCol w:w="${mainWidth + gapWidth}"/><w:gridCol w:w="${sideWidth}"/></w:tblGrid>`
+              + `<w:tr>${cell(mainWidth + gapWidth, main, `<w:tcMar><w:right w:w="${gapWidth}" w:type="dxa"/></w:tcMar>`)}${cell(sideWidth, side)}</w:tr></w:tbl>`);
+          }
+          // "Next page" sections start a fresh full-width page, as they do in print.
+          body.push(rest.map(([k, content], i) => heading(k, i === 0 && body.length ? '<w:pageBreakBefore/>' : '') + content).join('')
+            || '<w:p><w:pPr><w:spacing w:before="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>'); // Word needs a paragraph after a table
+        } else {
+          body.push(block(sections()));
+        }
+
+        const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="${W}" xmlns:r="${R}"><w:body>${body.join('') || '<w:p/>'}<w:sectPr><w:pgSz w:w="${twip(wMm)}" w:h="${twip(hMm)}"/><w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+
+        const style = (id, name, ppr, rpr, extra = '') => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>${extra}<w:qFormat/>${ppr && `<w:pPr>${ppr}</w:pPr>`}${rpr && `<w:rPr>${rpr}</w:rPr>`}</w:style>`;
+        const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="${W}"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${font}" w:hAnsi="${font}" w:eastAsia="${font}" w:cs="${font}"/><w:color w:val="111111"/>${sz(1)}<w:lang w:val="en-US"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="${lineSpacing}" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>`
+          + '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
+          + style('Title', 'Title', '<w:jc w:val="center"/>', `<w:b/>${two ? '<w:caps/><w:spacing w:val="20"/>' : ''}${sz(2.1)}`)
+          + style('Subtitle', 'Subtitle', '<w:spacing w:before="40"/><w:jc w:val="center"/>', sz(1.12))
+          + style('Contact', 'Contact', two ? '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="8" w:color="D5DBE1"/></w:pBdr><w:spacing w:before="100" w:after="60"/><w:jc w:val="center"/>' : '<w:spacing w:before="80"/><w:jc w:val="center"/>', sz(two ? 0.92 : 0.95))
+          + style('Heading1', 'heading 1', `<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="${rule}"/></w:pBdr><w:spacing w:before="${two ? 220 : 240}" w:after="80"/><w:outlineLvl w:val="0"/>`,
+            `<w:b/><w:caps/><w:color w:val="${accent}"/><w:spacing w:val="10"/>${sz(1.08)}`, '<w:uiPriority w:val="9"/>')
+          + style('EntryTitle', 'Entry Title', '<w:keepNext/><w:spacing w:before="140"/>', '')
+          + style('EntrySub', 'Entry Subtitle', '<w:keepNext/>', '')
+          + style('ListBullet', 'List Bullet', '<w:keepLines/><w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:before="30"/><w:ind w:left="320" w:hanging="220"/>', '')
+          + '</w:styles>';
+
+        const numbering = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:numbering xmlns:w="${W}"><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="320" w:hanging="220"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`;
+
+        const REL = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+        const rels = (items) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${items.join('')}</Relationships>`;
+        const ct = 'application/vnd.openxmlformats-officedocument.wordprocessingml';
+        const name = p.name.trim();
+
+        return zip([
+          ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${ct}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${ct}.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${ct}.numbering+xml"/><Override PartName="/word/settings.xml" ContentType="${ct}.settings+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+          ['_rels/.rels', rels([
+            `<Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/>`,
+            '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'])],
+          ['docProps/core.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>${xml(name ? `${name} Resume` : 'Resume')}</dc:title><dc:creator>${xml(name)}</dc:creator></cp:coreProperties>`],
+          ['word/document.xml', docXml],
+          ['word/styles.xml', styles],
+          ['word/numbering.xml', numbering],
+          // Declares current Word (2013+) so the file does not open in Compatibility Mode.
+          ['word/settings.xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:settings xmlns:w="${W}"><w:compat><w:compatSetting w:name="compatibilityMode" w:uri="http://schemas.microsoft.com/office/word" w:val="15"/></w:compat></w:settings>`],
+          ['word/_rels/document.xml.rels', rels([
+            `<Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/>`,
+            `<Relationship Id="rId2" Type="${REL}/numbering" Target="numbering.xml"/>`,
+            `<Relationship Id="rId3" Type="${REL}/settings" Target="settings.xml"/>`,
+            ...links.map((u, i) => `<Relationship Id="rLink${i + 1}" Type="${REL}/hyperlink" Target="${xml(u)}" TargetMode="External"/>`)])],
+        ]);
+      }
+
+      function downloadDocx() {
+        save();
+        const name = state.personal.name.trim();
+        const blob = new Blob([buildDocx()], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+        const a = h('a', { href: URL.createObjectURL(blob), download: `${name ? `${name} Resume` : 'Resume'}.docx` });
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+        showToast('Saved Word document');
+      }
 
       // ---------- toolbar ----------
 
@@ -983,7 +1212,15 @@
         toastEl.replaceChildren(h('span', {}, message),
           action && h('button', { type: 'button', onclick: () => { hide(); onAction(); } }, action));
         toastEl.hidden = false;
-        showToast.timer = setTimeout(hide, action ? 7000 : 2500);
+        showToast.wait = action ? 7000 : 2500;
+        showToast.hide = hide;
+        showToast.timer = setTimeout(hide, showToast.wait);
+      }
+      // Hovering or focusing the toast (e.g. tabbing to Undo) keeps it open; it closes again shortly after.
+      toastEl.addEventListener('pointerenter', () => clearTimeout(showToast.timer));
+      toastEl.addEventListener('focusin', () => clearTimeout(showToast.timer));
+      for (const type of ['pointerleave', 'focusout']) {
+        toastEl.addEventListener(type, () => { clearTimeout(showToast.timer); showToast.timer = setTimeout(showToast.hide, 2500); });
       }
 
       function exportJson() {
@@ -1001,7 +1238,8 @@
           .then((raw) => {
             const data = JSON.parse(raw);
             if (!data || typeof data !== 'object' || Array.isArray(data) || !['personal', 'basics', 'experience', 'summary'].some((k) => k in data)) throw new Error('not a resume');
-            const next = normalize(data);
+            // A JSON Resume file carries no design, so keep the current one; this site's own export brings its own.
+            const next = normalize(data.basics ? { ...data, layout: state.layout, settings: state.settings } : data);
             update(() => { state = next; }, { undo: `Imported ${file.name}` });
           })
           .catch(() => showToast('That file isn’t a resume JSON (this site’s export or JSON Resume).'));
@@ -1015,6 +1253,7 @@
       fileInput.addEventListener('change', () => { if (fileInput.files[0]) importFile(fileInput.files[0]); fileInput.value = ''; });
       $('#export').addEventListener('click', exportJson);
       $('#print').addEventListener('click', () => print());
+      $('#word').addEventListener('click', downloadDocx);
 
       document.addEventListener('dragover', (e) => { if (e.dataTransfer.types.includes('Files')) e.preventDefault(); });
       document.addEventListener('drop', (e) => {
@@ -1029,12 +1268,18 @@
 
       // The PDF file name comes from the page title.
       let pageTitle = document.title;
+      let printedFromEditor = false;
       addEventListener('beforeprint', () => {
+        // On small screens the preview may be hidden behind the Edit tab; show it so the print layout can be measured.
+        if (!pane.offsetWidth) { printedFromEditor = true; app.dataset.view = 'preview'; }
         renderPreview();
         pageTitle = document.title;
         if (state.personal.name.trim()) document.title = `${state.personal.name.trim()} Resume`;
       });
-      addEventListener('afterprint', () => { document.title = pageTitle; });
+      addEventListener('afterprint', () => {
+        document.title = pageTitle;
+        if (printedFromEditor) { printedFromEditor = false; app.dataset.view = 'edit'; }
+      });
       addEventListener('pagehide', save);
 
       for (const tab of document.querySelectorAll('.tabs button')) {
@@ -1050,7 +1295,14 @@
         const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         root.dataset.theme = dark ? 'light' : 'dark';
         try { localStorage.setItem(THEME_KEY, root.dataset.theme); } catch {}
+        syncTheme();
       });
+      function syncTheme() {
+        const root = document.documentElement;
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        $('#theme').setAttribute('aria-pressed', String(dark));
+      }
+      syncTheme();
 
       state = load();
       renderForm();

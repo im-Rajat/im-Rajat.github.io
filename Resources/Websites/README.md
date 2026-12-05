@@ -84,6 +84,7 @@
 
 ### Softwares :
 - Open Source Tools. No Signups. Right in our browser    -    <https://nosignups.net/>
+- Everything you need. Right in your browser.    -    <https://jellykit.site/>
 - FileCR: Download software/apps    -    <https://filecr.com>
 - Google index search: Provide Links    -    <https://lumpysoft.com>
 - Find serial numbers    -    <https://smartserials.com>
