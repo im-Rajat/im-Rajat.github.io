@@ -21,6 +21,10 @@
       --accent-text: #ffffff;
       --accent-soft: #e3f4f8;
       --danger: #dc2626;
+      --warn: #b45309;
+      --warn-soft: #fdf3dc;
+      --ok: #047857;
+      --ok-soft: #dcf5ea;
       --desk: #e4e9ee;
       --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
       color-scheme: light;
@@ -40,6 +44,10 @@
         --accent-text: #0b1016;
         --accent-soft: #0e2a33;
         --danger: #f87171;
+        --warn: #fbbf24;
+        --warn-soft: #33270d;
+        --ok: #34d399;
+        --ok-soft: #0d2b20;
         --desk: #070b10;
         color-scheme: dark;
       }
@@ -58,6 +66,10 @@
       --accent-text: #0b1016;
       --accent-soft: #0e2a33;
       --danger: #f87171;
+      --warn: #fbbf24;
+      --warn-soft: #33270d;
+      --ok: #34d399;
+      --ok-soft: #0d2b20;
       --desk: #070b10;
       color-scheme: dark;
     }
@@ -98,6 +110,84 @@
       border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--muted); cursor: pointer;
     }
     .icon-btn:hover { color: var(--text); }
+
+    /* Versions: a pill next to the title opens a small menu */
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .ver { position: relative; min-width: 0; }
+    .ver-btn {
+      display: inline-flex; align-items: center; gap: 7px; max-width: 220px; height: 28px; padding: 0 11px;
+      border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text);
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .ver-btn:hover { border-color: var(--border-strong); }
+    .ver-btn::after {
+      content: ""; flex: none; width: 6px; height: 6px; margin-left: 1px;
+      border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-2px) rotate(45deg);
+    }
+    .ver-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ver-panel {
+      position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: 310px; max-width: calc(100vw - 32px); padding: 6px;
+      border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: 0 14px 36px rgb(0 0 0 / .2);
+    }
+    .ver-panel[hidden] { display: none; }
+    .ver-head { margin: 0; padding: 6px 8px 4px; color: var(--muted); font-size: 12px; font-weight: 650; }
+    .ver-list { display: flex; flex-direction: column; gap: 2px; max-height: 260px; overflow-y: auto; }
+    .ver-item {
+      display: flex; align-items: center; gap: 9px; width: 100%; padding: 8px; border: 0; border-radius: 8px;
+      background: none; color: var(--text); font-size: 14px; text-align: left; cursor: pointer;
+    }
+    .ver-item:hover { background: var(--surface-2); }
+    .ver-item[aria-current="true"] { background: var(--accent-soft); font-weight: 600; }
+    .ver-item .dot { flex: none; width: 9px; height: 9px; border: 2px solid var(--border-strong); border-radius: 50%; }
+    .ver-item[aria-current="true"] .dot { border-color: var(--accent); background: var(--accent); }
+    .ver-item .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ver-item .when { flex: none; margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 400; }
+    .ver-edit { margin-top: 6px; padding: 10px 8px 2px; border-top: 1px solid var(--border); }
+    .ver-edit label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 12px; }
+    .ver-edit input { padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); font-size: 14px; }
+    .ver-actions { display: flex; gap: 6px; margin-top: 10px; }
+    .ver-actions button {
+      flex: 1; height: 32px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px;
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .ver-actions button:hover { background: var(--surface-2); }
+    .ver-actions .danger:hover { border-color: var(--danger); color: var(--danger); }
+    .ver-actions button:disabled { opacity: .45; background: var(--surface); color: var(--text); border-color: var(--border); cursor: default; }
+    .ver-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 9px 8px 4px;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 12px;
+    }
+    .ver-foot button { padding: 0; border: 0; background: none; color: var(--accent); font-size: 12px; font-weight: 650; cursor: pointer; }
+    .ver-foot button:hover { text-decoration: underline; }
+
+    /* Job match: keyword chips under the pasted job post */
+    .match { display: flex; flex-direction: column; gap: 10px; }
+    .match[hidden] { display: none; }
+    .match-score { display: flex; align-items: baseline; gap: 8px; color: var(--muted); font-size: 13px; }
+    .match-score b { color: var(--text); font-size: 22px; line-height: 1; }
+    .meter { height: 6px; overflow: hidden; border-radius: 999px; background: var(--surface-2); }
+    .meter > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .25s; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+    .chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px; font-size: 13px; line-height: 1.4; }
+    .chip.miss { background: var(--warn-soft); }
+    .chip.hit { background: var(--ok-soft); }
+    .chip small { color: var(--muted); font-size: 11px; font-weight: 650; }
+    .match .sub { margin: 2px 0 -4px; }
+    .match .hint { line-height: 1.45; }
+
+    /* Writing tips under bullets: quiet, and only when there is something to say */
+    .lint {
+      grid-column: 1 / -1; padding: 8px 10px 8px 12px; border-left: 3px solid var(--warn); border-radius: 0 8px 8px 0;
+      background: var(--warn-soft); font-size: 12.5px; line-height: 1.45;
+    }
+    .lint[hidden] { display: none; }
+    .lint-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; font-weight: 650; }
+    .lint-head button { padding: 0; border: 0; background: none; color: var(--muted); font-size: 12px; cursor: pointer; }
+    .lint-head button:hover { color: var(--text); text-decoration: underline; }
+    .lint ul { margin: 0; padding-left: 16px; }
+    .lint li + li { margin-top: 3px; }
+    .toggle { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; color: var(--text); font-size: 14px; cursor: pointer; }
+    .toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
 
     .tabs { display: none; }
 
@@ -247,6 +337,11 @@
       .app[data-view="edit"] .preview, .app[data-view="preview"] .editor { display: none; }
     }
     @media (max-width: 600px) {
+      .ver-btn { max-width: 150px; }
+      /* the menu spans the screen under the top bar instead of hanging off the pill */
+      .bar { position: relative; }
+      .ver { position: static; }
+      .ver-panel { left: 12px; right: 12px; top: calc(100% - 4px); width: auto; max-width: none; }
       .btn:not(.primary) { width: 36px; padding: 0; }
       .btn:not(.primary) .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
       .grid { grid-template-columns: 1fr; }
@@ -269,12 +364,20 @@
     <header class="bar">
       <div class="brand">
         <a class="back" href="../">← Rajat Kumar</a>
-        <h1>Resume Builder</h1>
+        <div class="brand-row">
+          <h1>Resume Builder</h1>
+          <div class="ver">
+            <button id="ver-btn" class="ver-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="ver-panel" title="Versions: keep a tailored resume for each job">
+              <span id="ver-name" class="ver-name">My resume</span>
+            </button>
+            <div id="ver-panel" class="ver-panel" hidden></div>
+          </div>
+        </div>
       </div>
       <div class="actions">
         <button id="sample" class="btn" type="button" data-icon="sparkle" title="Replace everything with Rajat Kumar's resume as an example"><span class="lbl">Sample</span></button>
         <button id="clear" class="btn" type="button" data-icon="trash" title="Empty every field"><span class="lbl">Clear</span></button>
-        <button id="import" class="btn" type="button" data-icon="upload" title="Load a resume JSON file (this site's format or JSON Resume)"><span class="lbl">Import</span></button>
+        <button id="import" class="btn" type="button" data-icon="upload" title="Load a resume JSON file (this site's format, a versions backup, or JSON Resume)"><span class="lbl">Import</span></button>
         <button id="export" class="btn" type="button" data-icon="download" title="Save your data as a JSON file (Ctrl+S)"><span class="lbl">Export</span></button>
         <button id="word" class="btn" type="button" data-icon="doc" title="Save as a Word document (.docx) in the design you picked"><span class="lbl">Word</span></button>
         <button id="print" class="btn primary" type="button" data-icon="printer" title="Opens the print dialog: set Destination to Save as PDF (Microsoft Print to PDF drops the links)">Download PDF</button>
@@ -309,6 +412,10 @@
 
       const STORE_KEY = 'resume-builder-data';
       const THEME_KEY = 'resume-theme';
+      const VERSIONS_KEY = 'resume-builder-versions';
+      const LINT_KEY = 'resume-lint';
+      // The first version keeps the original key, so a resume saved before versions existed still loads.
+      const keyFor = (id) => (id === 'main' ? STORE_KEY : `${STORE_KEY}:${id}`);
       const MM = 96 / 25.4; // CSS px per millimetre
 
       const SECTIONS = {
@@ -426,6 +533,7 @@
         skills: [{ title: 'Technical Skills', items: '' }, { title: 'Soft Skills', items: '' }],
         awards: '',
         languages: '',
+        jobPost: '', // pasted job description for Job match; never printed
         layout: { order: [...DEFAULT_ORDER], hidden: [], titles: {}, place: { ...DEFAULT_PLACE } },
         settings: { template: 'two', accent: 'blue', font: 'calibri', size: 'normal', paper: 'a4', margin: '15' },
       });
@@ -497,7 +605,7 @@
       const app = $('#app'), editor = $('#editor'), pane = $('#preview'), stage = $('#stage'), paper = $('#paper');
       const meta = $('#meta'), pageRule = $('#page-rule'), toastEl = $('#toast'), fileInput = $('#file');
       const openCards = new Set(['personal']);
-      let state;
+      let state, versions;
 
       function h(tag, attrs, ...children) {
         const node = document.createElement(tag);
@@ -539,6 +647,7 @@
         out.summary = str(raw.summary);
         out.awards = str(raw.awards);
         out.languages = Array.isArray(raw.languages) ? raw.languages.map(str).join(', ') : str(raw.languages);
+        out.jobPost = str(raw.jobPost);
         for (const [key, def] of Object.entries(LISTS)) {
           if (Array.isArray(raw[key])) out[key] = raw[key].filter((x) => x && typeof x === 'object').map((x) => pick(x, def.fields.map((f) => f.key)));
         }
@@ -592,22 +701,29 @@
 
       function load() {
         try {
-          const saved = localStorage.getItem(STORE_KEY);
+          const saved = localStorage.getItem(keyFor(versions.active));
           if (saved) return normalize(JSON.parse(saved));
         } catch {}
-        return normalize(SAMPLE); // first visit: show what a finished resume looks like
+        // First visit: show what a finished resume looks like. Any other missing version starts empty.
+        return normalize(versions.active === 'main' ? SAMPLE : {});
       }
 
-      let saveTimer, previewQueued = false;
+      let saveTimer, previewQueued = false, dirty = false;
       function save() {
         clearTimeout(saveTimer);
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+        try { localStorage.setItem(keyFor(versions.active), JSON.stringify(state)); } catch { storageFull(); return; }
+        if (!dirty) return;
+        dirty = false;
+        activeVersion().updated = Date.now(); // "edited today" in the versions menu
+        saveVersions();
       }
 
       // Text edits: save soon, redraw the preview once per burst of events. The form itself is left alone so focus stays put.
       function changed() {
+        dirty = true;
         clearTimeout(saveTimer);
         saveTimer = setTimeout(save, 300);
+        if (state.jobPost.trim()) scheduleMatch();
         if (previewQueued) return;
         previewQueued = true;
         setTimeout(() => { previewQueued = false; renderPreview(); });
@@ -675,7 +791,8 @@
             mini('up', `Move ${def.noun} up`, `${key}.${i}.up`, () => update(() => move(items, i, -1), { focus: `${key}.${i - 1}.up` }), { disabled: i === 0 }),
             mini('down', `Move ${def.noun} down`, `${key}.${i}.down`, () => update(() => move(items, i, 1), { focus: `${key}.${i + 1}.down` }), { disabled: i === items.length - 1 }),
             mini('trash', `Remove ${def.noun}`, null, () => update(() => items.splice(i, 1), { focus: `${key}.add`, undo: `Removed ${def.noun}` }), { danger: true })),
-          h('div', { class: 'item-body grid' }, def.fields.map((f) => field(`${key}.${i}.${f.key}`, f)))));
+          h('div', { class: 'item-body grid' }, def.fields.map((f) => field(`${key}.${i}.${f.key}`, f)),
+            lintBox(key, i))));
         body.push(h('button', {
           type: 'button', class: 'add', 'data-focus': `${key}.add`,
           onclick: () => update(() => items.push(Object.fromEntries(def.fields.map((f) => [f.key, '']))), { focus: `${key}.${items.length}.${def.fields[0].key}` }),
@@ -766,16 +883,29 @@
           tip('Aim for one page.', 'Two at most. The dashed red line in the preview marks where a new page starts.'),
           tip('Save as PDF.', 'In the print dialog set Destination to "Save as PDF" and turn off "Headers and footers". The PDF keeps real, selectable text and clickable links; "Microsoft Print to PDF" drops the links.'),
           tip('Need Word?', 'Some portals and recruiters ask for .docx. The Word button saves the same content in the design you picked; Single column is the safest for older ATS portals.'),
-          tip('Back it up.', 'Your data is saved in this browser only. Export a JSON file to keep a copy or move to another device.'))]);
+          tip('Back it up.', 'Your data is saved in this browser only. Export a JSON file to keep a copy or move to another device.')),
+          h('label', { class: 'toggle' },
+            h('input', { id: 'lint-toggle', type: 'checkbox', checked: lintOn, onchange: (e) => setLint(e.target.checked) }),
+            'Show writing tips under achievements')]);
+      }
+
+      // A tips box under each job's and project's achievements; it shows only when a tip applies.
+      function lintBox(key, i) {
+        if (key !== 'experience' && key !== 'projects') return null;
+        const box = h('div', { class: 'lint', 'data-lint': `${key}.${i}.highlights`, 'aria-live': 'polite' });
+        fillLint(box);
+        return box;
       }
 
       function renderForm() {
         editor.replaceChildren(
           h('p', { class: 'lede' }, 'Fill in the sections and the preview updates as you type. When you are done, press ', h('b', {}, 'Download PDF'), '.'),
+          matchCard(),
           layoutCard(),
           personalCard(),
           ...state.layout.order.map(sectionCard),
           tipsCard());
+        renderMatch();
       }
 
       editor.addEventListener('input', (e) => {
@@ -785,6 +915,11 @@
         // A section heading can be edited in its card and under Layout & style; keep both boxes showing the same text.
         for (const twin of editor.querySelectorAll(`[data-path="${path}"]`)) if (twin !== e.target) twin.value = e.target.value;
         if (path === 'settings.template') return update(() => {}, { focus: path }); // column pickers come and go
+        if (path.endsWith('.highlights')) {
+          const box = editor.querySelector(`[data-lint="${path}"]`);
+          if (box) fillLint(box);
+        }
+        if (path === 'jobPost') scheduleMatch();
         const item = e.target.closest('.item');
         if (item) {
           const { list, index } = item.dataset, def = LISTS[list];
@@ -1204,13 +1339,434 @@
         showToast('Saved Word document');
       }
 
+      // ---------- versions ----------
+      // Each version is a whole resume saved under its own key. The first one keeps the original key,
+      // so a resume saved before versions existed opens untouched as "My resume".
+
+      function loadVersions() {
+        try {
+          const v = JSON.parse(localStorage.getItem(VERSIONS_KEY));
+          const seen = new Set();
+          const list = (Array.isArray(v?.list) ? v.list : [])
+            .filter((x) => x && typeof x.id === 'string' && /^[\w-]{1,40}$/.test(x.id) && !seen.has(x.id) && seen.add(x.id))
+            .map((x) => ({ id: x.id, name: str(x.name).trim().slice(0, 60) || 'Untitled', updated: Number(x.updated) || 0 }));
+          if (list.length) return { active: list.some((x) => x.id === v.active) ? v.active : list[0].id, list };
+        } catch {}
+        return { active: 'main', list: [{ id: 'main', name: 'My resume', updated: 0 }] };
+      }
+
+      function saveVersions() {
+        try { localStorage.setItem(VERSIONS_KEY, JSON.stringify(versions)); } catch { storageFull(); }
+      }
+
+      const activeVersion = () => versions.list.find((x) => x.id === versions.active) || versions.list[0];
+      const newId = () => `v${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+      function uniqueName(base) {
+        base = base.trim().slice(0, 56) || 'Untitled';
+        let name = base;
+        for (let n = 2; versions.list.some((x) => x.name === name); n++) name = `${base} ${n}`;
+        return name;
+      }
+
+      let warnedFull = false;
+      function storageFull() {
+        if (warnedFull) return;
+        warnedFull = true;
+        showToast('This browser’s storage for the site is full, so changes aren’t saving. Back up your versions, then delete old ones.');
+      }
+
+      // Opens a version: whatever is on screen is saved first.
+      function openVersion(id) {
+        versions.active = id;
+        saveVersions();
+        state = load();
+        renderForm();
+        renderPreview();
+        renderVersionButton();
+      }
+
+      function switchVersion(id) {
+        closeVersions(true);
+        if (id === versions.active) return;
+        save();
+        openVersion(id);
+        showToast(`Opened “${activeVersion().name}”`);
+      }
+
+      // Adds a version holding `data` right after the current one and opens it.
+      function addVersion(data, name) {
+        save();
+        const id = newId();
+        try { localStorage.setItem(keyFor(id), JSON.stringify(data)); } catch { storageFull(); return false; }
+        const at = versions.list.findIndex((x) => x.id === versions.active) + 1;
+        versions.list.splice(at, 0, { id, name: uniqueName(name), updated: Date.now() });
+        openVersion(id);
+        return true;
+      }
+
+      function duplicateVersion() {
+        if (!addVersion(JSON.parse(JSON.stringify(state)), `${activeVersion().name} copy`)) return;
+        renderVersionPanel();
+        const input = $('#ver-rename');
+        input.focus();
+        input.select();
+        showToast('Copied. Name it after the job, e.g. “Google – SDE”.');
+      }
+
+      function blankVersion() {
+        if (!addVersion(normalize({ layout: state.layout, settings: state.settings }), 'New resume')) return;
+        closeVersions();
+        showToast('Started an empty resume with the same design');
+      }
+
+      function deleteVersion() {
+        if (versions.list.length < 2) return;
+        save();
+        const i = versions.list.findIndex((x) => x.id === versions.active);
+        const [gone] = versions.list.splice(i, 1);
+        const data = JSON.stringify(state);
+        try { localStorage.removeItem(keyFor(gone.id)); } catch {}
+        closeVersions(true);
+        openVersion(versions.list[Math.max(0, i - 1)].id);
+        showToast(`Deleted “${gone.name}”`, 'Undo', () => {
+          try { localStorage.setItem(keyFor(gone.id), data); } catch { storageFull(); return; }
+          save();
+          versions.list.splice(Math.min(i, versions.list.length), 0, gone);
+          openVersion(gone.id);
+        });
+      }
+
+      // One file with every version, for moving to another browser or keeping a copy safe.
+      function backupAll() {
+        save();
+        const all = versions.list.map((v) => {
+          let data = null;
+          if (v.id === versions.active) data = state;
+          else try { data = JSON.parse(localStorage.getItem(keyFor(v.id))); } catch {}
+          return data && { name: v.name, data };
+        }).filter(Boolean);
+        const day = new Date().toISOString().slice(0, 10);
+        downloadJson({ app: 'resume-builder', kind: 'backup', exported: new Date().toISOString(), versions: all }, `resume-backup-${day}.json`);
+        closeVersions(true);
+        showToast(`Backed up ${all.length} version${all.length === 1 ? '' : 's'}`);
+      }
+
+      // A backup adds its versions next to the ones already here; nothing is overwritten.
+      function importBackup(data) {
+        save();
+        const before = { active: versions.active, list: versions.list.slice() };
+        const added = [];
+        for (const v of data.versions) {
+          if (!v || typeof v !== 'object' || !v.data || typeof v.data !== 'object') continue;
+          const id = newId();
+          try { localStorage.setItem(keyFor(id), JSON.stringify(normalize(v.data))); } catch { storageFull(); break; }
+          const entry = { id, name: uniqueName(str(v.name) || 'Imported'), updated: Date.now() };
+          versions.list.push(entry);
+          added.push(entry);
+        }
+        if (!added.length) return showToast('That backup has no resumes in it.');
+        openVersion(added[0].id);
+        showToast(`Added ${added.length} version${added.length === 1 ? '' : 's'} from the backup`, 'Undo', () => {
+          for (const v of added) try { localStorage.removeItem(keyFor(v.id)); } catch {}
+          versions = before;
+          openVersion(before.active);
+        });
+      }
+
+      function ago(t) {
+        if (!t) return '';
+        const days = Math.floor((Date.now() - t) / 864e5);
+        if (days <= 0) return 'today';
+        if (days === 1) return 'yesterday';
+        if (days < 30) return `${days} days ago`;
+        return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+      }
+
+      const verBtn = $('#ver-btn'), verPanel = $('#ver-panel'), verName = $('#ver-name');
+
+      function renderVersionButton() {
+        verName.textContent = activeVersion().name;
+      }
+
+      function renderVersionPanel() {
+        const current = activeVersion();
+        const rename = h('input', { id: 'ver-rename', type: 'text', maxlength: '60', autocomplete: 'off', spellcheck: 'false' });
+        rename.value = current.name;
+        rename.addEventListener('input', () => {
+          current.name = rename.value.slice(0, 60);
+          renderVersionButton();
+          const row = verPanel.querySelector('[aria-current="true"] .nm');
+          if (row) row.textContent = current.name;
+          saveVersions();
+        });
+        rename.addEventListener('change', () => {
+          if (current.name.trim()) return;
+          current.name = uniqueName('Untitled');
+          rename.value = current.name;
+          renderVersionButton();
+          renderVersionPanel();
+          saveVersions();
+        });
+        rename.addEventListener('keydown', (e) => { if (e.key === 'Enter') closeVersions(true); });
+        verPanel.replaceChildren(
+          h('p', { class: 'ver-head' }, 'Your versions'),
+          h('div', { class: 'ver-list' }, versions.list.map((v) => h('button', {
+            type: 'button', class: 'ver-item', 'aria-current': v.id === versions.active ? 'true' : null, onclick: () => switchVersion(v.id),
+          }, h('span', { class: 'dot', 'aria-hidden': 'true' }), h('span', { class: 'nm' }, v.name), h('span', { class: 'when' }, ago(v.updated))))),
+          h('div', { class: 'ver-edit' },
+            h('label', {}, 'Name of this version', rename),
+            h('div', { class: 'ver-actions' },
+              h('button', { type: 'button', onclick: duplicateVersion, title: 'Copy this version to tailor it for another job' }, 'Duplicate'),
+              h('button', { type: 'button', onclick: blankVersion, title: 'Start an empty resume with the same design' }, 'New blank'),
+              h('button', { type: 'button', class: 'danger', onclick: deleteVersion, disabled: versions.list.length < 2, title: versions.list.length < 2 ? 'The only version can’t be deleted' : 'Delete this version' }, 'Delete'))),
+          h('div', { class: 'ver-foot' },
+            h('span', {}, 'Saved in this browser only'),
+            h('button', { type: 'button', onclick: backupAll, title: 'Download every version as one JSON file; Import brings them back' }, 'Back up all')));
+      }
+
+      function openVersions() {
+        renderVersionPanel();
+        verPanel.hidden = false;
+        verBtn.setAttribute('aria-expanded', 'true');
+        verPanel.querySelector('[aria-current="true"]')?.focus();
+      }
+      function closeVersions(refocus) {
+        if (verPanel.hidden) return;
+        verPanel.hidden = true;
+        verBtn.setAttribute('aria-expanded', 'false');
+        if (refocus) verBtn.focus();
+      }
+      verBtn.addEventListener('click', () => (verPanel.hidden ? openVersions() : closeVersions()));
+      document.addEventListener('pointerdown', (e) => { if (!verPanel.hidden && !e.target.closest('.ver')) closeVersions(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !verPanel.hidden) closeVersions(true); });
+
+      // Another tab renamed, added or deleted versions: show its list, unless it removed the one open here.
+      addEventListener('storage', (e) => {
+        if (e.key !== VERSIONS_KEY) return;
+        const fresh = loadVersions();
+        if (!fresh.list.some((x) => x.id === versions.active)) return;
+        versions = { active: versions.active, list: fresh.list };
+        renderVersionButton();
+        if (!verPanel.hidden) renderVersionPanel();
+      });
+
+      // ---------- job match ----------
+      // Keywords recruiters filter on. "Label|alias|alias": the first entry is shown; any entry counts as a match.
+      // A leading "=" makes that entry case-sensitive (so "Go" the language is not "go" the verb).
+      const KEYWORDS = [
+        // languages
+        'C++|cpp', '=C', 'C#|csharp', 'Java', 'Python', '=Go|golang', 'Rust', 'JavaScript|=JS', 'TypeScript', 'Kotlin', '=Swift', 'Scala',
+        'Ruby', 'PHP', 'Perl', 'Lua', 'Dart', 'Objective-C', 'Haskell', 'Elixir', 'MATLAB', 'Assembly', 'Bash|shell scripting|shell script',
+        'PowerShell', 'SQL', 'PL/SQL', 'HTML', 'CSS',
+        'Modern C++|C++11|C++14|C++17|C++20|C++23|C++ (11',
+        // frameworks and libraries
+        'React', 'Angular', 'Vue', 'Node.js|nodejs|=Node', 'Express', 'Next.js', 'Django', 'Flask', 'FastAPI', '=Spring|Spring Boot', '.NET|dotnet|ASP.NET',
+        'Ruby on Rails|=Rails', 'Qt', 'Boost', 'STL', 'gRPC', 'Protobuf|protocol buffers', 'GraphQL', 'REST|RESTful|REST API|REST APIs',
+        'Kafka', 'RabbitMQ', 'ZeroMQ', 'Redis', 'Memcached', 'Elasticsearch', 'Spark', 'Hadoop', 'Airflow', 'TensorFlow', 'PyTorch',
+        'Pandas', 'NumPy', 'OpenCV', 'LLM|LLMs|large language model', 'Machine learning|=ML', 'Deep learning', 'Generative AI|GenAI', '=AI|artificial intelligence',
+        // cloud
+        'AWS|Amazon Web Services', 'Azure', 'GCP|Google Cloud', 'EC2', 'S3', 'Lambda', 'ECS', 'EKS', 'Fargate', 'CloudFormation', 'CloudWatch',
+        'IAM', 'VPC', 'Route 53', 'DynamoDB', 'RDS', 'SQS', 'SNS', 'API Gateway', 'EventBridge', 'CloudFront|CDN', 'Load balancing|load balancer|load balancers|ALB|NLB',
+        'Serverless',
+        // devops
+        'Docker', 'Kubernetes|k8s', 'Helm', 'Terraform', 'Ansible', 'Puppet', 'Chef', 'Jenkins', 'GitHub Actions', 'GitLab CI', 'CircleCI',
+        'Azure DevOps', 'Argo CD|ArgoCD', 'CI/CD|CICD|continuous integration|continuous delivery|continuous deployment', 'Infrastructure as code|=IaC',
+        'Git', 'GitHub', 'GitLab', 'Bitbucket', 'Linux', 'Unix', 'Windows', 'macOS', 'Nginx', 'Apache', 'Prometheus', 'Grafana', 'Datadog',
+        'New Relic', 'Splunk', 'ELK|Kibana|Logstash', 'OpenTelemetry', 'PagerDuty', 'Observability', 'Monitoring', 'SRE|site reliability',
+        // build, test, tools
+        'CMake', 'Makefile|=Make', 'Bazel', 'Ninja', 'Conan', 'vcpkg', 'Maven', 'Gradle', 'npm', 'Webpack', 'GDB', 'Valgrind',
+        'Sanitizers|AddressSanitizer|ASan', 'Clang', 'GCC', 'LLVM', 'clang-format', 'clang-tidy', 'Static analysis|SAST', 'Veracode', 'SonarQube',
+        'Unit testing|unit tests|unit test', 'GoogleTest|gtest', 'Catch2', 'pytest', 'JUnit', 'TDD|test-driven', 'Integration testing|integration tests',
+        'Selenium', 'Postman', 'Jira', 'Confluence', 'Visual Studio', 'VS Code',
+        // data
+        'PostgreSQL|Postgres', 'MySQL', 'Oracle', 'SQL Server|MSSQL', 'SQLite', 'MongoDB', 'Cassandra', 'NoSQL', 'Snowflake', 'BigQuery',
+        // engineering concepts
+        'Microservices|microservice', 'Distributed systems|distributed system', 'System design', 'Multithreading|multi-threading|multithreaded|concurrency|concurrent',
+        'Low latency|low-latency|latency', 'Performance optimization|performance tuning|performance improvements|high-performance', 'High availability', 'Scalability|scalable',
+        'TCP/IP|=TCP', '=UDP', '=HTTP|HTTPS', 'WebSockets|WebSocket', 'Sockets|socket programming', '=IPC|inter-process communication',
+        'Data structures', 'Algorithms', 'OOP|object-oriented', 'Design patterns', 'Memory management', 'Debugging', 'Profiling',
+        'Security', 'OAuth', 'TLS|SSL', 'Networking|networks',
+        // embedded
+        'Embedded|embedded systems', 'Firmware', 'RTOS|FreeRTOS', 'Microcontrollers|microcontroller|=MCU', 'STM32', '=ARM', 'Raspberry Pi', 'IoT|Internet of Things',
+        'BACnet', 'Modbus', 'Zigbee', 'CAN bus|=CAN', 'I2C', '=SPI', 'UART', 'Yocto', 'Device drivers|kernel',
+        // ways of working
+        'Agile', 'Scrum', 'Kanban', 'Code review|code reviews', 'Mentoring|mentor|mentored', 'On-call|on call', 'Incident response|incident management',
+        'Leadership|team lead|tech lead|led a team|leading a team', 'Communication', 'Cross-functional', 'Stakeholders|stakeholder', 'Ownership',
+        'AI-assisted development|AI-assisted|Copilot',
+      ];
+      // Short capitalised words a job post repeats that are not skills.
+      const NOT_KEYWORDS = new Set(('US USA UK EU EEO EEOC HR PTO CEO CTO CFO COO VP SVP OK ID FAQ BS BA MS MA MBA PHD NA AM PM EST PST IST UTC LLC INC LTD '
+        + 'AND OR THE FOR WITH YOU OUR WE ARE ABOUT ROLE JOB WHO WHAT WHY HOW WILL NICE HAVE MUST TEAM APPLY NOTE SKILLS PLUS BONUS OF TO IN ON AT AN IS').split(' '));
+
+      const reEscape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      // Whole-term match: not inside a longer word ("Java" is not "JavaScript", "C" is not "C++").
+      // A leading group stands in for a look-behind, which some older Safari versions cannot parse.
+      function termRe(alias) {
+        const exact = alias.startsWith('=');
+        const term = reEscape(exact ? alias.slice(1) : alias).replace(/\s+/g, '[\\s-]+');
+        return new RegExp(`(^|[^A-Za-z0-9])${term}(?![A-Za-z0-9+#${exact ? '\\-' : ''}])`, exact ? 'g' : 'gi');
+      }
+      const COMPILED = KEYWORDS.map((entry) => {
+        const aliases = entry.split('|');
+        const longest = aliases.slice().sort((a, b) => b.length - a.length);
+        return { label: aliases[0].replace(/^=/, ''), res: longest.map(termRe), words: new Set(aliases.map((a) => a.replace(/^=/, '').toLowerCase())) };
+      });
+      const KNOWN_WORDS = new Set(COMPILED.flatMap((k) => [...k.words]));
+      // Longest terms first, so "GitHub Actions" is counted once and not again as "GitHub".
+      const LONGEST_FIRST = COMPILED.slice().sort((a, b) => Math.max(...[...b.words].map((w) => w.length)) - Math.max(...[...a.words].map((w) => w.length)));
+      // Mentions of one keyword: each alias counted on what the longer aliases left, so "low-latency" is one mention, not three.
+      function countIn(text, res) {
+        let n = 0;
+        for (const re of res) {
+          n += (text.match(re) || []).length;
+          text = text.replace(re, '$1 ');
+        }
+        return n;
+      }
+
+      // Everything that prints, as one string to search; ** markup removed.
+      function resumeText() {
+        const shown = (k) => !state.layout.hidden.includes(k);
+        const parts = [state.personal.title];
+        if (shown('summary')) parts.push(state.summary);
+        if (shown('experience')) for (const e of state.experience) parts.push(e.role, e.company, e.description, e.highlights);
+        if (shown('projects')) for (const p of state.projects) parts.push(p.name, p.description, p.highlights);
+        if (shown('skills')) for (const g of state.skills) parts.push(g.title, g.items);
+        if (shown('education')) for (const e of state.education) parts.push(e.degree, e.details);
+        if (shown('certifications')) for (const c of state.certifications) parts.push(c.name, c.issuer);
+        if (shown('awards')) parts.push(state.awards);
+        if (shown('languages')) parts.push(state.languages);
+        return parts.join('\n').replace(/\*\*/g, '');
+      }
+
+      // Keywords in the job post, most mentioned first, each marked found or missing in the resume.
+      function matchJob(post) {
+        const resume = resumeText();
+        const out = [];
+        let rest = post; // the post minus every term already counted, so "CI/CD" doesn't also turn up as "CI" and "CD"
+        for (const k of LONGEST_FIRST) {
+          const count = countIn(rest, k.res);
+          if (!count) continue;
+          out.push({ label: k.label, count, found: countIn(resume, k.res) > 0 });
+          for (const re of k.res) rest = rest.replace(re, '$1 ');
+        }
+        // Acronyms and CamelCase product names the list doesn't know, when the post repeats them.
+        const extra = new Map();
+        for (const [word] of rest.matchAll(/\b(?:[A-Z]{2,6}s?|[A-Z]?[a-z]+[A-Z][A-Za-z]+|[A-Z][a-z]+[A-Z][A-Za-z]*)\b/g)) {
+          const bare = word.replace(/s$/, '');
+          if (NOT_KEYWORDS.has(bare.toUpperCase()) || KNOWN_WORDS.has(word.toLowerCase()) || KNOWN_WORDS.has(bare.toLowerCase())) continue;
+          extra.set(bare, (extra.get(bare) || 0) + 1);
+        }
+        for (const [word, count] of extra) {
+          if (count < 2) continue;
+          out.push({ label: word, count, found: termRe(word).test(resume) });
+        }
+        return out.sort((a, b) => b.count - a.count || a.label.localeCompare(b.label)).slice(0, 40);
+      }
+
+      let matchTimer;
+      function scheduleMatch() { clearTimeout(matchTimer); matchTimer = setTimeout(renderMatch, 200); }
+
+      function renderMatch() {
+        const box = editor.querySelector('#match-out'), chip = editor.querySelector('#match-chip');
+        if (!box) return;
+        const post = state.jobPost.trim();
+        if (!post) {
+          box.hidden = true;
+          chip.hidden = true;
+          return;
+        }
+        const words = matchJob(post);
+        box.hidden = false;
+        if (!words.length) {
+          chip.hidden = true;
+          box.replaceChildren(h('p', { class: 'hint' }, 'No skills or tools recognised yet. Paste the whole post, including its requirements.'));
+          return;
+        }
+        const hits = words.filter((w) => w.found), misses = words.filter((w) => !w.found);
+        const pct = Math.round((hits.length / words.length) * 100);
+        chip.hidden = false;
+        chip.textContent = `${pct}%`;
+        const chips = (list, kind) => h('ul', { class: 'chips' }, list.map((w) => h('li', { class: `chip ${kind}` }, w.label, w.count > 1 && h('small', {}, `×${w.count}`))));
+        box.replaceChildren(...[ // replaceChildren does not flatten arrays
+          h('div', {},
+            h('div', { class: 'match-score' }, h('b', {}, `${pct}%`), ` match · ${hits.length} of ${words.length} keywords`),
+            h('div', { class: 'meter', role: 'img', 'aria-label': `${pct}% of the job post's keywords are in your resume` }, h('span', { style: `width:${pct}%` }))),
+          misses.length ? [h('p', { class: 'sub' }, `Missing (${misses.length})`), chips(misses, 'miss')] : h('p', { class: 'hint' }, 'Every keyword the post mentions is in your resume.'),
+          hits.length ? [h('p', { class: 'sub' }, `In your resume (${hits.length})`), chips(hits, 'hit')] : null,
+          h('p', { class: 'hint' }, 'Add the missing ones you have really used, in the post’s own wording: in a bullet that shows the result, or in Skills. Hidden sections don’t count.'),
+        ].flat().filter(Boolean));
+      }
+
+      function matchCard() {
+        return card('match', 'Job match', [
+          field('jobPost', { label: 'Job post', type: 'area', rows: 6, ph: 'Paste the full job description here…', hint: 'Saved with this version; never printed. Matching runs in your browser.' }),
+          h('div', { id: 'match-out', class: 'match', 'aria-live': 'polite', hidden: true }),
+        ], h('span', { id: 'match-chip', class: 'count', hidden: true }));
+      }
+
+      // ---------- writing tips ----------
+      // Gentle checks on achievement bullets; suggestions only, nothing is changed.
+      let lintOn = true;
+      try { lintOn = localStorage.getItem(LINT_KEY) !== 'off'; } catch {}
+
+      const WEAK_START = /^(responsible for|worked on|working on|helped( to)?|assisted( in| with)?|involved in|participated in|tasked with|in charge of|duties included|was|were)\b/i;
+      const PRONOUN = /(^|[^A-Za-z0-9/])(I|[Mm]e|[Mm]y|[Ww]e|[Oo]ur)(?![A-Za-z0-9/'’])/;
+      const HAS_NUMBER = /\d|\b(one|two|three|four|five|six|seven|eight|nine|ten|twice|double|doubled|half|halved|dozen|hundreds|thousands|millions)\b/i;
+
+      function lintBullets(text) {
+        const lines = bullets(text).map((l) => l.replace(/\*\*/g, ''));
+        if (!lines.length) return [];
+        const perLine = state.settings.template === 'two' ? 74 : 110; // rough characters per printed line
+        const name = (i) => (lines.length > 1 ? `Bullet ${i + 1}` : 'This bullet');
+        const tips = [];
+        lines.forEach((line, i) => {
+          const weak = WEAK_START.exec(line);
+          if (weak) tips.push(`${name(i)} starts with “${weak[0]}”. Lead with what you did: Built, Led, Cut, Shipped…`);
+          const pronoun = PRONOUN.exec(line);
+          if (pronoun) tips.push(`${name(i)} uses “${pronoun[2]}”. Resumes leave out I, my and we.`);
+          const printed = Math.ceil(line.length / perLine);
+          if (printed > 3) tips.push(`${name(i)} runs about ${printed} lines. Two or three read best: keep the result, trim the how.`);
+        });
+        if (!lines.some((l) => HAS_NUMBER.test(l))) tips.push('No numbers yet. Add a result where you can: %, time saved, users, money, size.');
+        const starts = new Map();
+        lines.forEach((l, i) => {
+          const verb = (l.match(/^[A-Za-z][A-Za-z-]*/) || [''])[0].toLowerCase();
+          if (verb.length > 2) starts.set(verb, [...(starts.get(verb) || []), i + 1]);
+        });
+        for (const [verb, at] of starts) {
+          if (at.length < 2) continue;
+          const word = verb[0].toUpperCase() + verb.slice(1);
+          tips.push(`Bullets ${at.slice(0, -1).join(', ')} and ${at.at(-1)} ${at.length === 2 ? 'both' : 'all'} start with “${word}”. Vary the verbs.`);
+        }
+        return tips;
+      }
+
+      function fillLint(box) {
+        const tips = lintOn ? lintBullets(getPath(box.dataset.lint) || '') : [];
+        box.hidden = !tips.length;
+        if (!tips.length) return box.replaceChildren();
+        box.replaceChildren(
+          h('div', { class: 'lint-head' }, `Writing tip${tips.length > 1 ? 's' : ''}`, h('button', { type: 'button', onclick: () => setLint(false) }, 'Hide tips')),
+          h('ul', {}, tips.map((t) => h('li', {}, t))));
+      }
+
+      function setLint(on) {
+        lintOn = on;
+        try { localStorage.setItem(LINT_KEY, on ? 'on' : 'off'); } catch {}
+        for (const box of editor.querySelectorAll('.lint')) fillLint(box);
+        const toggle = editor.querySelector('#lint-toggle');
+        if (toggle) toggle.checked = on;
+        if (!on) showToast('Writing tips hidden. Turn them back on under ATS tips.', 'Undo', () => setLint(true));
+      }
+
       // ---------- toolbar ----------
 
       function showToast(message, action, onAction) {
         clearTimeout(showToast.timer);
         const hide = () => { toastEl.hidden = true; };
-        toastEl.replaceChildren(h('span', {}, message),
-          action && h('button', { type: 'button', onclick: () => { hide(); onAction(); } }, action));
+        toastEl.replaceChildren(...[h('span', {}, message), // filter: replaceChildren would print a missing button as "undefined"
+          action && h('button', { type: 'button', onclick: () => { hide(); onAction(); } }, action)].filter(Boolean));
         toastEl.hidden = false;
         showToast.wait = action ? 7000 : 2500;
         showToast.hide = hide;
@@ -1223,13 +1779,17 @@
         toastEl.addEventListener(type, () => { clearTimeout(showToast.timer); showToast.timer = setTimeout(showToast.hide, 2500); });
       }
 
-      function exportJson() {
-        save();
-        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-        const slug = state.personal.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-        const a = h('a', { href: URL.createObjectURL(blob), download: `${slug || 'resume'}-resume.json` });
+      function downloadJson(data, name) {
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const a = h('a', { href: URL.createObjectURL(blob), download: name });
         a.click();
         setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      }
+
+      function exportJson() {
+        save();
+        const slug = state.personal.name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        downloadJson(state, `${slug || 'resume'}-resume.json`);
         showToast('Exported JSON');
       }
 
@@ -1237,6 +1797,7 @@
         file.text()
           .then((raw) => {
             const data = JSON.parse(raw);
+            if (data?.kind === 'backup' && Array.isArray(data.versions)) return importBackup(data);
             if (!data || typeof data !== 'object' || Array.isArray(data) || !['personal', 'basics', 'experience', 'summary'].some((k) => k in data)) throw new Error('not a resume');
             // A JSON Resume file carries no design, so keep the current one; this site's own export brings its own.
             const next = normalize(data.basics ? { ...data, layout: state.layout, settings: state.settings } : data);
@@ -1247,7 +1808,7 @@
 
       for (const el of document.querySelectorAll('[data-icon]')) el.prepend(icon(el.dataset.icon));
 
-      $('#sample').addEventListener('click', () => update(() => { state = normalize({ ...SAMPLE, layout: state.layout, settings: state.settings }); }, { undo: 'Loaded the sample resume' }));
+      $('#sample').addEventListener('click', () => update(() => { state = normalize({ ...SAMPLE, jobPost: state.jobPost, layout: state.layout, settings: state.settings }); }, { undo: 'Loaded the sample resume' }));
       $('#clear').addEventListener('click', () => update(() => { state = normalize({ layout: state.layout, settings: state.settings }); }, { undo: 'Cleared all fields' }));
       $('#import').addEventListener('click', () => fileInput.click());
       fileInput.addEventListener('change', () => { if (fileInput.files[0]) importFile(fileInput.files[0]); fileInput.value = ''; });
@@ -1304,9 +1865,11 @@
       }
       syncTheme();
 
+      versions = loadVersions();
       state = load();
       renderForm();
       renderPreview();
+      renderVersionButton();
     })();
   </script>
 </body>
