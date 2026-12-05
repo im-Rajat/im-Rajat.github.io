@@ -221,7 +221,16 @@
       width: 100%; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px;
       background: var(--bg); color: var(--text); font-size: 14px;
     }
-    .sec-row select { flex: none; width: 118px; padding: 8px 6px; }
+    .sec-row select { flex: none; width: 136px; padding: 8px 6px; }
+    .grip {
+      display: inline-grid; place-items: center; flex: none; width: 22px; height: 30px; padding: 0;
+      border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: grab; touch-action: none;
+    }
+    .grip:hover { background: var(--surface-2); color: var(--text); }
+    .grip svg { width: 16px; height: 16px; }
+    .dragging { position: relative; z-index: 2; border-radius: 10px; background: var(--surface); box-shadow: 0 8px 24px rgb(0 0 0 / .18); opacity: .96; }
+    .dragging .grip { cursor: grabbing; }
+    body.sorting, body.sorting * { cursor: grabbing !important; user-select: none; }
     .sec-row input[type="text"] { min-width: 0; }
     .field textarea { min-height: 60px; resize: vertical; line-height: 1.45; }
     input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -304,7 +313,7 @@
     .r-icons > span { display: inline-flex; align-items: center; gap: .35em; white-space: nowrap; }
     .r-icons svg { flex: none; width: 1.05em; height: 1.05em; color: var(--accent); }
     .r-cols { display: grid; grid-template-columns: minmax(0, 1fr) 30%; gap: 0 6mm; }
-    .r-top > .r-section:first-child { margin-top: .95em; }
+    .r-top > .r-section:first-child, .r-below > .r-section:first-child { margin-top: .95em; }
     .t-two .r-section { margin-top: .95em; }
     .t-two .r-section h3 { margin-bottom: .4em; border-bottom-color: #d5dbe1; letter-spacing: .04em; }
     .r-side { font-size: .95em; } /* a touch smaller, so skill lists wrap less in the narrow column */
@@ -423,7 +432,7 @@
         education: 'Education', certifications: 'Certifications', awards: 'Awards & Achievements', languages: 'Languages',
       };
       // Where each section sits in the two-column template; "page" sections start a new full-width page.
-      const PLACES = { top: ['Above columns'], main: ['Main column'], side: ['Side column'], page: ['Next page'] };
+      const PLACES = { top: ['Above columns'], main: ['Main column'], side: ['Side column'], below: ['Below columns'], page: ['Next page'] };
       const DEFAULT_PLACE = {
         summary: 'top', experience: 'main', projects: 'main', skills: 'side',
         education: 'side', certifications: 'side', awards: 'side', languages: 'side',
@@ -514,6 +523,7 @@
         download: 'M12 4v11m-5-5 5 5 5-5M5 20h14',
         printer: 'M7 9V3h10v6M7 17H4v-7h16v7h-3M7 14h10v7H7z',
         doc: 'M14 3H6v18h12V7zM14 3v4h4M8 12l1.5 5 2.5-4 2.5 4 1.5-5',
+        grip: 'M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01',
         sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z',
         // contact icons in the two-column header
         mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
@@ -786,10 +796,50 @@
 
       function move(arr, i, d) { [arr[i], arr[i + d]] = [arr[i + d], arr[i]]; }
 
+      const grip = (name, focus) => h('button', {
+        type: 'button', class: 'grip', 'data-focus': focus, 'aria-label': `Drag to move ${name}`, title: 'Drag to reorder',
+      }, icon('grip'));
+
+      // Drag rows by their ⋮⋮ handle (mouse or touch). Rows carry data-i, their index before the drag;
+      // onDrop gets those indexes in the new order and the index of the row that moved.
+      function sortable(list, rowSelector, onDrop) {
+        list.addEventListener('pointerdown', (e) => {
+          const handle = e.target.closest('.grip');
+          const row = handle?.closest(rowSelector);
+          if (!row || row.parentElement !== list || e.button > 0) return;
+          e.preventDefault();
+          const rows = () => [...list.children].filter((el) => el.matches(rowSelector));
+          const before = rows().map((r) => +r.dataset.i);
+          row.classList.add('dragging');
+          document.body.classList.add('sorting');
+          const follow = (ev) => {
+            const others = rows().filter((r) => r !== row);
+            const next = others.find((r) => { const b = r.getBoundingClientRect(); return ev.clientY < b.top + b.height / 2; });
+            if (next) { if (row.nextElementSibling !== next) list.insertBefore(row, next); }
+            else if (others.length && others.at(-1).nextElementSibling !== row) others.at(-1).after(row);
+          };
+          const stop = () => {
+            document.removeEventListener('pointermove', follow);
+            document.removeEventListener('pointerup', stop);
+            document.removeEventListener('pointercancel', stop);
+            row.classList.remove('dragging');
+            document.body.classList.remove('sorting');
+            const after = rows().map((r) => +r.dataset.i);
+            if (after.join() !== before.join()) onDrop(after, +row.dataset.i);
+          };
+          // on the document, so a fast drag that leaves the small handle keeps going
+          document.addEventListener('pointermove', follow);
+          document.addEventListener('pointerup', stop);
+          document.addEventListener('pointercancel', stop);
+        });
+        return list;
+      }
+
       function listCard(key) {
         const def = LISTS[key], items = state[key];
-        const body = items.map((item, i) => h('div', { class: 'item', 'data-list': key, 'data-index': i },
+        const body = items.map((item, i) => h('div', { class: 'item', 'data-list': key, 'data-index': i, 'data-i': i },
           h('div', { class: 'item-head' },
+            items.length > 1 && grip(def.noun, `${key}.${i}.grip`),
             h('span', { class: 'item-title' }, def.title(item) || `New ${def.noun}`),
             mini('up', `Move ${def.noun} up`, `${key}.${i}.up`, () => update(() => move(items, i, -1), { focus: `${key}.${i - 1}.up` }), { disabled: i === 0 }),
             mini('down', `Move ${def.noun} down`, `${key}.${i}.down`, () => update(() => move(items, i, 1), { focus: `${key}.${i + 1}.down` }), { disabled: i === items.length - 1 }),
@@ -800,7 +850,11 @@
           type: 'button', class: 'add', 'data-focus': `${key}.add`,
           onclick: () => update(() => items.push(Object.fromEntries(def.fields.map((f) => [f.key, '']))), { focus: `${key}.${items.length}.${def.fields[0].key}` }),
         }, `+ Add ${def.noun}`));
-        return card(key, SECTIONS[key], body, [items.length ? h('span', { class: 'count' }, String(items.length)) : null, hiddenTag(key)]);
+        const node = card(key, SECTIONS[key], body, [items.length ? h('span', { class: 'count' }, String(items.length)) : null, hiddenTag(key)]);
+        sortable(node.querySelector('.card-body'), '.item', (from, moved) => update(() => {
+          state[key] = from.map((i) => items[i]);
+        }, { focus: `${key}.${from.indexOf(moved)}.grip` }));
+        return node;
       }
 
       const FORMS = {
@@ -814,11 +868,13 @@
       for (const key of Object.keys(LISTS)) FORMS[key] = () => listCard(key);
 
       // Each section card opens with the heading it prints under, so renaming sits where people look for it.
+      // In the two-column design it also says where the section goes, the same choice as under Layout & style.
       function sectionCard(k) {
         const node = FORMS[k]();
-        node.querySelector('.card-body').prepend(field(`layout.titles.${k}`, {
-          label: 'Section heading', ph: SECTIONS[k], full: true, hint: `Leave empty to print "${SECTIONS[k]}".`,
-        }));
+        const heading = field(`layout.titles.${k}`, { label: 'Section heading', ph: SECTIONS[k], hint: `Leave empty to print "${SECTIONS[k]}".` });
+        node.querySelector('.card-body').prepend(state.settings.template === 'two'
+          ? h('div', { class: 'grid' }, heading, select(`layout.place.${k}`, PLACES, 'Position'))
+          : heading);
         return node;
       }
 
@@ -847,7 +903,8 @@
               Object.entries(PLACES).map(([value, [text]]) => h('option', { value }, text)));
             place.value = state.layout.place[k];
           }
-          return h('div', { class: off ? 'sec-row off' : 'sec-row' },
+          return h('div', { class: off ? 'sec-row off' : 'sec-row', 'data-i': i },
+            grip(SECTIONS[k], `grip.${k}`),
             h('input', {
               type: 'checkbox', checked: !off, 'aria-label': `Show ${SECTIONS[k]}`, title: 'Show in resume',
               onchange: (e) => update(() => {
@@ -870,9 +927,11 @@
             select('settings.margin', MARGINS, 'Margins')),
           h('p', { class: 'sub' }, 'Sections'),
           h('p', { class: 'hint' }, state.settings.template === 'two'
-            ? 'Untick to hide, type to rename, pick a column, arrows to reorder.'
-            : 'Untick to hide, type to rename, arrows to reorder.'),
-          h('div', { class: 'sec-list' }, rows),
+            ? 'Drag ⋮⋮ or use the arrows to reorder. Untick to hide, type to rename, pick where each goes.'
+            : 'Drag ⋮⋮ or use the arrows to reorder. Untick to hide, type to rename.'),
+          sortable(h('div', { class: 'sec-list' }, rows), '.sec-row', (from, moved) => update(() => {
+            state.layout.order = from.map((i) => order[i]);
+          }, { focus: `grip.${order[moved]}` })),
         ]);
       }
 
@@ -1060,10 +1119,11 @@
         const parts = head.length ? [h('header', { class: 'r-head' }, head)] : [];
         let after = null;
         if (two) {
-          const top = sections('top'), main = sections('main'), side = sections('side'), rest = sections('page');
+          const top = sections('top'), main = sections('main'), side = sections('side'), below = sections('below'), rest = sections('page');
           if (top.length) parts.push(h('div', { class: 'r-top' }, top));
           if (main.length && side.length) parts.push(h('div', { class: 'r-cols' }, h('div', { class: 'r-main' }, main), h('div', { class: 'r-side' }, side)));
           else if (main.length || side.length) parts.push(h('div', { class: 'r-top' }, main.length ? main : side)); // one column has nothing: use the full width
+          if (below.length) parts.push(h('div', { class: 'r-below' }, below)); // full width, straight after the columns
           if (rest.length) parts.push(after = h('div', { class: 'r-after' }, rest));
         } else {
           parts.push(...sections());
@@ -1277,6 +1337,8 @@
               + `<w:tblGrid><w:gridCol w:w="${mainWidth + gapWidth}"/><w:gridCol w:w="${sideWidth}"/></w:tblGrid>`
               + `<w:tr>${cell(mainWidth + gapWidth, main, `<w:tcMar><w:right w:w="${gapWidth}" w:type="dxa"/></w:tcMar>`)}${cell(sideWidth, side)}</w:tr></w:tbl>`);
           }
+          const below = block(sections('below')); // full width, straight after the table
+          if (below) body.push(below);
           // "Next page" sections start a fresh full-width page, as they do in print.
           body.push(rest.map(([k, content], i) => heading(k, i === 0 && body.length ? '<w:pageBreakBefore/>' : '') + content).join('')
             || '<w:p><w:pPr><w:spacing w:before="0" w:line="20" w:lineRule="exact"/></w:pPr></w:p>'); // Word needs a paragraph after a table
