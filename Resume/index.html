@@ -1183,12 +1183,12 @@
         return (c ^ 0xffffffff) >>> 0;
       }
 
-      // files: [[path, text]] -> one ZIP archive (stored entries, UTF-8 names) as bytes.
+      // files: [[path, text or bytes]] -> one ZIP archive (stored entries, UTF-8 names) as bytes.
       function zip(files) {
         const enc = new TextEncoder(), local = [], central = [];
         let offset = 0;
-        for (const [path, text] of files) {
-          const name = enc.encode(path), data = enc.encode(text), crc = crc32(data);
+        for (const [path, content] of files) {
+          const name = enc.encode(path), data = typeof content === 'string' ? enc.encode(content) : content, crc = crc32(data);
           const lh = new DataView(new ArrayBuffer(30));
           lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
           lh.setUint16(12, 0x21, true); // 1 Jan 1980; the date is required but unused
@@ -1214,6 +1214,22 @@
           at += part.byteLength;
         }
         return out;
+      }
+
+      // A contact icon as PNG bytes, drawn from the same path as the preview's SVG. Null if the browser blocks canvas.
+      function iconPng(name, color) {
+        try {
+          const px = 192, c = document.createElement('canvas');
+          c.width = c.height = px;
+          const g = c.getContext('2d');
+          g.scale(px / 24, px / 24);
+          Object.assign(g, { lineWidth: 2, lineCap: 'round', lineJoin: 'round', strokeStyle: color });
+          g.stroke(new Path2D(ICONS[name]));
+          const bin = atob(c.toDataURL('image/png').split(',')[1]);
+          return Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+        } catch {
+          return null;
+        }
       }
 
       // XML-safe text: escape markup and drop control characters XML forbids.
@@ -1257,6 +1273,26 @@
           const pr = (style ? `<w:pStyle w:val="${style}"/>` : '') + ppr
             + (inSide && style === 'EntryTitle' ? '<w:spacing w:before="110"/>' : ''); // the side column's tighter rhythm
           return `<w:p>${pr && `<w:pPr>${pr}</w:pPr>`}${inner}</w:p>`;
+        };
+        // Contact row size: follow the preview, which shrinks the row (down to a floor) to keep it on one line.
+        const contactEm = two ? (parseFloat(paper.querySelector('.r-icons')?.style.fontSize) || 0.92) : 0.95;
+        // Contact icons: one PNG per kind in word/media, placed inline and lowered to sit centred on the text.
+        const media = [];
+        let drawings = 0;
+        const iconRun = (name) => {
+          let k = media.findIndex(([n]) => n === name);
+          if (k < 0) {
+            const png = iconPng(name, `#${accent}`);
+            if (!png) return '';
+            k = media.push([name, png]) - 1;
+          }
+          const pt = (base / 2) * contactEm, e = Math.round(pt * 1.05 * 12700), id = ++drawings; // 12700 EMU per point
+          return `<w:r><w:rPr><w:position w:val="${-Math.round(pt * 0.33)}"/></w:rPr><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0">`
+            + `<wp:extent cx="${e}" cy="${e}"/><wp:docPr id="${id}" name="Icon ${id}" descr="${name}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>`
+            + `<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${id}" name="${name}.png"/><pic:cNvPicPr/></pic:nvPicPr>`
+            + `<pic:blipFill><a:blip r:embed="rIcon${k + 1}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill>`
+            + `<pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${e}" cy="${e}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic>`
+            + `</wp:inline></w:drawing></w:r>${run(' ')}`; // no-break space: the icon never wraps away from its text
         };
         const tabbed = (style, left, right) => (right
           ? para(style, `${left}<w:r><w:tab/></w:r>${run(right)}`, `<w:tabs><w:tab w:val="right" w:pos="${tabAt}"/></w:tabs>`)
@@ -1314,12 +1350,13 @@
         if (p.title.trim()) body.push(para('Subtitle', run(p.title.trim())));
         const email = p.email.trim() && (p.email.includes('@') ? linkTo(`mailto:${p.email.trim()}`, p.email.trim()) : run(p.email.trim()));
         const phone = p.phone.trim() && run(p.phone.trim());
+        const kind = (u) => (/linkedin\./i.test(u) ? 'linkedin' : /github\./i.test(u) ? 'github' : 'globe');
         const contact = [
-          ...(two ? [phone, email] : [email, phone]), // same order as each design's preview
-          p.location.trim() && run(p.location.trim()),
-          p.website.trim() && hyper(p.website, pretty(p.website)),
-          ...state.links.filter(clean).map((u) => hyper(u, pretty(u))),
-        ].filter(Boolean);
+          ...(two ? [['phone', phone], ['mail', email]] : [['mail', email], ['phone', phone]]), // same order as each design's preview
+          ['pin', p.location.trim() && run(p.location.trim())],
+          ['globe', p.website.trim() && hyper(p.website, pretty(p.website))],
+          ...state.links.filter(clean).map((u) => [kind(u), hyper(u, pretty(u))]),
+        ].filter(([, x]) => x).map(([name, x]) => (two ? iconRun(name) + x : x)); // the two-column design puts an icon before each item
         if (contact.length) body.push(para('Contact', contact.join(run(two ? '   ' : ' | '))));
 
         if (two) {
@@ -1347,7 +1384,7 @@
         }
 
         const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="${W}" xmlns:r="${R}"><w:body>${body.join('') || '<w:p/>'}<w:sectPr><w:pgSz w:w="${twip(wMm)}" w:h="${twip(hMm)}"/><w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+<w:document xmlns:w="${W}" xmlns:r="${R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${body.join('') || '<w:p/>'}<w:sectPr><w:pgSz w:w="${twip(wMm)}" w:h="${twip(hMm)}"/><w:pgMar w:top="${margin}" w:right="${margin}" w:bottom="${margin}" w:left="${margin}" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`;
 
         const style = (id, name, ppr, rpr, extra = '') => `<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/>${extra}<w:qFormat/>${ppr && `<w:pPr>${ppr}</w:pPr>`}${rpr && `<w:rPr>${rpr}</w:rPr>`}</w:style>`;
         const styles = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -1355,7 +1392,7 @@
           + '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
           + style('Title', 'Title', '<w:jc w:val="center"/>', `<w:b/>${two ? '<w:caps/><w:spacing w:val="20"/>' : ''}${sz(2.1)}`)
           + style('Subtitle', 'Subtitle', '<w:spacing w:before="40"/><w:jc w:val="center"/>', sz(1.12))
-          + style('Contact', 'Contact', two ? '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="8" w:color="D5DBE1"/></w:pBdr><w:spacing w:before="100" w:after="60"/><w:jc w:val="center"/>' : '<w:spacing w:before="80"/><w:jc w:val="center"/>', sz(two ? 0.92 : 0.95))
+          + style('Contact', 'Contact', two ? '<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="8" w:color="D5DBE1"/></w:pBdr><w:spacing w:before="100" w:after="60"/><w:jc w:val="center"/>' : '<w:spacing w:before="80"/><w:jc w:val="center"/>', sz(contactEm))
           + style('Heading1', 'heading 1', `<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="${rule}"/></w:pBdr><w:spacing w:before="${two ? 220 : 240}" w:after="80"/><w:outlineLvl w:val="0"/>`,
             `<w:b/><w:caps/><w:color w:val="${accent}"/><w:spacing w:val="10"/>${sz(1.08)}`, '<w:uiPriority w:val="9"/>')
           + style('EntryTitle', 'Entry Title', '<w:keepNext/><w:spacing w:before="140"/>', '')
@@ -1374,7 +1411,7 @@
 
         return zip([
           ['[Content_Types].xml', `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${ct}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${ct}.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${ct}.numbering+xml"/><Override PartName="/word/settings.xml" ContentType="${ct}.settings+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="${ct}.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="${ct}.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="${ct}.numbering+xml"/><Override PartName="/word/settings.xml" ContentType="${ct}.settings+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>`],
           ['_rels/.rels', rels([
             `<Relationship Id="rId1" Type="${REL}/officeDocument" Target="word/document.xml"/>`,
             '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/>'])],
@@ -1390,7 +1427,9 @@
             `<Relationship Id="rId1" Type="${REL}/styles" Target="styles.xml"/>`,
             `<Relationship Id="rId2" Type="${REL}/numbering" Target="numbering.xml"/>`,
             `<Relationship Id="rId3" Type="${REL}/settings" Target="settings.xml"/>`,
-            ...links.map((u, i) => `<Relationship Id="rLink${i + 1}" Type="${REL}/hyperlink" Target="${xml(u)}" TargetMode="External"/>`)])],
+            ...links.map((u, i) => `<Relationship Id="rLink${i + 1}" Type="${REL}/hyperlink" Target="${xml(u)}" TargetMode="External"/>`),
+            ...media.map(([n], i) => `<Relationship Id="rIcon${i + 1}" Type="${REL}/image" Target="media/${n}.png"/>`)])],
+          ...media.map(([n, png]) => [`word/media/${n}.png`, png]),
         ]);
       }
 
