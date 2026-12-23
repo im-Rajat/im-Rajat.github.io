@@ -29,7 +29,7 @@ jobs:
 
       # No build cache: Zensical's docs say not to use one in CI yet.
       # Zensical is still before 1.0, so it is capped to the tested 0.1.x versions.
-      # It has the redirects and "Last update" date plugins built in, so they are not installed separately.
+      # It has the "Last update" date plugin built in, so it is not installed separately.
       - run: pip install "zensical<0.2"
 
       # Retaining our folder hack to keep the root directory clean.
@@ -47,8 +47,8 @@ jobs:
           python docs/Resources/Websites/build.py
 
       # The notes go under /Notes/ (site_url and site_dir in mkdocs.yml), the root pages go at /
-      # --clean starts from an empty cache.
-      - run: zensical build --clean
+      # --clean starts from an empty cache; --strict stops the build if a link or image is broken.
+      - run: zensical build --clean --strict
 
       - name: Add the site-root pages
         run: |

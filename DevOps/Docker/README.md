@@ -143,7 +143,7 @@ The Docker Flow:
     - `docker run -it ubuntu bash` - Start an interactive session using `-it`.
     - `docker run -d <image-name>` - Starts a container in detached mode (background) using `-d`
     -  `docker container run -p <host_port>:<container_port> <image_id>` – Map container ports to host machine
-    - `docker run -d -p 8080:80 nginx` - Map container ports to host ports using `-d`.
+    - `docker run -d -p 8080:80 nginx` - Map container ports to host ports using `-p` (`-d` runs it in background).
     - `docker run --name mycontainer nginx` - Assign a name to the container using `--name`
 
 
@@ -152,7 +152,7 @@ The Docker Flow:
     - `docker container start <container_id/name>` - Start a Stopped Container.
     - `docker container stop <container-id/name>` - Stop a Running Container.
     - `docker container restart <container_id/name>` - Restart a Container.
-    - `docker container exec -it <container_id> bash` - Run a container with it's ID.
+    - `docker container exec -it <container_id> bash` - Open a bash shell inside a running container with it's ID.
     - `docker container inspect <container-id or name>` - Displays detailed information about a container.
     - `docker container stop $(docker ps -q)` - Stops all running containers.
     - `docker container attach <container-id>` -  Attaches to a running container’s terminal.
@@ -161,7 +161,7 @@ The Docker Flow:
 - Removing Containers:
     - `docker container rm <container-id or name>` - Remove a Specific Container.
     - `docker container prune` - Remove All Stopped Containers.
-    - `docker container rm $(docker ps -aq)` - Removes all containers, including stopped ones.
+    - `docker container rm $(docker ps -aq)` - Removes all containers, including stopped ones (running ones need `-f`).
     - `docker container kill <id>` - Kills a container (forcefully stops it).
 
 - Copying Files Between Host and Container:
@@ -189,7 +189,7 @@ The Docker Flow:
 <img src="images/image_vs_container.jpg" alt="Image vs Container" width="600"/>
 
 
-## Building and Running a Dockerfile :-
+## Building and Running a Dockerfile
 
 - A Dockerfile is a text file that contains instructions for building a Docker image.
 - Each instruction in a Dockerfile creates a new layer in the image.
@@ -306,10 +306,10 @@ Check environment variables with `env`.
 ### More Dockerfile Instructions
 
 - **MAINTAINER**:  
-  `MAINTAINER Firstname Lastname <email@example.com>`
+  `MAINTAINER Firstname Lastname <email@example.com>` (deprecated, now use `LABEL maintainer="email@example.com"`)
 - **RUN**:  
   Runs a command and saves the result.  
-  Example: `RUN unzip install.zip /opt/install/`
+  Example: `RUN unzip install.zip -d /opt/install/`
 - **ADD**:  
   Adds local files or remote URLs.  
   Example: `ADD project.tar.gz /install/`
@@ -322,11 +322,11 @@ Check environment variables with `env`.
   - Shell form: `CMD echo hello`
   - Exec form: `CMD ["/bin/echo", "hello"]`
 - **EXPOSE**:  
-  Maps a port into the container.  
+  Tells which port the container listens on (it does not publish it, use `-p` for that).  
   Example: `EXPOSE 8080`
 - **VOLUME**:  
   Defines shared or ephemeral volumes.  
-  Example: `VOLUME ["/host/path/", "/container/path/"]`
+  Example: `VOLUME ["/container/path/"]` (only container path, host path can't be set in a Dockerfile)
 - **WORKDIR**:  
   Sets the working directory.  
   Example: `WORKDIR /install/`
@@ -335,13 +335,15 @@ Check environment variables with `env`.
   Example: `USER rajat` or `USER 1000`
 
 ```Dockerfile
-FROM ubuntu:16.04 as builder    (# assign image name as builder, so we can use it later)
+# assign image name as builder, so we can use it later
+FROM ubuntu:16.04 as builder
 RUN apt-get update
 RUN apt-get -y install curl
 RUN curl https://google.com | wc -c > google-size
 
 FROM alpine
-COPY --from=builder /google-size /google-size    (# copy data from one image to another, it saves space because, ubuntu image is big as compared to alpine. Alpine is small base image)
+# copy data from one image to another, it saves space because, ubuntu image is big as compared to alpine. Alpine is small base image
+COPY --from=builder /google-size /google-size
 ENTRYPOINT echo google is this big; cat google-size
 ```
 
@@ -360,7 +362,7 @@ ENTRYPOINT echo google is this big; cat google-size
 
 - Linux containers and Windows containers differ in terms of the operating system that they run on.
 - Linux containers run on a host operating system that is based on the Linux kernel, whereas Windows containers run on a host operating system that is based on the Windows kernel.
-- As a result, Windows containers can only run Windows-based applications, while Linux containers can run a wider range of applications, including those built for Linux and Windows.
+- As a result, Windows containers can only run Windows-based applications, while Linux containers can only run Linux-based applications.
 - Additionally, the management tools and ecosystem surrounding Linux containers are typically more mature and robust compared to those for Windows containers.
 
 ### Key Differences
@@ -449,7 +451,7 @@ ENTRYPOINT echo google is this big; cat google-size
 
 - You can share folders or files from the host into a container.
 - The file or folder on the host must exist before starting the container, or Docker may create an empty directory.
-- **Volume Mount (using `-v`):**
+- **Bind Mount (using `-v` with a host path):**
   - Example:  
     `docker run -it -v D:\tempdocker:/shared-folder ubuntu bash`  
     (Shares `D:\tempdocker` from Windows host to `/shared-folder` in the container)

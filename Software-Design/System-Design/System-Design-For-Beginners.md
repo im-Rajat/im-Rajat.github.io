@@ -454,7 +454,7 @@ Think of these like an Excel spreadsheet with strict rules.
 
 - **Structure:** Stores data in **tables** with rows and columns.
 - **Fixed Schema:** Wemust define the structure (what columns exist) *before* adding data. We can't just throw in a random new field for one entry.
-- **Focus:** Priorities **ACID** properties (Accuracy, Consistency, Isolation, Durability) to ensure data is 100% reliable.
+- **Focus:** Priorities **ACID** properties (Atomicity, Consistency, Isolation, Durability) to ensure data is 100% reliable.
 - **Examples:** MySQL, PostgreSQL, Oracle.
 
 ### **2 NoSQL Databases (Non-Relational)**
@@ -494,7 +494,7 @@ Think of these like a flexible file folder where you can drop different types of
 
 ---
 
-## **9.2) ACID (Accuracy, Consistency, Isolation, Durability)**
+## **9.2) ACID (Atomicity, Consistency, Isolation, Durability)**
 
 Think of ACID as the "safety rules" for databases. They guarantee that when you process data (like a payment), it happens reliably without errors or data loss.
 

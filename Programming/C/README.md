@@ -13,7 +13,7 @@ char ch = 'a';
 ch = 'l';
 
 int number = 5;       // integer variable
-number = 5.5;         // error
+number = 5.5;         // no error, but 5.5 is cut to 5 (compiler may warn)
 double number;        // error
 ```
 
@@ -48,7 +48,7 @@ scanf("%d%f", &a, &b);
 char str[20];
 scanf("%[^\n]", str);
 // Or
-gets(str);
+gets(str);    // unsafe, removed in C11; use fgets()
 ```
 
 
@@ -152,6 +152,12 @@ int main() {
         case '-':
             printf("%.1lf - %.1lf = %.1lf", n1, n2, n1 - n2);
             break;
+        case '*':
+            printf("%.1lf * %.1lf = %.1lf", n1, n2, n1 * n2);
+            break;
+        case '/':
+            printf("%.1lf / %.1lf = %.1lf", n1, n2, n1 / n2);
+            break;
         // operator doesn't match any case constant +, -, *, /
         default:
             printf("Error! operator is not correct");
@@ -231,12 +237,12 @@ Value persists until the end of the program.
 ## Arrays
 
 ```c
-int data;
+int data[100];
 
-int mark = {19, 10, 8, 17, 9};
+int mark[5] = {19, 10, 8, 17, 9};
 int mark[] = {19, 10, 8, 17, 9};
 mark[2] = -1;
-scanf("%d", &mark);
+scanf("%d", &mark[2]);
 
 // Input and store in array
 for (int i = 0; i < 5; ++i) {
@@ -252,17 +258,16 @@ for (int i = 0; i < 5; ++i) {
 
 ## Multidimensional Arrays
 
-{% raw %}
 ```c
-float x[3];
-float y;
+float x[3][4];
+float y[2][4][3];
 
 // Initialization
-int c[2] = {{1, 3, 0}, {-1, 5, 9}};
+int c[2][3] = {{1, 3, 0}, {-1, 5, 9}};
 int c[][3] = {{1, 3, 0}, {-1, 5, 9}};
-int c[2] = {1, 3, 0, -1, 5, 9};
+int c[2][3] = {1, 3, 0, -1, 5, 9};
 
-int test[2] = {
+int test[2][3][4] = {
     {{3, 4, 2, 3}, {0, -3, 9, 11}, {23, 12, 23, 2}},
     {{13, 4, 56, 3}, {5, 9, 3, 5}, {3, 1, 4, 9}}
 };
@@ -271,7 +276,6 @@ void displayNumbers(int num[][2]) {
     // code
 }
 ```
-{% endraw %}
 
 ## Pointers
 
@@ -409,7 +413,7 @@ A string is a sequence of characters terminated with `\0`.
 ```c
 char c[] = "c string";
 
-char s;
+char s[5];
 char c[] = "abcd";
 char c[50] = "abcd";
 char c[] = {'a', 'b', 'c', 'd', '\0'};
@@ -467,16 +471,16 @@ printf("%c", *(name+1));  // Output: a
 - `strcpy()`  : copy string
 - `strcmp()`  : compare strings
 - `strcat()`  : concatenate strings
-- `strlwr()`  : convert to lowercase
-- `strupr()`  : convert to uppercase
+- `strlwr()`  : convert to lowercase (not standard C, only some compilers)
+- `strupr()`  : convert to uppercase (not standard C, only some compilers)
 
 
 ### gets() and puts()
 
 ```c
-char name;
+char name[30];
 printf("Enter name: ");
-gets(name);     // Read string
+gets(name);     // Read string (unsafe, removed in C11)
 printf("Name: ");
 puts(name);     // Display string
 return 0;
@@ -665,7 +669,7 @@ union car {
 
 **Access members:** Use `.` for variable, `->` for pointer.
 
-- Size is that of largest element.
+- Size is that of largest element (can be a bit more due to padding).
 - All members share the same memory.
 
 
@@ -682,7 +686,7 @@ enum suit {
     spades = 3,
 };
 
-enum boolean {false, true};
+enum boolean {false, true};  // error in C23 (true/false are keywords now)
 enum boolean check; // declaring an enum variable
 
 enum week {Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday};

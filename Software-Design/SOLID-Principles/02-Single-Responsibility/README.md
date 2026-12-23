@@ -7,7 +7,7 @@
 - Below Employee class contains personal details, business logic to perform a few calculations, and DB logic to save/update.
 - Our class is tightly coupled, hard to maintain, multiple reasons to modify this class.
 
-```cpp
+```java
 public class Employee {
     private String fullName;
     private String dateOfJoining;
@@ -22,7 +22,7 @@ public class Employee {
 
     // data persistence logic
     public Employee saveEmployee(Employee emp) {...}
-    public Employee updateEmployee(Employee emp) ...}
+    public Employee updateEmployee(Employee emp) {...}
 }
 ```
 

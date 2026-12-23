@@ -4,7 +4,7 @@
 
 * **The Core Concept:** A Singleton is a class designed so that we only ever create **one single instance** of it during our entire program. It also provides us with a global way to access that specific instance.
 * **The Best Approach:** In modern C++ (C++11 and newer), we use the **Meyers' Singleton**. 
-* **Why We Use It:** It is incredibly safe and clean. It automatically handles thread-safety and takes care of memory cleanup for us, which means we don't have to worry about manual deletions or memory leaks.
+* **Why We Use It:** It is incredibly safe and clean. It automatically handles thread-safe creation and takes care of memory cleanup for us, which means we don't have to worry about manual deletions or memory leaks.
 
 ### The Modern Reference Way (`&`) vs. The Classic Pointer Way (`*`)
 
@@ -83,9 +83,9 @@ int main() {
 
 ### Scenario 2: The Central Logger (Using the Modern Reference Way)
 
-Imagine our program is very large, and we want it to write warning messages to a log file. We create a single `Logger` Singleton to act as a strict gatekeeper, ensuring messages are safely written one at a time.
+Imagine our program is very large, and we want it to write warning messages to a log file. We create a single `Logger` Singleton to act as a strict gatekeeper, ensuring messages are safely written one at a time (for this, `logMessage` also needs a `std::mutex`; the Singleton only makes creation thread-safe).
 
-Here is how we build it using the **modern Meyers' Singleton approach**. Notice how much cleaner it is! There is no manual `new`, no outside initialization, and it is completely thread-safe.
+Here is how we build it using the **modern Meyers' Singleton approach**. Notice how much cleaner it is! There is no manual `new`, no outside initialization, and creating it is thread-safe.
 
 ```cpp
 #include <iostream>

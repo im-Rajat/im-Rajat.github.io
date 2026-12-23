@@ -44,7 +44,7 @@
 ### **Stage 3: Output (Building the Answer)**
 
 - Finally, the AI generates our response piece by piece, token by token.
-- It predicts and builds the answer one single word at a time, basing its guesses on all the previous words.
+- It predicts and builds the answer one single token (a word or part of a word) at a time, basing its guesses on all the previous tokens.
 
 ## Key Limitations of Generative AI
 

@@ -117,7 +117,7 @@ https://github.com/LinkedInLearning/learning-jenkins-3003221/tree/01_02
 	- @daily
 	- @midnight (To run any time after 12AM and before 3AM)
 	- @weekly
-	- @annualy
+	- @annually
 
 #### Time Zones :
 - Time zones are relative to the server
@@ -152,18 +152,23 @@ https://github.com/LinkedInLearning/learning-jenkins-3003221/tree/01_02
 - **Pipeline stages:** Stages are sections of the pipeline
     ```
     pipeline {
+        agent any
         stages{
             stage ('Build') {
-                Steps {
-                    Echo "Checking out code…"
-                }
-                Steps {
-                    Echo "Compiling code…"
+                steps {
+                    echo "Checking out code…"
+                    echo "Compiling code…"
                 }
             }
             stage ('Test') {
+                steps {
+                    echo "Testing code…"
+                }
             }
             stage ('Deploy') {
+                steps {
+                    echo "Deploying code…"
+                }
             }
         }
     }

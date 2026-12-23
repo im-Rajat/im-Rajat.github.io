@@ -1,5 +1,7 @@
 # Share Market Basics
 
+See also: [Mutual Funds](Mutual-Funds.md)
+
 
 **Market Cap** : Share Value * No. of Share
 
@@ -43,11 +45,11 @@
 
 **Asset Turnover (X)** : You had buy a machine at Rs.100 then sell product made using that machine of Rs.500. That's the asset turnover. Turnover of a company using its assets. More asset turnover, more it's good.
 
-**Cash Cycle (Days)** : Also known as cash conversion ratio. The difference in investing money and selling/getting profile. Less cash cycle more it's good.
+**Cash Cycle (Days)** : Also known as cash conversion cycle. The difference in investing money and selling/getting profile. Less cash cycle more it's good.
 
 **Split** : Splitting the face value, to decrease the share price. More no. of shares.
 
-**Bonus Issue** : will issue more shares to customers, Increase the no. of shares with decreasing the face value. But it will decrease the book value.
+**Bonus Issue** : will issue more free shares to shareholders, Increase the no. of shares but face value stays same (reserves become share capital). But it will decrease the book value per share.
 
 **Profile & Loss statement and Cashflow** : Compare total of Net profit in profile & loss statement with operating cash flow in cashflow, if net profit >>>>>>>> cash flow then the company showing got profit but didn't receive in cash. 4-5 % difference is fine. (compare for last 5 years)
 
@@ -68,7 +70,7 @@
 
 **Contingent Liabilities** : Loss that's not confirm but can happen and then require money to give.
 
-**NIM (Net Interest Margin)** : Total Interest given by Bank. (Total Interest Received - Total Interest Given) %
+**NIM (Net Interest Margin)** : Net Interest earned by Bank. (Total Interest Received - Total Interest Given) / Interest earning Assets %
 
 **Spread** : Difference between the interest given and taken.
 
@@ -83,7 +85,7 @@ If Debt is Rs.0 look into ROE, High Debt look into ROCE.
 Equity = Share Capital + Total Reserves  
 **ROE** = Net Profit / Equity (interest not included)  
 Less Total Reserve can be used to increase ROE. (Check Total Reserve and div yield also while checking ROE). High dividend can be used to show higher ROE.   
-**ROCE** = Operating Profit / Equity + Borrowings (debt) (interest included)
+**ROCE** = Operating Profit / (Equity + Borrowings (debt)) (interest included)
 
 **Total Reserve** = Profit earned that's not windrow, instead invested in business.
 
@@ -94,7 +96,7 @@ Less Total Reserve can be used to increase ROE. (Check Total Reserve and div yie
 **Price to Cash Flow** : If Share Value / Price to Cash Flow is < EPS (Cash received is less compared to EPS)  
 **Cash Flow per Share** : Share Value / Price to Cash Flow
 
-**Interest Coverage (%)** : No. of times profit company gaining against interest of loan (Operating Profit / Interest) Greater is better. Minimum 4-5 %
+**Interest Coverage (X)** : No. of times profit company gaining against interest of loan (Operating Profit / Interest) Greater is better. Minimum 4-5 times
 
 **Quick Ratio (X)** : Company had taken short term loan/liability. (Must greater than 0.8, 1 is good)
 
@@ -107,8 +109,8 @@ Less Total Reserve can be used to increase ROE. (Check Total Reserve and div yie
 **Sister Companies** : The Companies whose parent company is same.  
 
 **P&L Statement (Profit and Loss)** : Shows 1 year performance of a company.  
-**Balance Sheet** : Shows company performance till that year.  
-**Quarterly Result** : Its important when you want to check performance of a company not in whole year but in a particular quarter (month). Helps in understanding of business. It which quarter business in performing well or bad. Good to compare quarter with old and latest year. (Year on Year quarter comparison)
+**Balance Sheet** : Shows company position (assets, liabilities, equity) at the end of that year.  
+**Quarterly Result** : Its important when you want to check performance of a company not in whole year but in a particular quarter (3 months). Helps in understanding of business. It which quarter business in performing well or bad. Good to compare quarter with old and latest year. (Year on Year quarter comparison)
 
 **CFO / Pat Ratio** : This ratio defined that how much part of net profit converting to cash. If  > 1 Good, else Bad. (Not applicable on those companies whose projects are long term and cash can't be realized up-front, take time to receive actual cash) (Not useful in Banks, NBFCs, Real Estate, Infrastructure)
 
@@ -135,7 +137,7 @@ Banking stock can't be measured using above analysis. Also not applicable on tho
 
 **How Companies increase ROE** :  
 	1) Increase margin (per unit) sell at higher cost.  
-	2) Sell at less selling price not sell more units/volume.  
+	2) Sell at less selling price to sell more units/volume.  
 	3) Invest using Equity + Debt (Debt not include while calculating ROE)  
 
 If ROE is good, also check Debt Amount. ROE can be increased using more Debt (Loan)

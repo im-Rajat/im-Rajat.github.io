@@ -24,7 +24,7 @@
     - **Purpose**: Both are used for graph traversal and are very similar.
     - **DFS**: Starts from a vertex and explores as far as possible along each branch before backtracking. Implemented using a stack
     - **BFS**: Explores neighboring vertices first before moving to deeper unvisited vertices. Implemented using a queue.
-    - **Applications**: BFS is used to find the shortest path between two vertices. Dijkstra's algorithm is a related algorithm for shortest path. Topological Sort is closely related to DFS and is essential for coding interviews
+    - **Applications**: BFS is used to find the shortest path between two vertices (in an unweighted graph). Dijkstra's algorithm is a related algorithm for shortest path. Topological Sort is closely related to DFS and is essential for coding interviews
 - Subset Pattern
 - Fast & Slow Pointers
 - In-place Reversal
@@ -82,6 +82,12 @@
 - DSA Beginner : <https://github.com/SagarKumar04/December-2021-Beginner-DSA>
 - A2Z DSA Sheet : <https://github.com/ManishK4514/Strivers-A2Z-DSA-Sheet/tree/main>
 - Low Level Design of Splitwise : <https://leetcode.com/discuss/study-guide/2154270/low-level-design-of-splitwise>
+
+## More Notes
+
+- [Algorithms](Algorithms.md)
+- [LeetCode Problems](LeetCode-Problems.md)
+- [LeetCode Amazon Questions](LeetCode-Amazon-Questions.md)
 
 ## References
 

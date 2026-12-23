@@ -18,7 +18,7 @@ Here is a detailed, jargon-free breakdown of the main types of mutual funds.
 *   **Mid-Cap Funds:** They buy medium-sized companies. These have more room to grow than large companies, but they are also riskier if the economy slows down.
 *   **Small-Cap Funds:** They buy small, emerging companies. Think of these as speedboats-they can go incredibly fast and give massive returns, but they bounce around violently in choppy waters. Highly risky.
 *   **Sectoral/Thematic Funds:** They only buy companies in one specific industry (like IT, Banking, or Pharma). If that sector does poorly, your entire investment suffers. Best avoided by beginners.
-*   **ELSS (Equity Linked Savings Scheme):** A special type of equity fund with a mandatory 3-year lock-in period. The main attraction is a tax deduction of up to ₹1.5 lakh per year under Section 80C of the Income Tax Act. If you need to save tax *and* grow wealth, this is the go-to option for beginners.
+*   **ELSS (Equity Linked Savings Scheme):** A special type of equity fund with a mandatory 3-year lock-in period. The main attraction is a tax deduction of up to ₹1.5 lakh per year under Section 80C of the Income Tax Act (Section 123 in the new Income-tax Act, 2025, from April 2026), only in the old tax regime. If you need to save tax *and* grow wealth, this is the go-to option for beginners.
 
 ---
 
@@ -30,7 +30,7 @@ Here is a detailed, jargon-free breakdown of the main types of mutual funds.
 
 **Sub-types of Debt Funds:**
 
-*   **Liquid Funds:** They lend money for a maximum of 91 days. This is the safest fund category in existence. It is basically an alternative to a bank savings account.
+*   **Liquid Funds:** They lend money for a maximum of 91 days. This is one of the safest fund categories. It is basically an alternative to a bank savings account.
 *   **Short Duration Funds:** They lend money for 1 to 3 years. Good for goals like saving for a car downpayment.
 *   **Gilt Funds:** They only lend money to the Government of India. There is zero risk of the government defaulting, but the value can fluctuate based on national interest rates.
 
@@ -67,7 +67,7 @@ Because there is no highly paid manager, the fees (called the **Expense Ratio** 
 2. **Got money you need in 1-3 years?** Put it in a **Short Duration Debt Fund** or an **Arbitrage Fund**.
 3. **Got money you need in 3-5 years?** Put it in an **Aggressive Hybrid Fund** - you get equity growth with a built-in safety cushion.
 4. **Got money you don't need for 10 years?** Set up a monthly SIP in a **Nifty 50 Index Fund** and go to sleep.
-5. **Want to save on income tax?** Invest up to ₹1.5 lakh per year in an **ELSS Fund** to claim a deduction under Section 80C.
+5. **Want to save on income tax?** Invest up to ₹1.5 lakh per year in an **ELSS Fund** to claim a deduction under Section 80C / Section 123 (old tax regime only).
 6. **No idea where to start?** A **Nifty 50 Index Fund** (for long-term growth) + a **Liquid Fund** (for your emergency cash) is genuinely all most people ever need.
 
 ---

@@ -12,7 +12,7 @@
 ```java
 // High-level module
 class LightSwitch {
-    private Bulb bulb;
+    private LEDBulb bulb;
 
     public LightSwitch() {
         this.bulb = new LEDBulb();  // High-level module depends on a specific low-level module

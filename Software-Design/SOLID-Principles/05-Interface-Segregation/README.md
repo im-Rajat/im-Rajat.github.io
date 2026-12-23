@@ -11,9 +11,9 @@
 
 ```java
 public interface Vehicle {
-    void accelerate() {}
-    void applyBreaks() {}
-    void fly() {}
+    void accelerate();
+    void applyBreaks();
+    void fly();
 }
 
 public class Aeroplane implements Vehicle {
@@ -51,12 +51,12 @@ public class Bus implements Vehicle {
 
 ```java
 public interface Vehicle {
-    void accelerate() {}
-    void applyBreaks() {}
+    void accelerate();
+    void applyBreaks();
 }
 
 public interface Flyable {
-    void fly() {}
+    void fly();
 }
 
 public class Aeroplane implements Vehicle, Flyable {

@@ -10,7 +10,7 @@
 ```java
 public class EmployeeSalary {
     public long calculateSalary(Employee emp) {
-        long salary = null;
+        long salary = 0;
 
         if (emp.getType().equals("PERMANENT")) {
             salary = (totalWorkingDay * basicPay) + getCompanyBenefits() + getBonus();
@@ -18,9 +18,9 @@ public class EmployeeSalary {
         else if (emp.getType().equals("CONTRACT")) {
             salary = (totalWorkingDay * basicPay);
         }
-    }
 
-    return salary;
+        return salary;
+    }
 }
 ```
 
@@ -37,14 +37,14 @@ public interface EmployeeSalary {
 public class PermanentEmployeeSalary implements EmployeeSalary {
     @Override
     public long calculateSalary() {
-        salary = (totalWorkingDay * basicPay) + getCompanyBenefits() + getBonus();
+        return (totalWorkingDay * basicPay) + getCompanyBenefits() + getBonus();
     }
 }
 
 public class ContractEmployeeSalary implements EmployeeSalary {
     @Override
     public long calculateSalary() {
-        salary = (totalWorkingDay * basicPay);
+        return (totalWorkingDay * basicPay);
     }
 }
 ```

@@ -26,13 +26,13 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - [Git Restore](#git-restore)
 - [Deleting Files](#deleting-files)
 - [Renaming File](#renaming-file)
-- [Diff & Patch](#diff--patch)
+- [Diff and Patch](#diff-and-patch)
 - [Logging](#logging)
 - [Use .gitignore](#use-gitignore)
 - [Git Stash](#git-stash)
 - [Update Forked Branch](#update-forked-branch)
 - [Transfer Changes from Forked to Main Repository](#transfer-changes-from-forked-to-main-repository)
-- [Changing History](#changing-history)
+- [Changing History](#changing-historyfiles)
 - [Miscellaneous](#miscellaneous)
 - [GitHub](#github)
     - [Why GitHub?](#why-github)
@@ -81,11 +81,11 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
     - `git init`
     - `git checkout -b main`
 - After running these initialize command, we will something similar like:
-    - `Initialized empty Git repository in /home/<user>/Cats/.git/`
+    - `Initialized empty Git repository in /home/<user>/NewProject/.git/`
     - `Switched to a new branch 'main'`
 - Get help from Git:
     - `git --help`
-    - `git <any_command> -help` - see all the available options for the specific command, for example: `git commit -help`
+    - `git <any_command> --help` - see all the available options for the specific command, for example: `git commit --help`
     - `git help --all` -  see all possible commands
 
 ### Push Local Repository to GitHub
@@ -95,7 +95,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - We need to get https link of the GitHub Repository from GitHub.
 - `git remote add origin URL` specifies that we are adding a remote repository, with the specified `URL`, as an `origin` to our local Git repo.
     - `git remote add origin https://github.com/im-Rajat/Git.git`
-- Instead of above line use:
+- To use a token, after above line use:
     - `git remote set-url origin https://<githubtoken>@github.com/<username>/<repositoryname>.git` : Need to have a Personal Access Token
 - We need push our main branch to the origin url, and set it as the default remote branch:
     - `git push --set-upstream origin main`
@@ -135,7 +135,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - Make a commit without a commit message or blank commit message:
     - `git commit --allow-empty-message --no-edit`
 - To create an empty Git commit with a specified commit message:
-    - `git commit --allow-empty -m "Commit Message`
+    - `git commit --allow-empty -m "Commit Message"`
     -  It's useful when we want to make a commit that doesn't introduce any changes but serves a specific purpose, such as triggering a CI/CD pipeline or marking a milestone.
 
 #### Git Commit without Stage:
@@ -216,7 +216,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - Resolve Conflicts (if any):
     - Git will automatically merge most changes, but it may encounter conflicts if different branches modified the same file sections.
     - We manually need to edit the conflicted files to resolve the differences.
-    - And Stage the resolved files with `git add.`
+    - And Stage the resolved files with `git add .`
 - Push Changes (if necessary):
     - After a successful merge, we may need to push the changes to the remote repository to make them available to others
     - `git push origin main`
@@ -276,19 +276,19 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - Revert everything to the last commit:
     - `git reset --hard`
 - `git reset <commit-id>` : unstage commit
-- `git reset --hard <commit-id>` : dangerous command - this command will delete any commits, before the commit-id and also it will change all the files
+- `git reset --hard <commit-id>` : dangerous command - this command will delete any commits, after the commit-id and also it will change all the files
 - Git restore only works with changes in a file, not with new created file, it won't delete it. Git isn't doing anything with untracked files. We need to delete the new file manually. But we deleted a new file and then restore it, it will work and restore the deleted file.
 - Git clean command lets us remove all un track files and directories from our branch super quickly:
-    - `git clean` : only show what would be removed without actually removing anything
+    - `git clean` : without `-f` (or `-n`) it removes nothing and only shows an error
 - Dry run, will show what will delete, good to run this first:
     - `git clean -n` (-n or --dry-run)
-- `git clean -n` and `git clean` without any options both show what untracked files would be removed
+- `git clean -n` shows what untracked files would be removed, `git clean` without any options removes nothing
 - To perform the actual clean operation:
     - `git clean -f`
 - Remove untracked directories in addition to untracked files.
-    - `git clean -d`
+    - `git clean -d` (use with `-f`: `git clean -fd`)
 - Remove untracked files and directories even if they are ignored by .gitignore rules:
-    - `git clean -x` 
+    - `git clean -x` (use with `-f`: `git clean -fdx`)
 
 
 ### Deleting Files
@@ -305,7 +305,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - We can use git command, `git mv old_name.txt new_name.txt`, this step also do the staging (`git add .`) itself.
 
 
-### Diff & Patch
+### Diff and Patch
 
 - Diff of what is changed but not staged:
     - `git diff`
@@ -342,7 +342,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - Global ignore File:
     - `git config --global core.excludesfile </path/to/global_ignore.txt>` (whenever we create a new project, it will pick up this file automatically)
 -  To remove files from the index (also known as the cache or to unstage them) without deleting them from the working directory or the filesystem
-    - `git rm --cached .`
+    - `git rm -r --cached .`
     - `git rm --cached file_name` - for single file
     
 ### Git Stash
@@ -379,7 +379,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 ### Update Forked Branch
 
 - List remote repositories:
-    - `git remove -v`
+    - `git remote -v`
 - If a new branch has been added to the original repository, it will not automatically appear in our forked repository.
 - We will need to fetch the changes from the original repository and merge them into our forked repository.
 - To do this, we can follow these steps:
@@ -387,7 +387,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
     - Add the original repository as a remote by running the command:
         - `git remote add upstream <original_repository_url>`
     - Fetch the changes from the original repository by running the command:
-        - `git fetch upstream.`
+        - `git fetch upstream`
     - Merge the changes into our forked repository by running the command:
         - `git merge upstream/<branch_name>` : Replace <branch_name> with the name of the branch that was added to the original repository. 
 - After following these steps, the new branch should now be available in our forked repository.
@@ -422,12 +422,12 @@ git push origin mainUpdateGit
 - Amending use to modify changes without new commit, add change into last commit.
 - Command we use to add an item to a previous commit:
     - `git commit --amend` : redirect to editor to update the commit message if we want to
-- `git commit -am "New commit message"` : update the commit message if we want to in terminal itself.
-- `git commit -amend --no-edit` : no edit means, leave the message same as what we did in last commit
+- `git commit --amend -m "New commit message"` : update the commit message if we want to in terminal itself.
+- `git commit --amend --no-edit` : no edit means, leave the message same as what we did in last commit
 - Rebasing is another way of changing history, and designed to take the commits from one branch and apply them to another.
 - `git rebase <branch>/<commit>`
 - `git rebase --interactive <branch>/<commit>`
-- `git rebase -i HEAD-2` : to back 2 step, redirect to editor
+- `git rebase -i HEAD~2` : to back 2 step, redirect to editor
 - `git rebase -i --root` : redirect to editor
 - `git rebase origin/master` : It finds the exact moment our branch split from master. It temporarily lifts all our unique commits off the branch, updates our branch's starting point to the absolute latest tip of master, and then reapplies our commits one by one on top of that new base.
 - `git restore --source=origin/master --staged --worktree .` : To match current branch exactly with master while keeping the commits.
@@ -467,7 +467,7 @@ git push origin mainUpdateGit
 - Fetch:
     - If we already have a copy of the repository on our local hard drive, to sync the information from GitHub to local, we can issue a git fetch command.
     - Fetch download information and brings that information to our local repo
-    - It actually do anything with the information, we need to run git merge after running git fetch command.
+    - It doesn't actually do anything with the information, we need to run git merge after running git fetch command.
 - Pull:
     - Git pull is a combination of doing a fetch, but also merging the data that is in our remote with our local version.
 
@@ -482,5 +482,6 @@ git push origin mainUpdateGit
 - https://learngitbranching.js.org/
 - https://profy.dev/project/github-minesweeper/cheatsheet
 - https://github.com/profydev/github-minesweeper-im-Rajat
-- https://www.linkedin.com/learning/learning-git-and-github-14213624/https://github.com/LinkedInLearning/learning-git-github-2421501
+- https://www.linkedin.com/learning/learning-git-and-github-14213624/
+- https://github.com/LinkedInLearning/learning-git-github-2421501
 - ChatGPT
