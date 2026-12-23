@@ -1,33 +1,64 @@
-site_name: Rajat's Notes
-site_url: https://im-rajat.github.io/Notes/
+site_name: Rajat's Notes                       # Name shown in the header and browser tab
+site_url: https://im-rajat.github.io/Notes/    # Address of the live website
+site_dir: site/Notes                           # The notes are built into site/Notes, the root pages are added next to it by the workflow
+# One-line description that search engines (Google etc.) show for the site
+site_description: "My personal notes: programming, software design, DevOps, systems, AI, interviews and more."
 repo_url: https://github.com/im-Rajat/im-Rajat.github.io
+repo_name: im-Rajat/im-Rajat.github.io         # Text shown next to the GitHub icon
 edit_uri: edit/main/          # Pages are copied from the repo root, so their docs path is also their repo path
+
+# Footer at the bottom of every page: my name and links
+copyright: Copyright &copy; Rajat Kumar        # Text shown at the bottom of every page
+extra:
+  social:                                      # Icons shown at the bottom of every page
+    - icon: fontawesome/brands/github
+      link: https://github.com/im-Rajat/
+      name: GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/imRajat/
+      name: LinkedIn
 
 theme:
   name: material
+  # variant: classic          # Zensical only: the old Material look. Off = Zensical's newer "modern" look (in use)
   features:
     - navigation.tabs         # Adds a top navigation bar for better organization
     - navigation.sections     # Groups items under bold headers on the left
     - navigation.top          # Adds a "Back to top" button on long pages
     - navigation.instant      # Prevents full page reloads
     - navigation.indexes      # Allows folders to act as clickable pages
+    - navigation.footer       # Previous / Next buttons at the bottom of each page
+    - toc.follow              # "On this page" list scrolls along with the page
     # - navigation.tracking     # Updates the URL hash as you scroll
     - search.suggest          # Provides search suggestions as you type
     - search.highlight        # Highlights search terms in the results
+    - search.share            # Button to copy a link to the current search
     - content.code.copy       # Critical for your C++/Java notes
     - content.action.edit     # "Edit this page" button, linking to the file on GitHub
     # - toc.integrate           # Shows the table of contents in the sidebar
   
-  # Adds a Light/Dark mode toggle (Developers expect this)
+  # Light/Dark mode toggle. Starts with the computer's own setting, then toggles: system -> light -> dark
   palette:
-    - scheme: default
+    - media: "(prefers-color-scheme)"          # Follow the computer's setting
+      primary: indigo         # Main colour: headings, links, top stripe
+      accent: orange          # Hover and highlight colour
+      toggle:
+        icon: material/brightness-auto
+        name: Switch to light mode
+    - media: "(prefers-color-scheme: light)"   # Light mode
+      primary: indigo
+      accent: orange
+      scheme: default
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
-    - scheme: slate
+    - media: "(prefers-color-scheme: dark)"    # Dark mode
+      primary: indigo
+      accent: orange
+      scheme: slate
       toggle:
         icon: material/brightness-4
-        name: Switch to light mode
+        name: Switch to system preference
 
 docs_dir: 'docs'
 
@@ -111,6 +142,9 @@ plugins:
         'Resources/Websites/README.md': 'https://im-rajat.github.io/Websites/'
 
 markdown_extensions:
+  - toc:                      # Table of contents ("On this page") built from the headings
+      title: Table of Contents  # Heading above the list on the right of each page
+      permalink: true         # Link icon next to each heading, to link straight to that section
   - tables                    # Enables GitHub-style tables
   - sane_lists                # Fixes common list formatting issues
   - admonition                # Adds support for note/warning/info blocks
@@ -131,3 +165,7 @@ markdown_extensions:
       pygments_lang_class: true
   - pymdownx.arithmatex:      # Renders complex math and Big-O notation (needs MathJax in extra_javascript before math shows up)
       generic: true
+
+# Our own colour and layout tweaks: wider page, indigo headings, tinted backgrounds, indigo top
+extra_css:
+  - assets/stylesheets/extra.css
