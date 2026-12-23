@@ -266,10 +266,10 @@ First, calculate how many people are doing things (Reading vs. Writing).
 - **Daily Active Users (DAU):** 100 Million users.
 - **Writes (Posting Tweets):**
   - If 1 user posts 10 tweets/day.
-  - 100 Million  10 = **1 Billion tweets per day.**
+  - 100 Million x 10 = **1 Billion tweets per day.**
 - **Reads (Viewing Tweets):**
   - If 1 user reads 1,000 tweets/day.
-  - 100 Million  1,000 = **100 Billion reads per day.**
+  - 100 Million x 1,000 = **100 Billion reads per day.**
 
 #### **B. Storage Estimation (Hard Drive Space)**
 
@@ -281,11 +281,11 @@ Next, calculate how much space these tweets take up every day.
 
 **The Math:**
 
-- **Text Storage:** 1 Billion tweets  500 bytes = **~0.5 TB** (approx 1 TB for ease).
-- **Photo Storage:** 100 Million photos  2 MB = **200 TB** (Wait, let's look at the rough math in the prompt: 2MB  500 Million was the approximation used there, resulting in **1 PB**).
-- **Total Daily Storage:** **1 PB (Petabyte)** per day.
+- **Text Storage:** 1 Billion tweets x 500 bytes = **~0.5 TB** (approx 1 TB for ease).
+- **Photo Storage:** 100 Million photos x 2 MB = **200 TB**.
+- **Total Daily Storage:** text + photos is about **200 TB** per day (the tiny ~1 TB of text is ignored).
 
-*(Note: In estimations, if one number (1 PB) is massive and the other (1 TB) is tiny, we just ignore the tiny one.)*
+*(Note: In estimations, if one number (200 TB of photos) is massive and the other (1 TB of text) is tiny, we just ignore the tiny one.)*
 
 #### **C. Resource Estimation (Servers & CPUs)**
 
@@ -296,7 +296,7 @@ Finally, calculate how many actual computers (servers) you need to buy.
 
 **The Math:**
 
-- **Total Work Needed:** 10,000 requests  10ms = **100,000 ms** of work every second.
+- **Total Work Needed:** 10,000 requests x 10ms = **100,000 ms** of work every second.
 - **Capacity of 1 CPU Core:** A single core can do 1,000 ms of work in one second.
 - **Cores Needed:** 100,000 / 1,000 = **100 Cores.**
 - **Servers Needed:** If 1 Server has 4 Cores...

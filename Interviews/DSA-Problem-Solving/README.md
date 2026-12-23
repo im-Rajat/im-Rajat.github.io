@@ -71,7 +71,6 @@
 - Binary Search : <https://leetcode.com/discuss/general-discussion/691825/Binary-Search-for-Beginners-Problems-or-Patterns-or-Sample-solutions>
 - Greedy : <https://leetcode.com/discuss/general-discussion/669996/greedy-for-beginners-problems-sample-solutions>
 - Graph : <https://leetcode.com/discuss/general-discussion/655708/graph-for-beginners-problems-pattern-sample-solutions/>
-- DP for Beginners [Problems | Patterns | Sample Solutions] : <https://leetcode.com/discuss/general-discussion/662866/Dynamic-Programming-for-Practice-Problems-Patterns-and-Sample-Solutions>
 
 ## DSA/Coding :
 
