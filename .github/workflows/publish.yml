@@ -26,17 +26,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
-          
-      - run: echo "cache_id=$(date --utc '+%V')" >> $GITHUB_ENV 
-      
-      - uses: actions/cache@v4
-        with:
-          key: mkdocs-material-${{ env.cache_id }}
-          path: .cache
-          restore-keys: |
-            mkdocs-material-
-            
-      - run: pip install mkdocs-material mkdocs-redirects mkdocs-git-revision-date-localized-plugin
+
+      # No build cache: Zensical's docs say not to use one in CI yet.
+      # Zensical is still before 1.0, so it is capped to the tested 0.1.x versions.
+      # It has the redirects and "Last update" date plugins built in, so they are not installed separately.
+      - run: pip install "zensical<0.2"
 
       # Retaining our folder hack to keep the root directory clean.
       # docs/ is a git worktree (a second checkout sharing this repo's history) rather than a plain copy,
@@ -52,8 +46,9 @@ jobs:
           python docs/AI/Prompts/build.py
           python docs/Resources/Websites/build.py
 
-      # The notes go under /Notes/ (site_url in mkdocs.yml), the root pages go at /
-      - run: mkdocs build --site-dir site/Notes
+      # The notes go under /Notes/ (site_url and site_dir in mkdocs.yml), the root pages go at /
+      # --clean starts from an empty cache.
+      - run: zensical build --clean
 
       - name: Add the site-root pages
         run: |
