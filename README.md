@@ -5,7 +5,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 💻 [Programming](Programming/README.md)
 
 * **[C](Programming/C/README.md)**: Language basics, I/O, and pointers.
-* **[C++](Programming/CPP/README.md)**, **[Java](Programming/Java/README.md)**, **[Python](Programming/Python/README.md)**, **[Django](Programming/Django/README.md)**, **[SQL](Programming/SQL/README.md)**: Each lives in its own repository.
+* **[C++](Programming/CPP/README.md)**, **[Java](Programming/Java/README.md)**, **[Python](Programming/Python/README.md)**, **[Django](Programming/Django/README.md)**, **[SQL](Programming/SQL/README.md)**: Each lives in its own repository. Django is part of the Python repository.
 
 ## 🏗️ [Software Design](Software-Design/README.md)
 
