@@ -13,7 +13,7 @@
 - [Java Programming Course](https://github.com/im-Rajat/Java/blob/main/000-Archived/Java-Programming-Course/Java-Programing-Course-Notes-Combined.pdf)
 - [Java Basic Tutorial](https://github.com/im-Rajat/Java/blob/main/000-Archived/OneNote-Notes/Java-Basic-Tutorial.pdf)
 - [Java Interview Questions](https://github.com/im-Rajat/Java/blob/main/000-Archived/OneNote-Notes/Java-Interview-Questions.pdf)
-- [AI Module](https://github.com/im-Rajat/Computer-Vision/blob/main/00_Archived/AI-Module.pdf)
+- [AI Module](https://github.com/im-Rajat/Python/blob/main/000-Archived/AI-Module/AI-Module.pdf)
 - [Python](https://github.com/im-Rajat/Python/blob/main/000-Archived/Python/Python.pdf)
 - [Django](https://github.com/im-Rajat/Python/blob/main/000-Archived/Django/Django.pdf)
 - [MQTT](MQTT.pdf)

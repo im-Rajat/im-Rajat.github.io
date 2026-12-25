@@ -32,7 +32,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 
 * **[Generative AI for Beginners](AI/Courses/Generative-AI-for-Beginners.md)**: Course notes on fundamentals, tools, and prompts.
 * **[Prompts](https://im-rajat.github.io/Notes/AI/Prompts/)**: Searchable prompt library for work, learning, images and personal use.
-* **[Computer Vision](AI/Computer-Vision/README.md)**: Lives in its own repository.
+* **[Computer Vision](AI/Computer-Vision/README.md)**: Part of the Python repository.
 
 ## 🎯 [Interviews](Interviews/README.md)
 
