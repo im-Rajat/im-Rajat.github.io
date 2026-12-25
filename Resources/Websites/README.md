@@ -2,6 +2,7 @@
 
 ### Important/Financial :
 - Purchasing Power Parity Calculator to compare Money/Salary of 2 Countries    →    <https://www.chrislross.com/PPPConverter>
+- Delhi Wholesale Markets: 16 Markets and What They Sell    →    https://import-wholesale.com/playbooks/delhi-wholesale-markets-16-markets-and-what-they-sell?utm_source=sp_auto_dm&utm_referrer=sp_auto_dm#why-delhi
 - Analyse Stock Market	- 	<https://intradayscreener.com/app>
 - Analyse Stock Market for Intraday	- 	<https://intradayscreener.com/app/price-action-scanner-intraday>
 - Track Price History	- 	<https://pricehistoryapp.com>
