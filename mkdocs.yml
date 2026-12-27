@@ -20,6 +20,9 @@ extra:
 
 theme:
   name: material
+  font:
+    text: Inter
+    code: JetBrains Mono
   # variant: classic          # Zensical only: the old Material look. Off = Zensical's newer "modern" look (in use)
   features:
     - navigation.tabs         # Adds a top navigation bar for better organization
@@ -38,23 +41,24 @@ theme:
     # - toc.integrate           # Shows the table of contents in the sidebar
   
   # Light/Dark mode toggle. Starts with the computer's own setting, then toggles: system -> light -> dark
+  # Exact portfolio colours (#080808 bg, #47d7ac mint-teal accent) are applied in assets/stylesheets/extra.css
   palette:
     - media: "(prefers-color-scheme)"          # Follow the computer's setting
-      primary: indigo         # Main colour: headings, links, top stripe
-      accent: orange          # Hover and highlight colour
+      primary: teal           # Main colour: headings, links, top stripe
+      accent: cyan            # Hover and highlight colour
       toggle:
         icon: material/brightness-auto
         name: Switch to light mode
     - media: "(prefers-color-scheme: light)"   # Light mode
-      primary: indigo
-      accent: orange
+      primary: teal
+      accent: cyan
       scheme: default
       toggle:
         icon: material/brightness-7
         name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"    # Dark mode
-      primary: indigo
-      accent: orange
+      primary: teal
+      accent: cyan
       scheme: slate
       toggle:
         icon: material/brightness-4
