@@ -12,17 +12,17 @@ It’s our Digital Communication system (DCS) project, in which we have implemen
 
 ![Transmitter block diagram](Transmitter-Block-Diagram.png)
 
-![Transmitter front panel (BPSK)](Transmitter-Front-Panel-(BPSK).png)
+![Transmitter front panel (BPSK)](Transmitter-Front-Panel-BPSK.png)
 
-![Transmitter front panel (QPSK)](Transmitter-Front-Panel-(QPSK).png)
+![Transmitter front panel (QPSK)](Transmitter-Front-Panel-QPSK.png)
 
 ## Receiver
 
 ![Receiver block diagram](Receiver-Block-Diagram.png)
 
-![Receiver front panel (BPSK)](Receiver-Front-Panel-(BPSK).png)
+![Receiver front panel (BPSK)](Receiver-Front-Panel-BPSK.png)
 
-![Receiver front panel (QPSK)](Receiver-Front-Panel-(QPSK).png)
+![Receiver front panel (QPSK)](Receiver-Front-Panel-QPSK.png)
 
 ## Files
 
@@ -31,4 +31,4 @@ It’s our Digital Communication system (DCS) project, in which we have implemen
 - [Project poster (PDF)](ProjectPoster.pdf) · [as image (JPG)](ProjectPoster.jpg)
 - [Steps done at the receiver (JPG)](Steps-done-at-Receiver.jpg)
 - [Project presentation (PPTX, on GitHub)](https://github.com/im-Rajat/im-Rajat.github.io/blob/main/College-Projects/BPSK-QPSK/ProjectPresentation.pptx)
-- LabVIEW sources: [Transmitter.vi](Transmitter.vi) · [Transmitter-(My).vi](Transmitter-(My).vi) · [Receiver.vi](Receiver.vi)
+- LabVIEW sources: [Transmitter.vi](Transmitter.vi) · [Transmitter-My.vi](Transmitter-My.vi) · [Receiver.vi](Receiver.vi)

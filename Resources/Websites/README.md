@@ -22,6 +22,7 @@
 - List all subdomains associated with a primary domain    →    https://crt.name/v1/search?apex=[domain-name-here]
 - How much X/twitter account have original content    -    <https://original.unfair.so/> | <https://x.com/i/under_the_hood>
 - Collection of free stuff    →    <https://fmhy.net/>
+- Live map of Indian trains on a real map    →    <https://railradar.in/railradar>
 
 <hr>
 
@@ -80,6 +81,7 @@
 - CodeConverter: Convert code between languages    -    <https://www.codeconvert.ai/free-converter>
 - FlowCV: Online Resume/CV Builder    -    <https://flowcv.com>
 - Git Profile Generator    -    <https://profile-readme-generator.com/>
+- Preview HTML files directly from GitHub repos    →    <https://htmlpreview.github.io/>
 
 <hr>
 

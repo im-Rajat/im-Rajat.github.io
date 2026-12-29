@@ -1,17 +1,17 @@
 # Companies
 
-- Amagi Media Labs
-- Snapdeal
-- Arcesium
-- Pramata Knowledge Solutions
-- HPE
-- Newzera 
-- Udaan
-- ThalesGroup
-- Endovision
-- ScryAnalytics
-- KeepTruckin
-- Synopsys
-- Oracle
-- Microsoft
-- Truminds Software Systems
+- [001 · Amagi Media Labs](001-Amagi-Media-Labs/README.md)
+- [002 · Snapdeal](002-Snapdeal/README.md)
+- [003 · Arcesium](003-Arcesium/README.md)
+- [004 · Pramata Knowledge Solutions](004-Pramata-Knowledge-Solutions/README.md)
+- [005 · HPE](005-HPE/README.md)
+- [006 · Newzera](006-Newzera/README.md)
+- [007 · Udaan](007-Udaan/README.md)
+- [008 · Thales Group](008-Thales-Group/README.md)
+- [009 · Endovision](009-Endovision/README.md)
+- [010 · Scry Analytics](010-Scry-Analytics/README.md)
+- [011 · KeepTruckin](011-Keep-Truckin/README.md)
+- [012 · Synopsys](012-Synopsys/README.md)
+- [013 · Oracle](013-Oracle/README.md)
+- [014 · Microsoft](014-Microsoft/README.md)
+- [015 · Truminds Software Systems](015-Truminds-Software-Systems/README.md)

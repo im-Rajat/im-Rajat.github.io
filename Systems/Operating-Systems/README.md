@@ -5,8 +5,8 @@
 - [Process vs Thread](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Process-vs-Thread.html)
 - [Mutex vs Semaphore](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Mutex-vs-Semaphore.html)
 - [Main Memory vs Secondary Memory](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Main-vs-Secondary-Memory.html)
-- [Deadlock and it's conditions](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Deadlock-and-its-Conditions.html)
-- [When we copy a 10gb file, it look 10 min, but when we delete it look 10 secons. Why?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/why-delete-is-fast.html)
+- [Deadlock and its conditions](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Deadlock-and-its-Conditions.html)
+- [When we copy a 10GB file, it takes 10 min, but when we delete it, it takes 10 seconds. Why?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/why-delete-is-fast.html)
 - [How does a 75GB file become 20GB when zipped? And then magically turn back to 75GB again?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/how-compression-works.html)
 - [What's the difference between x86 and x64 systems?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/x86-vs-x64-systems.html)
 
@@ -38,7 +38,7 @@ This is where most of us get confused. **Our program does not talk to our RAM st
 Every process thinks it has access to the entire memory of the computer (e.g., 0 to 4GB on a 32-bit system). This "fake" memory is the **Virtual Address Space**.
 
 - **The Reality:** The actual RAM (Physical Memory) might be small or shared by 50 other apps. 
-- **The "Lye":** The OS creates a map. Your program says, "Store this at address 0x100." The OS looks at its map and actually stores it at 0x854 in the real RAM.
+- **The "Lie":** The OS creates a map. Your program says, "Store this at address 0x100." The OS looks at its map and actually stores it at 0x854 in the real RAM.
 
 **Why do we do this?**
 
@@ -78,5 +78,3 @@ What happens if your program asks for Page #10, but the OS hasn't put it in RAM 
 - RAID and its types
 - Direct mapping vs associative mapping
 - socket, kernel and monolithic kernel
-
-> https://htmlpreview.github.io/
