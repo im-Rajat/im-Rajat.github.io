@@ -7,4 +7,4 @@ These notes live in a separate repository.
 
 ## Interactive Explainers
 
-- [C++ Access Specifiers](https://im-rajat.github.io/Notes/Programming/CPP/html/CPP-Access-Specifiers.html)
+- [C++ Access Specifiers](https://im-rajat.github.io/Notes/Programming/CPP/html/cpp-access-specifiers.html)

@@ -6,7 +6,7 @@
 
 - [Difference between REST API and Web services?](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/restapi-vs-webservices.html)
 - [Forward Proxy vs Reverse Proxy](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/proxy-explainer.html)
-- [Server Side Load Balancing](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/Server-Side-Load-Balancing.html)
+- [Server Side Load Balancing](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/server-side-load-balancing.html)
 - [Why does WhatsApp instantly show ‘typing…’ even if your friend is on the other side of the world?](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/whatsapp-speed-explained.html)
 - [Explain System Design in Simple Terms](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/system-design-guide.html)
 - [Traffic Flow from client to task](https://im-rajat.github.io/Notes/Software-Design/System-Design/html/aws-ecs-architecture-sim.html)

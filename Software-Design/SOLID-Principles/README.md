@@ -14,8 +14,8 @@ See [Introduction](01-Introduction/README.md). SOLID principles are important de
 
 ### Explanation with Examples and Quiz:
 
-- [Solid Principles CPP Guide](https://im-rajat.github.io/Notes/Software-Design/SOLID-Principles/html/solid_principles_cpp_guide.html)
-- [Solid Principles CPP Quiz](https://im-rajat.github.io/Notes/Software-Design/SOLID-Principles/html/solid_principles_cpp_quiz.html)
+- [Solid Principles CPP Guide](https://im-rajat.github.io/Notes/Software-Design/SOLID-Principles/html/solid-principles-cpp-guide.html)
+- [Solid Principles CPP Quiz](https://im-rajat.github.io/Notes/Software-Design/SOLID-Principles/html/solid-principles-cpp-quiz.html)
 
 
 #### References:

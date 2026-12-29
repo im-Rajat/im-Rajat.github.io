@@ -2,13 +2,13 @@
 
 ## Interactive Explainers
 
-- [ACID Properties](https://im-rajat.github.io/Notes/Systems/DBMS/html/ACID-Properties.html)
-- [Vertical vs. Horizontal Scaling](https://im-rajat.github.io/Notes/Systems/DBMS/html/Vertical-vs-Horizontal-Scaling.html)
-- [Normalization vs Denormalization](https://im-rajat.github.io/Notes/Systems/DBMS/html/Normalization-vs-Denormalization.html)
-- [Indexing](https://im-rajat.github.io/Notes/Systems/DBMS/html/Indexing.html)
-- [Shared Lock vs Exclusive Lock](https://im-rajat.github.io/Notes/Systems/DBMS/html/Shared-vs-Exclusive-Locks.html)
-- [Conflict Serializability](https://im-rajat.github.io/Notes/Systems/DBMS/html/Conflict-Serializability.html)
-- [Concurrency Control Protocols](https://im-rajat.github.io/Notes/Systems/DBMS/html/Concurrency-Control-Protocols.html)
+- [ACID Properties](https://im-rajat.github.io/Notes/Systems/DBMS/html/acid-properties.html)
+- [Vertical vs. Horizontal Scaling](https://im-rajat.github.io/Notes/Systems/DBMS/html/vertical-vs-horizontal-scaling.html)
+- [Normalization vs Denormalization](https://im-rajat.github.io/Notes/Systems/DBMS/html/normalization-vs-denormalization.html)
+- [Indexing](https://im-rajat.github.io/Notes/Systems/DBMS/html/indexing.html)
+- [Shared Lock vs Exclusive Lock](https://im-rajat.github.io/Notes/Systems/DBMS/html/shared-vs-exclusive-locks.html)
+- [Conflict Serializability](https://im-rajat.github.io/Notes/Systems/DBMS/html/conflict-serializability.html)
+- [Concurrency Control Protocols](https://im-rajat.github.io/Notes/Systems/DBMS/html/concurrency-control-protocols.html)
 
 ## Questions:
 

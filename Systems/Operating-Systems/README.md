@@ -2,10 +2,10 @@
 
 ## Interactive Explainers
 
-- [Process vs Thread](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Process-vs-Thread.html)
-- [Mutex vs Semaphore](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Mutex-vs-Semaphore.html)
-- [Main Memory vs Secondary Memory](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Main-vs-Secondary-Memory.html)
-- [Deadlock and its conditions](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/Deadlock-and-its-Conditions.html)
+- [Process vs Thread](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/process-vs-thread.html)
+- [Mutex vs Semaphore](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/mutex-vs-semaphore.html)
+- [Main Memory vs Secondary Memory](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/main-vs-secondary-memory.html)
+- [Deadlock and its conditions](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/deadlock-and-its-conditions.html)
 - [When we copy a 10GB file, it takes 10 min, but when we delete it, it takes 10 seconds. Why?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/why-delete-is-fast.html)
 - [How does a 75GB file become 20GB when zipped? And then magically turn back to 75GB again?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/how-compression-works.html)
 - [What's the difference between x86 and x64 systems?](https://im-rajat.github.io/Notes/Systems/Operating-Systems/html/x86-vs-x64-systems.html)
