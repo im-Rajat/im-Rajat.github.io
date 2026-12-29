@@ -5,6 +5,7 @@
 - MCQs mix of C, C++ and Python.
 - Some MCQs carry negative marking.
 - 1 coding question.
+- [Amagi Media Labs Online Test (PDF)](Amagi-Media-Labs-Online-Test.pdf)
 
 
 **Round 2 : Technical Interview - DSA/Coding/Problem Solving** :
@@ -14,7 +15,7 @@ input = [1, 2, 3, 4]
 output = [24, 12, 8, 6]
 Without using division operator
 In O(n) time complexity
-Solution : @ProductofArrayExceptSelf.cpp
+Solution : [ProductofArrayExceptSelf.cpp](ProductofArrayExceptSelf.cpp)
 
 - Problem 2 : Down sample a N*N matrix to N/2*N/2. Assume N even
    E.g. Input
@@ -28,10 +29,10 @@ Solution : @ProductofArrayExceptSelf.cpp
            3    2
            
     Downsample by doing integer average of all 2x2.
-Solution : @DownSampleMatrix.cpp
+Solution : [DownSampleMatrix.cpp](DownSampleMatrix.cpp)
 
 - Problem 3 : Simulate an unfair dice
-Soltion : @SimulateUnfairDice.cpp
+Solution : [SimulateUnfairDice.cpp](SimulateUnfairDice.cpp)
 
 
 **Round 3 : Technical Interview - DSA/Coding/Problem Solving** :
@@ -42,10 +43,10 @@ T      L      loudness
 1.2   12    (10+12)/2
 2.6   8      (10+12+8)/3
 6.5   9      (12+8+9)/3
-Solution : @Timestamp.txt
+Solution : [Timestamp.txt](Timestamp.txt)
 
 - Problem 2 : Given a pointer related function, will that work? any bug is there?
-Function : @Pointer.txt
+Function : [Pointer.txt](Pointer.txt)
 void add(int *a, int *b, int *sum)
 {
 	int res = *a;

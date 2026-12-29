@@ -87,6 +87,8 @@
 - [Algorithms](Algorithms.md)
 - [LeetCode Problems](LeetCode-Problems.md)
 - [LeetCode Amazon Questions](LeetCode-Amazon-Questions.md)
+- [Coding Practice (C/C++)](Coding-Practice/README.md)
+- [LeetCode Solutions in Java](LeetCode-Problems-Solution-in-Java/README.md)
 
 ## References
 

@@ -6,3 +6,7 @@
 - Remove given key (values) given in an array and return new length;
 - Find loop in linked list and remove it.
 
+## Coding Solutions
+
+- [Round1.cpp](Round1.cpp)
+

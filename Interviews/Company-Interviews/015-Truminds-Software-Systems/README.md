@@ -16,3 +16,8 @@
 - implement binary search tree
 - bitwise operators
 - inverse all bits of a number
+
+## Notes
+
+- [Round-1.txt](Round-1.txt)
+- [Round-2.txt](Round-2.txt)
