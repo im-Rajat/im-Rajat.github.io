@@ -26,7 +26,7 @@ theme:
   # variant: classic          # Zensical only: the old Material look. Off = Zensical's newer "modern" look (in use)
   features:
     - navigation.tabs         # Adds a top navigation bar for better organization
-    - navigation.sections     # Groups items under bold headers on the left
+    # - navigation.sections     # Groups items under bold headers on the left
     - navigation.top          # Adds a "Back to top" button on long pages
     - navigation.instant      # Prevents full page reloads
     - navigation.indexes      # Allows folders to act as clickable pages
