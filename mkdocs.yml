@@ -109,6 +109,10 @@ markdown_extensions:
   - pymdownx.arithmatex:      # Renders complex math and Big-O notation (needs MathJax in extra_javascript before math shows up)
       generic: true
 
-# Our own colour and layout tweaks: wider page, indigo headings, tinted backgrounds, indigo top
+# Custom colours/layout matching the portfolio, plus the code-file popup viewer
 extra_css:
   - assets/stylesheets/extra.css
+  - assets/stylesheets/code-popup.css
+
+extra_javascript:
+  - assets/javascripts/code-popup.js
