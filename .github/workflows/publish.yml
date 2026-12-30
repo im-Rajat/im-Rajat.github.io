@@ -35,11 +35,11 @@ jobs:
       # Retaining our folder hack to keep the root directory clean.
       # docs/ is a git worktree (a second checkout sharing this repo's history) rather than a plain copy,
       # so the git-revision-date plugin can still look up each page's commits.
-      # The portfolio, Resume, Websites, Prompts, and fck-mdr are published at the site root, so they stay out of the notes build.
+      # Standalone pages and tools are published outside /Notes/, so they stay out of the notes build.
       - name: Hack to fix the folder structure dynamically
         run: |
           git worktree add --detach docs
-          rm -rf docs/.github docs/mkdocs.yml docs/index.html docs/Resume docs/Resources/Websites/index.html docs/AI/Prompts/index.html docs/Wealth-and-Wisdom/fck-mdr
+          rm -rf docs/.github docs/mkdocs.yml docs/index.html docs/Resume docs/Tools docs/Resources/Websites/index.html docs/AI/Prompts/index.html docs/Wealth-and-Wisdom/fck-mdr
 
       # Turn the markdown sources of the Prompt Library and Useful Websites pages into the JSON they load
       - run: |
@@ -52,7 +52,7 @@ jobs:
 
       - name: Add the site-root pages
         run: |
-          cp -r index.html Resume site/
+          cp -r index.html Resume Tools site/
           mkdir -p site/Websites
           cp Resources/Websites/index.html docs/Resources/Websites/websites.json site/Websites/
           mkdir -p site/Prompts
