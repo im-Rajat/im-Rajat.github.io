@@ -1,9 +1,10 @@
-# Learning and POCs
+# Embedded and IoT
 
-Self-studied notes, hardware experiments, and proofs of concept.
+Learning notes, proofs of concept (POCs), and internal projects I worked on during my time at Nagarro (all general/non-confidential technical work).
 
 - **[Arduino](Arduino/README.md)**: Microcontroller basics, boards, and example programs.
 - **[Azure IoT Hub](Azure-IoT-Hub/README.md)**: Connecting IoT devices to Azure IoT Hub.
+- **[Back To Office](Back-To-Office/README.md)**: Contactless entry POC (thermal screening, mask detection, encrypted QR codes).
 - **[BACnet](BACnet/README.md)**: BACnet POC, design notes, and XBee demo video.
 - **[Bare Metal Embedded](Bare-Metal-Embedded/README.md)**: Startup code, linker scripts, memory sections, and build flow.
 - **[Functional Safety](Functional-Safety/README.md)**: Functional safety concepts and notes.
