@@ -48,7 +48,6 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 📚 [Library](Library/README.md)
 
 * **[Reference](Library/Reference/README.md)**: Downloadable PDFs, book notes, and reference docs (Arduino, Azure IoT, AWS, MQTT, Linux Kernel, TCP/IP, and more).
-* **[Paths to Learn](Library/Reference/Paths-to-Learn.pdf)**: Roadmaps and learning paths for various technologies.
 * **[College Projects](Library/College-Projects/README.md)**: **[ATLAS](Library/College-Projects/ATLAS/README.md)**, **[Shopping Wagon](Library/College-Projects/ShoppingWagon/README.md)**, and **[BPSK QPSK](Library/College-Projects/BPSK-QPSK/README.md)**.
 * **[Embedded and IoT](Library/Embedded-and-IoT/README.md)**: Learning notes, POCs, and internal projects (Arduino, Azure IoT Hub, Back To Office, BACnet, Bare Metal Embedded, Functional Safety, ModBus, Networking Protocols, Qt, and Yocto).
 

@@ -66,7 +66,7 @@ A face detection, mask detection and forehead coordinates module, made for a COV
 ### Observation
 
 - According to Me, Face Detection using OpenCV is fastest.
-- I takes only 4.5 seconds to detect faces on 30 images.
+- It takes only 4.5 seconds to detect faces on 30 images.
 - But success rate of face detection using HOG is better then opencv.
 - The success rate of HOG is almost 95%+ meanwhile success rate of opencv is around 80%.
 - Need to test on more dataset for accurate results.
@@ -79,6 +79,8 @@ The code is in [020 Face Detection and Recognition](https://github.com/im-Rajat/
 - [face_detection_mtcnn.py](https://github.com/im-Rajat/Python/blob/main/400-Computer-Vision/020-Face-Detection-and-Recognition/face_detection_mtcnn.py) - MTCNN face detection
 - [face_detection_hog.py](https://github.com/im-Rajat/Python/blob/main/400-Computer-Vision/020-Face-Detection-and-Recognition/face_detection_hog.py) - HOG (Dlib) face detection
 - [mask_detection.py](https://github.com/im-Rajat/Python/blob/main/400-Computer-Vision/020-Face-Detection-and-Recognition/mask_detection.py) - face mask detection
+
+The full original bundle (including trained models and test images) is archived in [AI_Codes.zip](../Source-Code/AI_Codes.zip).
 
 ## Sources
 

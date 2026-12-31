@@ -31,7 +31,6 @@
 - [ModBus – BACnet Bridge](../Embedded-and-IoT/ModBus/00-Archived/ModBus-BACnet-Bridge.pdf)
 - [Design Patterns Course Notes (University of Alberta)](Design-Patterns-Course-Notes-University-of-Alberta.pdf)
 - [Ethical Hacking](../../Systems/Ethical-Hacking/00-Archived/Ethical-Hacking.pdf)
-- [Paths to Learn](Paths-to-Learn.pdf)
 - [Share Market](../../Wealth-and-Wisdom/Share-Market/00-Archived/Share-Market.pdf)
 
 ## Book Notes & Reference Docs
