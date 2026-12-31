@@ -47,10 +47,10 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 
 ## 📚 [Library](Library/README.md)
 
-* **[PDF Collection](Library/PDF/README.md)**: Downloadable self-study PDFs for Arduino, Azure IoT, AWS, MQTT, and more.
-* **[Paths to Learn](Library/PDF/Paths-to-Learn.pdf)**: Roadmaps and learning paths for various technologies.
+* **[Reference](Library/Reference/README.md)**: Downloadable PDFs, book notes, and reference docs (Arduino, Azure IoT, AWS, MQTT, Linux Kernel, TCP/IP, and more).
+* **[Paths to Learn](Library/Reference/Paths-to-Learn.pdf)**: Roadmaps and learning paths for various technologies.
 * **[College Projects](Library/College-Projects/README.md)**: **[ATLAS](Library/College-Projects/ATLAS/README.md)**, **[Shopping Wagon](Library/College-Projects/ShoppingWagon/README.md)**, and **[BPSK QPSK](Library/College-Projects/BPSK-QPSK/README.md)**.
-* **[Learning and POCs](Library/Learning-and-POCs/README.md)**: Arduino, Azure IoT Hub, Bare Metal Embedded, Functional Safety, ModBus, Networking Protocols, Qt, and Yocto.
+* **[Learning and POCs](Library/Learning-and-POCs/README.md)**: Arduino, Azure IoT Hub, BACnet, Bare Metal Embedded, Functional Safety, ModBus, Networking Protocols, Qt, and Yocto.
 
 ## 🛠️ [Tools](Tools/README.md)
 

@@ -1,4 +1,6 @@
-# PDF
+# Reference
+
+## PDFs
 
 - [C/C++ Interview Questions](https://github.com/im-Rajat/CPP/blob/main/000-Archived/OneNote-Notes/C-CPP-Interview-Questions.pdf)
 - [Deep Dive in C++](https://github.com/im-Rajat/CPP/blob/main/000-Archived/Deep-Dive-in-CPP/00-Archived/Deep-Dive-in-CPP.pdf)
@@ -18,6 +20,7 @@
 - [Django](https://github.com/im-Rajat/Python/blob/main/000-Archived/Django/Django.pdf)
 - [MQTT](../Learning-and-POCs/Networking-Protocols/MQTT/00-Archived/MQTT.pdf)
 - [Azure IoT Hub](../Learning-and-POCs/Azure-IoT-Hub/00-Archived/Azure-IoT-Hub.pdf)
+- [BACnet](../Learning-and-POCs/BACnet/00-Archived/BACnet.pdf)
 - [Functional Safety](../Learning-and-POCs/Functional-Safety/00-Archived/Functional-Safety.pdf)
 - [Arduino](../Learning-and-POCs/Arduino/00-Archived/Arduino.pdf)
 - [Enabling AWS on Raspberry pi](Enabling-AWS-on-Raspberry-pi.pdf)
@@ -30,3 +33,12 @@
 - [Ethical Hacking](Ethical-Hacking.pdf)
 - [Paths to Learn](Paths-to-Learn.pdf)
 - [Share Market](Share-Market.pdf)
+
+## Book Notes & Reference Docs
+
+- [Computer Networks and Internet (5th Ed) — Douglas E. Comer](Computer-Networks-and-Internet-5th-Ed-Douglas-Comer-Notes.docx)
+- [Linux Kernel Development (3rd Ed) — Robert Love](Linux-Kernel-Development-3rd-Ed-Robert-Love-Notes.docx)
+- [TCP/IP Illustrated Vol. 1 — Richard Stevens](TCP-IP-Illustrated-V1-Richard-Stevens-Notes.docx)
+- [List of Numerical C Libraries](List-of-Numerical-C-Libraries.docx)
+- [Math Libraries for C/C++](Math-Libraries-for-C-CPP.xlsx)
+- [RTOS Training Plan](RTOS-Training-Plan.xlsx)
