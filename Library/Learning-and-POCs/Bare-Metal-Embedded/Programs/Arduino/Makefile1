@@ -1,0 +1,45 @@
+CC=avr-gcc
+DF_CPU=16000000UL
+MMCU=atmega328p
+CFLAGS= -Os -DF_CPU=$(DF_CPU) -mmcu=$(MMCU) -c
+
+all:interrupts_external.o interrupts_external.hex interrupts.o interrupts.hex toggle_led.o toggle_led.hex blink_led.o blink_led.hex
+
+
+interrupts_external.o:interrupts_external.c
+	$(CC) $(CFLAGS) -o $@ $^
+interrupts_external:interrupts_external.o
+	$(CC) -mmcu=$(MMCU) $^ -o $@ 
+interrupts_external.hex:interrupts_external
+	avr-objcopy -O ihex -R .eeprom $^ $@
+
+interrupts.o:interrupts.c
+	$(CC) $(CFLAGS) -o $@ $^
+interrupts:interrupts.o
+	$(CC) -mmcu=$(MMCU) $^ -o $@ 
+interrupts.hex:interrupts
+	avr-objcopy -O ihex -R .eeprom $^ $@
+
+toggle_led.o:toggle_led.c
+	$(CC) $(CFLAGS) -o $@ $^
+toggle_led:toggle_led.o
+	$(CC) -mmcu=$(MMCU) $^ -o $@ 
+toggle_led.hex:toggle_led
+	avr-objcopy -O ihex -R .eeprom $^ $@
+		
+blink_led.o:blink_led.c
+	$(CC) $(CFLAGS) -o $@ $^
+blink_led:blink_led.o
+	$(CC) -mmcu=$(MMCU) $^ -o $@ 
+blink_led.hex:blink_led
+	avr-objcopy -O ihex -R .eeprom $^ $@
+
+
+clean:
+	rm -rf *.o *.hex
+
+load:
+	avrdude -F -V -c arduino -p ATMEGA328P -P COM3 -b 115200 -U flash:w:interrupts_external.hex
+	avrdude -F -V -c arduino -p ATMEGA328P -P COM3 -b 115200 -U flash:w:interrupts.hex
+	avrdude -F -V -c arduino -p ATMEGA328P -P COM3 -b 115200 -U flash:w:toggle_led.hex
+	avrdude -F -V -c arduino -p ATMEGA328P -P COM3 -b 115200 -U flash:w:blink_led.hex
