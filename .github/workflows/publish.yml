@@ -53,6 +53,7 @@ jobs:
       - name: Add the site-root pages
         run: |
           cp -r index.html Resume site/
+          cp assets/og-image.png site/og-image.png
           mkdir -p site/Websites
           cp Resources/Websites/index.html docs/Resources/Websites/websites.json site/Websites/
           mkdir -p site/Prompts

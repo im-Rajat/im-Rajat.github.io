@@ -98,6 +98,8 @@
       padding: 10px 16px; background: var(--surface); border-bottom: 1px solid var(--border);
     }
     .brand { margin-right: auto; min-width: 0; }
+    .meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .meta-links .sep { color: var(--muted); font-size: 13px; }
     .back { color: var(--muted); font-size: 13px; }
     .brand h1 { margin: 0; font-size: 19px; line-height: 1.2; letter-spacing: -0.01em; }
     .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -379,7 +381,13 @@
   <div id="app" class="app" data-view="edit">
     <header class="bar">
       <div class="brand">
-        <a class="back" href="../">← Rajat Kumar</a>
+        <div class="meta-links">
+          <a class="back" href="../">← Rajat Kumar</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a class="back" href="https://github.com/im-Rajat" target="_blank" rel="noopener">GitHub</a>
+          <span class="sep" aria-hidden="true">·</span>
+          <a class="back" href="https://www.linkedin.com/in/imRajat/" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
         <div class="brand-row">
           <h1>Resume Builder</h1>
           <div class="ver">

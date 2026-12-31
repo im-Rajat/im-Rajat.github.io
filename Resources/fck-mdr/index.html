@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>fck-mdr · Split UPI Payments</title>
   <meta name="description" content="Accept UPI payments directly with ₹0 fees by splitting amounts over ₹2,000 to bypass MDR. Works completely on-device.">
   <link rel="canonical" href="https://im-rajat.github.io/fck-mdr/">
@@ -12,383 +12,812 @@
   <meta property="og:title" content="fck-mdr · Split UPI Payments">
   <meta property="og:description" content="Accept UPI payments directly with ₹0 fees by splitting amounts over ₹2,000 to bypass MDR. Works completely on-device.">
   <meta name="twitter:card" content="summary">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {}
-            }
-        }
-        
-        // Check for saved theme preference or use system preference
-        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-    </script>
-    
-    <style>
-        :root {
-            --scrollbar-thumb: #cbd5e1;
-            --scrollbar-hover: #94a3b8;
-            --bg-color: #f8fafc;
-        }
-        .dark {
-            --scrollbar-thumb: #475569;
-            --scrollbar-hover: #64748b;
-            --bg-color: #0f172a;
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-color);
-        }
-        /* Custom scrollbar for better aesthetics */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
-        
-        .qr-card img {
-            margin: 0 auto;
-        }
-    </style>
-</head>
-<body class="min-h-screen flex flex-col text-slate-900 dark:text-slate-100 transition-colors duration-200">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script>
+    if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  </script>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-muted: #f1f5f9;
+      --surface-chip: #f1f5f9;
+      --border: #e2e8f0;
+      --border-soft: #f1f5f9;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-secondary: #334155;
+      --text-body: #475569;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-ring: rgba(99, 102, 241, 0.25);
+      --green-bg: #dcfce7;
+      --green-text: #15803d;
+      --green-border: #bbf7d0;
+      --scrollbar-thumb: #cbd5e1;
+      --scrollbar-hover: #94a3b8;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 10px rgba(15, 23, 42, 0.08);
+      color-scheme: light;
+    }
 
-    <!-- Navigation / Header -->
-    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-6 py-4 flex items-center justify-between sticky top-0 z-10 transition-colors duration-200">
-        <div class="flex items-center gap-4">
-            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold text-xl tracking-tight">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
-                fck-mdr
+    .dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-soft: rgba(30, 41, 59, 0.35);
+      --surface-muted: rgba(30, 41, 59, 0.65);
+      --surface-chip: #1e293b;
+      --border: #334155;
+      --border-soft: #334155;
+      --border-strong: #475569;
+      --text: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --text-body: #94a3b8;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-text: #818cf8;
+      --green-bg: rgba(20, 83, 45, 0.35);
+      --green-text: #4ade80;
+      --green-border: rgba(22, 101, 52, 0.6);
+      --scrollbar-thumb: #475569;
+      --scrollbar-hover: #64748b;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.35);
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .dark .header { background: #0f172a; border-bottom-color: #1e293b; }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .back-link {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text); }
+
+    .divider {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #4f46e5;
+    }
+    .dark .brand { color: #818cf8; }
+    .subtitle {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.15s, background-color 0.15s;
+    }
+    .icon-btn:hover {
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--text-muted);
+      transition: color 0.15s;
+    }
+    .social-link:hover { color: var(--text); }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--surface-chip);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Main Layout */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+    .hero {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.6vw, 2.35rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 18px;
+      color: var(--text-body);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 56px;
+      align-items: start;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+      padding: 32px;
+      transition: background-color 0.2s, border-color 0.2s;
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .card-desc {
+      margin: 0 0 24px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Form */
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .field label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+    .optional {
+      font-weight: 400;
+      color: var(--text-subtle);
+    }
+    .input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s, background-color 0.2s;
+    }
+    .dark .input { background: #0f172a; }
+    .input::placeholder { color: var(--text-subtle); }
+    .input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring);
+    }
+    .input-amount {
+      padding-left: 34px;
+      padding-right: 48px;
+      font-weight: 500;
+    }
+    .input-wrap { position: relative; }
+    .prefix, .suffix {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+      pointer-events: none;
+    }
+    .prefix { left: 14px; font-weight: 500; color: var(--text-muted); }
+    .suffix { right: 14px; font-size: 13px; color: var(--text-subtle); }
+
+    .hint {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .rule {
+      border: 0;
+      border-top: 1px solid var(--border-soft);
+      margin: 4px 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: background-color 0.15s, box-shadow 0.15s;
+    }
+    .submit-btn:hover {
+      background: var(--accent-hover);
+      box-shadow: var(--shadow-md);
+    }
+    .privacy-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding-top: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Empty state */
+    .empty-state {
+      height: 100%;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 48px 24px;
+      border: 2px dashed var(--border);
+      border-radius: 16px;
+      background: var(--surface-soft);
+    }
+    .empty-state svg {
+      width: 64px;
+      height: 64px;
+      color: var(--border-strong);
+      margin-bottom: 16px;
+    }
+    .empty-state h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .empty-state p {
+      margin: 0;
+      max-width: 340px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* Results */
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .results-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .results-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .print-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .print-btn:hover { background: var(--surface-muted); }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+      padding: 24px;
+    }
+    .summary-label {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+    .summary-total {
+      margin: 4px 0 16px;
+      font-size: 36px;
+      line-height: 1.1;
+      font-weight: 700;
+    }
+    .summary-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-top: 1px solid var(--border-soft);
+      font-size: 14px;
+    }
+    .summary-row:last-child { padding-bottom: 0; }
+    .summary-row span:first-child { color: var(--text-body); }
+    .summary-row span:last-child { font-weight: 600; }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .profile-card h4 { margin: 0; font-size: 14px; font-weight: 600; }
+    .profile-card p { margin: 2px 0 0; font-size: 12px; color: var(--text-muted); }
+    .status-ready {
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* QR Grid */
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .qr-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      break-inside: avoid;
+    }
+    .qr-card-head {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-subtle);
+    }
+    .qr-card-head span:first-child {
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .qr-box {
+      margin-bottom: 20px;
+      padding: 8px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #f1f5f9;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+    .qr-card img { margin: 0 auto; display: block; }
+    .qr-amount {
+      margin: 0 0 4px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+    .qr-upi {
+      width: 100%;
+      margin: 0 0 20px;
+      padding: 0 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .download-btn {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s;
+    }
+    .download-btn:hover { background: var(--border); }
+
+    /* Icon helper sizes */
+    .w-3 { width: 12px; height: 12px; }
+    .w-4 { width: 16px; height: 16px; }
+    .w-5 { width: 20px; height: 20px; }
+    .w-6 { width: 24px; height: 24px; }
+
+    /* Responsive */
+    @media (max-width: 1024px) {
+      .layout { grid-template-columns: 1fr; gap: 32px; }
+      main { padding: 32px 20px 48px; }
+    }
+    @media (max-width: 640px) {
+      .header { padding: 12px 16px; }
+      .desktop-only { display: none; }
+      .card { padding: 24px; }
+      .qr-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Print */
+    @media print {
+      .header, .print-btn, .download-btn, form, .card, .empty-state { display: none !important; }
+      .layout { display: block; }
+      body { background: #ffffff; color: #0f172a; }
+      .qr-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <a href="../" class="back-link" title="Back to Portfolio">← Rajat Kumar</a>
+      <div class="divider desktop-only" aria-hidden="true"></div>
+      <div class="brand">
+        <svg class="w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+        fck-mdr
+      </div>
+      <div class="divider desktop-only" aria-hidden="true"></div>
+      <span class="subtitle desktop-only">Accept UPI payments</span>
+    </div>
+
+    <div class="header-right">
+      <button id="theme-toggle" class="icon-btn" type="button" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+        <svg id="theme-toggle-light-icon" class="hidden w-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+        <svg id="theme-toggle-dark-icon" class="hidden w-5" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+      </button>
+
+      <a href="https://github.com/im-Rajat/" target="_blank" rel="noopener" class="social-link" title="GitHub Profile" aria-label="GitHub Profile">
+        <svg class="w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/imRajat/" target="_blank" rel="noopener" class="social-link" title="LinkedIn Profile" aria-label="LinkedIn Profile">
+        <svg class="w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path></svg>
+      </a>
+      <div class="badge desktop-only">
+        <svg class="w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+        On-device
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <h1>Collect the full amount. Pay ₹0 fees.</h1>
+      <p>Accept UPI payments directly, with no setup or transaction fees by splitting transactions larger than ₹2000 to bypass MDR.</p>
+    </div>
+
+    <div class="layout">
+      <div>
+        <div class="card">
+          <h2>Payment details</h2>
+          <p class="card-desc">Add your UPI details and the full amount you're owed.</p>
+
+          <form id="payment-form" class="form">
+            <div class="field">
+              <label for="upi-id">Your UPI ID</label>
+              <input class="input" type="text" id="upi-id" placeholder="rajat@paytm.com" required>
             </div>
-            <div class="hidden sm:block w-px h-6 bg-slate-200 dark:bg-slate-700"></div>
-            <span class="hidden sm:inline-block text-slate-500 dark:text-slate-400 text-sm font-medium">Accept UPI payments</span>
-        </div>
-        
-        <div class="flex items-center gap-3 sm:gap-4">
-            <!-- Theme Toggle Button -->
-            <button id="theme-toggle" class="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" title="Toggle Dark Mode">
-                <!-- Sun Icon (Hidden in Light Mode) -->
-                <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
-                <!-- Moon Icon (Hidden in Dark Mode) -->
-                <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+
+            <div class="field">
+              <label for="account-name">Account holder name</label>
+              <input class="input" type="text" id="account-name" placeholder="Rajat Kumar" required>
+            </div>
+
+            <hr class="rule">
+
+            <div class="field">
+              <label for="amount">Full amount to collect</label>
+              <div class="input-wrap">
+                <span class="prefix">₹</span>
+                <input class="input input-amount" type="number" id="amount" placeholder="5000" min="1" max="199900" required>
+                <span class="suffix">INR</span>
+              </div>
+              <p class="hint">Maximum ₹1,99,900 · Up to 100 QR codes (Split threshold: ₹1,999)</p>
+            </div>
+
+            <div class="field">
+              <label for="payment-note">Payment note <span class="optional">Optional</span></label>
+              <input class="input" type="text" id="payment-note" placeholder="e.g. Invoice 001">
+            </div>
+
+            <button type="submit" class="submit-btn">
+              Generate QR codes
+              <svg class="w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </button>
 
-            <a href="https://github.com/im-Rajat/" target="_blank" rel="noopener" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors" title="GitHub Profile">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/imRajat/" target="_blank" rel="noopener" class="text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors" title="LinkedIn Profile">
-                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"></path></svg>
-            </a>
-            <div class="px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-full text-xs font-semibold flex items-center gap-1 border border-slate-200 dark:border-slate-700 transition-colors">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                On-device
+            <div class="privacy-note">
+              <svg class="w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+              Payment details never leave your browser.
             </div>
+          </form>
         </div>
-    </header>
+      </div>
 
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-16">
-        
-        <div class="mb-10 max-w-2xl">
-            <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-3 transition-colors">Collect the full amount. Pay ₹0 fees.</h1>
-            <p class="text-slate-600 dark:text-slate-400 text-lg transition-colors">Accept UPI payments directly, with no setup or transaction fees by splitting transactions larger than ₹2000 to bypass MDR.</p>
+      <div>
+        <div id="empty-state" class="empty-state">
+          <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+          <h3>No QR codes generated yet</h3>
+          <p>Fill in the payment details on the left to generate zero-fee MDR-bypass split QR codes.</p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
-            
-            <!-- Left Column: Form -->
-            <div class="lg:col-span-5">
-                <div class="bg-white dark:bg-slate-800 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 sm:p-8 transition-colors">
-                    <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-1 transition-colors">Payment details</h2>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 transition-colors">Add your UPI details and the full amount you're owed.</p>
+        <div id="results-state" class="results hidden">
+          <div class="results-head">
+            <h2>Payment summary</h2>
+            <button type="button" onclick="window.print()" class="print-btn">
+              <svg class="w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+              Print all
+            </button>
+          </div>
 
-                    <form id="payment-form" class="space-y-5">
-                        
-                        <!-- UPI ID Input -->
-                        <div>
-                            <label for="upi-id" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 transition-colors">Your UPI ID</label>
-                            <input type="text" id="upi-id" placeholder="rajat@paytm.com" required
-                                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-shadow transition-colors">
-                        </div>
-
-                        <!-- Name Input -->
-                        <div>
-                            <label for="account-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 transition-colors">Account holder name</label>
-                            <input type="text" id="account-name" placeholder="Rajat Kumar" required
-                                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-shadow transition-colors">
-                        </div>
-
-                        <hr class="border-slate-100 dark:border-slate-700 my-2 transition-colors">
-
-                        <!-- Amount Input -->
-                        <div>
-                            <label for="amount" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 transition-colors">Full amount to collect</label>
-                            <div class="relative">
-                                <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-                                    <span class="text-slate-500 dark:text-slate-400 font-medium transition-colors">₹</span>
-                                </div>
-                                <input type="number" id="amount" placeholder="5000" min="1" max="199900" required
-                                    class="w-full pl-8 pr-12 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-shadow font-medium transition-colors">
-                                <div class="absolute inset-y-0 right-0 pr-4 flex items-center pointer-events-none">
-                                    <span class="text-slate-400 dark:text-slate-500 text-sm transition-colors">INR</span>
-                                </div>
-                            </div>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 transition-colors">Maximum ₹1,99,900 · Up to 100 QR codes (Split threshold: ₹1,999)</p>
-                        </div>
-
-                        <!-- Optional Note -->
-                        <div>
-                            <label for="payment-note" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5 transition-colors">Payment note <span class="text-slate-400 dark:text-slate-500 font-normal">Optional</span></label>
-                            <input type="text" id="payment-note" placeholder="e.g. Invoice 001"
-                                class="w-full px-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-shadow transition-colors">
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button type="submit" 
-                            class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-lg shadow-sm hover:shadow transition-all flex items-center justify-center gap-2 mt-4">
-                            Generate QR codes
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-                        </button>
-
-                        <div class="flex items-center justify-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 pt-2 transition-colors">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
-                            Payment details never leave your browser.
-                        </div>
-                    </form>
-                </div>
+          <div class="summary-card">
+            <p class="summary-label">Total to collect</p>
+            <h3 class="summary-total" id="summary-total">₹0</h3>
+            <div class="summary-row">
+              <span>QR codes</span>
+              <span id="summary-count">0</span>
             </div>
-
-            <!-- Right Column: Results & QR Codes -->
-            <div class="lg:col-span-7">
-                
-                <!-- Placeholder / Empty State -->
-                <div id="empty-state" class="h-full flex flex-col items-center justify-center text-center p-12 border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl bg-slate-50/50 dark:bg-slate-800/30 transition-colors">
-                    <svg class="w-16 h-16 text-slate-300 dark:text-slate-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm14 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-                    <h3 class="text-lg font-medium text-slate-900 dark:text-white mb-1 transition-colors">No QR codes generated yet</h3>
-                    <p class="text-slate-500 dark:text-slate-400 text-sm max-w-sm transition-colors">Fill in the payment details on the left to generate zero-fee MDR-bypass split QR codes.</p>
-                </div>
-
-                <!-- Results State (Hidden by default) -->
-                <div id="results-state" class="hidden space-y-6">
-                    
-                    <!-- Summary Header -->
-                    <div class="flex items-start justify-between">
-                        <div>
-                            <h2 class="text-lg font-bold text-slate-900 dark:text-white transition-colors">Payment summary</h2>
-                        </div>
-                        <button onclick="window.print()" class="px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg shadow-sm text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors flex items-center gap-2">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                            Print all
-                        </button>
-                    </div>
-
-                    <!-- Summary Card -->
-                    <div class="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 transition-colors">
-                        <div class="mb-4">
-                            <p class="text-sm font-medium text-slate-500 dark:text-slate-400 transition-colors">Total to collect</p>
-                            <h3 class="text-4xl font-bold text-slate-900 dark:text-white mt-1 transition-colors" id="summary-total">₹0</h3>
-                        </div>
-                        
-                        <div class="flex justify-between items-center py-3 border-t border-slate-100 dark:border-slate-700 transition-colors">
-                            <span class="text-sm text-slate-600 dark:text-slate-400 transition-colors">QR codes</span>
-                            <span class="text-sm font-semibold text-slate-900 dark:text-white transition-colors" id="summary-count">0</span>
-                        </div>
-                        <div class="flex justify-between items-center pt-3 border-t border-slate-100 dark:border-slate-700 transition-colors">
-                            <span class="text-sm text-slate-600 dark:text-slate-400 transition-colors">Amount per QR</span>
-                            <span class="text-sm font-semibold text-slate-900 dark:text-white transition-colors">Up to ₹1,999</span>
-                        </div>
-                    </div>
-
-                    <!-- Profile Mini-Card -->
-                    <div class="flex items-center justify-between p-4 bg-slate-100/50 dark:bg-slate-800/50 rounded-xl border border-slate-200/60 dark:border-slate-700/60 transition-colors">
-                        <div>
-                            <h4 class="font-semibold text-slate-900 dark:text-white text-sm transition-colors" id="summary-name">Name</h4>
-                            <p class="text-xs text-slate-500 dark:text-slate-400 transition-colors" id="summary-upi">upi@id</p>
-                        </div>
-                        <span class="px-2.5 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 text-xs font-semibold rounded-md border border-green-200 dark:border-green-800/50 transition-colors">Ready</span>
-                    </div>
-
-                    <!-- Grid for QR Cards -->
-                    <div id="qr-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-6">
-                        <!-- QR cards injected here by JS -->
-                    </div>
-                    
-                </div>
+            <div class="summary-row">
+              <span>Amount per QR</span>
+              <span>Up to ₹1,999</span>
             </div>
+          </div>
+
+          <div class="profile-card">
+            <div>
+              <h4 id="summary-name">Name</h4>
+              <p id="summary-upi">upi@id</p>
+            </div>
+            <span class="status-ready">Ready</span>
+          </div>
+
+          <div id="qr-grid" class="qr-grid"></div>
         </div>
-    </main>
+      </div>
+    </div>
+  </main>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            
-            // --- Theme Toggle Logic ---
-            const themeToggleBtn = document.getElementById('theme-toggle');
-            const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-            const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Theme Toggle Logic ---
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+      const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
 
-            // Change the icons inside the button based on previous settings
-            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                themeToggleLightIcon.classList.remove('hidden');
-            } else {
-                themeToggleDarkIcon.classList.remove('hidden');
+      if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        themeToggleLightIcon.classList.remove('hidden');
+      } else {
+        themeToggleDarkIcon.classList.remove('hidden');
+      }
+
+      themeToggleBtn.addEventListener('click', () => {
+        themeToggleDarkIcon.classList.toggle('hidden');
+        themeToggleLightIcon.classList.toggle('hidden');
+
+        if (localStorage.getItem('theme')) {
+          if (localStorage.getItem('theme') === 'light') {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+          }
+        } else {
+          if (document.documentElement.classList.contains('dark')) {
+            document.documentElement.classList.remove('dark');
+            localStorage.setItem('theme', 'light');
+          } else {
+            document.documentElement.classList.add('dark');
+            localStorage.setItem('theme', 'dark');
+          }
+        }
+      });
+
+      // --- Form Logic ---
+      const form = document.getElementById('payment-form');
+      const emptyState = document.getElementById('empty-state');
+      const resultsState = document.getElementById('results-state');
+      const qrGrid = document.getElementById('qr-grid');
+      const MAX_CHUNK_AMOUNT = 1999;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const upiId = document.getElementById('upi-id').value.trim();
+        const accountName = document.getElementById('account-name').value.trim();
+        const amount = parseInt(document.getElementById('amount').value, 10);
+        const paymentNote = document.getElementById('payment-note').value.trim();
+
+        if (isNaN(amount) || amount <= 0) return;
+
+        const splits = [];
+        let remaining = amount;
+        while (remaining > 0) {
+          const currentChunk = Math.min(remaining, MAX_CHUNK_AMOUNT);
+          splits.push(currentChunk);
+          remaining -= currentChunk;
+        }
+
+        document.getElementById('summary-total').textContent = `₹${amount.toLocaleString('en-IN')}`;
+        document.getElementById('summary-count').textContent = splits.length;
+        document.getElementById('summary-name').textContent = accountName;
+        document.getElementById('summary-upi').textContent = upiId;
+
+        qrGrid.replaceChildren();
+
+        splits.forEach((splitAmount, index) => {
+          const totalQRs = splits.length;
+          const currentNum = index + 1;
+          const upiString = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(accountName)}&am=${splitAmount}&cu=INR&tn=${encodeURIComponent(paymentNote + (totalQRs > 1 ? ` (Part ${currentNum}/${totalQRs})` : ''))}`;
+
+          const card = document.createElement('div');
+          card.className = 'qr-card';
+
+          const cardHeader = document.createElement('div');
+          cardHeader.className = 'qr-card-head';
+          const leftLabel = document.createElement('span');
+          leftLabel.textContent = `Payment ${currentNum}`;
+          const rightLabel = document.createElement('span');
+          rightLabel.textContent = `of ${totalQRs}`;
+          cardHeader.append(leftLabel, rightLabel);
+          card.appendChild(cardHeader);
+
+          // Keep white background behind QR for reliable camera scanning in dark mode
+          const qrContainer = document.createElement('div');
+          qrContainer.className = 'qr-box';
+          const qrId = `qr-${Date.now()}-${index}`;
+          qrContainer.id = qrId;
+          card.appendChild(qrContainer);
+
+          const amountText = document.createElement('h3');
+          amountText.className = 'qr-amount';
+          amountText.textContent = `₹${splitAmount.toLocaleString('en-IN')}`;
+          card.appendChild(amountText);
+
+          const upiText = document.createElement('p');
+          upiText.className = 'qr-upi';
+          upiText.textContent = upiId;
+          card.appendChild(upiText);
+
+          const downloadBtn = document.createElement('button');
+          downloadBtn.type = 'button';
+          downloadBtn.className = 'download-btn';
+          downloadBtn.innerHTML = '<svg class="w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>Download PNG';
+          downloadBtn.onclick = () => {
+            const img = document.querySelector(`#${qrId} img`);
+            if (img && img.src) {
+              const a = document.createElement('a');
+              a.href = img.src;
+              a.download = `payment-${currentNum}-of-${totalQRs}-${splitAmount}INR.png`;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
             }
+          };
 
-            themeToggleBtn.addEventListener('click', function() {
-                // toggle icons
-                themeToggleDarkIcon.classList.toggle('hidden');
-                themeToggleLightIcon.classList.toggle('hidden');
+          card.appendChild(downloadBtn);
+          qrGrid.appendChild(card);
 
-                // if set via local storage previously
-                if (localStorage.getItem('theme')) {
-                    if (localStorage.getItem('theme') === 'light') {
-                        document.documentElement.classList.add('dark');
-                        localStorage.setItem('theme', 'dark');
-                    } else {
-                        document.documentElement.classList.remove('dark');
-                        localStorage.setItem('theme', 'light');
-                    }
-                // if NOT set via local storage previously
-                } else {
-                    if (document.documentElement.classList.contains('dark')) {
-                        document.documentElement.classList.remove('dark');
-                        localStorage.setItem('theme', 'light');
-                    } else {
-                        document.documentElement.classList.add('dark');
-                        localStorage.setItem('theme', 'dark');
-                    }
-                }
-            });
-
-
-            // --- Form Logic ---
-            const form = document.getElementById('payment-form');
-            const emptyState = document.getElementById('empty-state');
-            const resultsState = document.getElementById('results-state');
-            const qrGrid = document.getElementById('qr-grid');
-            
-            // Limit amount for MDR bypass
-            const MAX_CHUNK_AMOUNT = 1999; 
-
-            form.addEventListener('submit', (e) => {
-                e.preventDefault();
-
-                // Get values
-                const upiId = document.getElementById('upi-id').value.trim();
-                const accountName = document.getElementById('account-name').value.trim();
-                const amount = parseInt(document.getElementById('amount').value, 10);
-                const paymentNote = document.getElementById('payment-note').value.trim();
-
-                if (isNaN(amount) || amount <= 0) return;
-
-                // Calculate splits
-                const splits = [];
-                let remaining = amount;
-                while (remaining > 0) {
-                    let currentChunk = Math.min(remaining, MAX_CHUNK_AMOUNT);
-                    splits.push(currentChunk);
-                    remaining -= currentChunk;
-                }
-
-                // Update Summary UI
-                document.getElementById('summary-total').textContent = `₹${amount.toLocaleString('en-IN')}`;
-                document.getElementById('summary-count').textContent = splits.length;
-                document.getElementById('summary-name').textContent = accountName;
-                document.getElementById('summary-upi').textContent = upiId;
-
-                // Clear previous grid
-                qrGrid.innerHTML = '';
-
-                // Generate QR Cards
-                splits.forEach((splitAmount, index) => {
-                    const totalQRs = splits.length;
-                    const currentNum = index + 1;
-                    
-                    // Format amounts properly for UPI string (no commas allowed in am parameter)
-                    const upiString = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent(accountName)}&am=${splitAmount}&cu=INR&tn=${encodeURIComponent(paymentNote + (totalQRs > 1 ? ` (Part ${currentNum}/${totalQRs})` : ''))}`;
-
-                    // Create Card HTML with Dark Mode classes
-                    const card = document.createElement('div');
-                    card.className = 'qr-card bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 p-6 flex flex-col items-center text-center break-inside-avoid transition-colors';
-                    
-                    const cardHeader = document.createElement('div');
-                    cardHeader.className = 'w-full flex justify-between items-center mb-6';
-                    cardHeader.innerHTML = `
-                        <span class="text-xs font-medium text-slate-400 dark:text-slate-500 uppercase tracking-wider">Payment ${currentNum}</span>
-                        <span class="text-xs font-medium text-slate-400 dark:text-slate-500">of ${totalQRs}</span>
-                    `;
-                    card.appendChild(cardHeader);
-
-                    // QR Code Container - Keeps a white background to ensure scan consistency for camera apps regardless of the mode!
-                    const qrContainer = document.createElement('div');
-                    qrContainer.className = 'mb-6 p-2 bg-white rounded-lg border border-slate-100 shadow-sm';
-                    const qrId = `qr-${Date.now()}-${index}`;
-                    qrContainer.id = qrId;
-                    card.appendChild(qrContainer);
-
-                    // Amount Text
-                    const amountText = document.createElement('h3');
-                    amountText.className = 'text-2xl font-bold text-slate-900 dark:text-white mb-1 transition-colors';
-                    amountText.textContent = `₹${splitAmount.toLocaleString('en-IN')}`;
-                    card.appendChild(amountText);
-
-                    // UPI ID Text
-                    const upiText = document.createElement('p');
-                    upiText.className = 'text-xs text-slate-500 dark:text-slate-400 mb-6 truncate w-full px-4 transition-colors';
-                    upiText.textContent = upiId;
-                    card.appendChild(upiText);
-
-                    // Download Button
-                    const downloadBtn = document.createElement('button');
-                    downloadBtn.className = 'w-full py-2.5 px-4 bg-slate-50 dark:bg-slate-700/50 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-sm font-semibold rounded-lg transition-colors flex items-center justify-center gap-2';
-                    downloadBtn.innerHTML = `
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                        Download PNG
-                    `;
-                    
-                    // Attach download event
-                    downloadBtn.onclick = () => {
-                        const img = document.querySelector(`#${qrId} img`);
-                        if(img && img.src) {
-                            const a = document.createElement('a');
-                            a.href = img.src;
-                            a.download = `payment-${currentNum}-of-${totalQRs}-${splitAmount}INR.png`;
-                            document.body.appendChild(a);
-                            a.click();
-                            document.body.removeChild(a);
-                        }
-                    };
-
-                    card.appendChild(downloadBtn);
-                    qrGrid.appendChild(card);
-
-                    // Generate actual QR code using qrcode.js
-                    new QRCode(document.getElementById(qrId), {
-                        text: upiString,
-                        width: 200,
-                        height: 200,
-                        colorDark : "#0f172a", // Very dark slate, almost black
-                        colorLight : "#ffffff", // Pure white background to preserve scannability
-                        correctLevel : QRCode.CorrectLevel.H
-                    });
-                });
-
-                // Toggle visibility
-                emptyState.classList.add('hidden');
-                resultsState.classList.remove('hidden');
-
-                // Smooth scroll to results on mobile
-                if (window.innerWidth < 1024) {
-                    resultsState.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
+          new QRCode(document.getElementById(qrId), {
+            text: upiString,
+            width: 200,
+            height: 200,
+            colorDark: '#0f172a',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.H
+          });
         });
-    </script>
+
+        emptyState.classList.add('hidden');
+        resultsState.classList.remove('hidden');
+
+        if (window.innerWidth < 1024) {
+          resultsState.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
 </body>
 </html>
