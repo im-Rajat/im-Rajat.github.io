@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://im-rajat.github.io/sitemap.xml
+Sitemap: https://im-rajat.github.io/Notes/sitemap.xml

@@ -39,7 +39,7 @@ jobs:
       - name: Hack to fix the folder structure dynamically
         run: |
           git worktree add --detach docs
-          rm -rf docs/.github docs/mkdocs.yml docs/index.html docs/Resume docs/Resources/Websites/index.html docs/Resources/fck-mdr docs/Resources/ig-unfollowers docs/AI/Prompts/index.html
+          rm -rf docs/.github docs/mkdocs.yml docs/index.html docs/LICENSE docs/assets/404.html docs/assets/robots.txt docs/assets/sitemap.xml docs/assets/og-image.png docs/Resume docs/Resources/Websites/index.html docs/Resources/fck-mdr docs/Resources/ig-unfollowers docs/AI/Prompts/index.html
 
       # Turn the markdown sources of the Prompt Library and Useful Websites pages into the JSON they load
       - run: |
@@ -53,7 +53,7 @@ jobs:
       - name: Add the site-root pages
         run: |
           cp -r index.html Resume site/
-          cp assets/og-image.png site/og-image.png
+          cp assets/404.html assets/robots.txt assets/sitemap.xml assets/og-image.png site/
           mkdir -p site/Websites
           cp Resources/Websites/index.html docs/Resources/Websites/websites.json site/Websites/
           mkdir -p site/Prompts
@@ -62,7 +62,6 @@ jobs:
           cp Resources/fck-mdr/index.html site/fck-mdr/
           mkdir -p site/ig-unfollowers
           cp Resources/ig-unfollowers/index.html site/ig-unfollowers/
-          cp site/Notes/404.html site/404.html
 
       # Package the 'site/' folder into an artifact
       - name: Upload artifact
