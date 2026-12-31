@@ -30,5 +30,5 @@ It’s our Digital Communication system (DCS) project, in which we have implemen
 - [Initial report (PDF)](CourseProject-InitialReport.pdf)
 - [Project poster (PDF)](ProjectPoster.pdf) · [as image (JPG)](ProjectPoster.jpg)
 - [Steps done at the receiver (JPG)](Steps-done-at-Receiver.jpg)
-- [Project presentation (PPTX, on GitHub)](https://github.com/im-Rajat/im-Rajat.github.io/blob/main/College-Projects/BPSK-QPSK/ProjectPresentation.pptx)
+- [Project presentation (PPTX, on GitHub)](https://github.com/im-Rajat/im-Rajat.github.io/blob/main/Library/College-Projects/BPSK-QPSK/ProjectPresentation.pptx)
 - LabVIEW sources: [Transmitter.vi](Transmitter.vi) · [Transmitter-My.vi](Transmitter-My.vi) · [Receiver.vi](Receiver.vi)

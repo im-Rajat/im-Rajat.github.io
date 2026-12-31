@@ -40,13 +40,13 @@ jobs:
           rm -rf \
             docs/.github docs/mkdocs.yml docs/index.html docs/LICENSE \
             docs/assets/404.html docs/assets/robots.txt docs/assets/sitemap.xml docs/assets/og-image.png \
-            docs/Resume docs/Resources/fck-mdr docs/Resources/ig-unfollowers \
-            docs/Resources/Websites/index.html docs/AI/Prompts/index.html
+            docs/Resume docs/Tools/fck-mdr docs/Tools/ig-unfollowers \
+            docs/Tools/Websites/index.html docs/AI/Prompts/index.html
 
       # Turn markdown sources into the JSON files loaded by /Prompts/ and /Websites/
       - run: |
           python docs/AI/Prompts/build.py
-          python docs/Resources/Websites/build.py
+          python docs/Tools/Websites/build.py
 
       # Build /Notes/ into site/Notes/ (--clean: fresh build, --strict: fail on broken links/images)
       - run: zensical build --clean --strict
@@ -58,13 +58,13 @@ jobs:
           cp -r index.html Resume site/
           cp assets/404.html assets/robots.txt assets/sitemap.xml assets/og-image.png site/
           mkdir -p site/Websites
-          cp Resources/Websites/index.html docs/Resources/Websites/websites.json site/Websites/
+          cp Tools/Websites/index.html docs/Tools/Websites/websites.json site/Websites/
           mkdir -p site/Prompts
           cp AI/Prompts/index.html docs/AI/Prompts/prompts.json site/Prompts/
           mkdir -p site/fck-mdr
-          cp Resources/fck-mdr/index.html site/fck-mdr/
+          cp Tools/fck-mdr/index.html site/fck-mdr/
           mkdir -p site/ig-unfollowers
-          cp Resources/ig-unfollowers/index.html site/ig-unfollowers/
+          cp Tools/ig-unfollowers/index.html site/ig-unfollowers/
 
       - name: Upload site/ artifact
         uses: actions/upload-pages-artifact@v3

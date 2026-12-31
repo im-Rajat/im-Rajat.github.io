@@ -45,14 +45,14 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 * **[Share Market](Wealth-and-Wisdom/Share-Market/README.md)**: Trading vs. investing, intraday strategies, and financial notes.
 * **[Life Concepts of a Programmer](Wealth-and-Wisdom/Life-Concepts-of-a-Programmer.md)**: Life lessons told through OOP principles.
 
-## 🎓 [College Projects](College-Projects/README.md)
+## 📚 [Library](Library/README.md)
 
-* **[ATLAS](College-Projects/ATLAS/README.md)**, **[Shopping Wagon](College-Projects/ShoppingWagon/README.md)**, **[BPSK QPSK](College-Projects/BPSK-QPSK/README.md)**: Traffic-light enforcement, an e-commerce site, and a software-defined radio.
+* **[PDF Collection](Library/PDF/README.md)**: Downloadable self-study PDFs for Arduino, Azure IoT, AWS, MQTT, and more.
+* **[Paths to Learn](Library/PDF/Paths-to-Learn.pdf)**: Roadmaps and learning paths for various technologies.
+* **[College Projects](Library/College-Projects/README.md)**: **[ATLAS](Library/College-Projects/ATLAS/README.md)**, **[Shopping Wagon](Library/College-Projects/ShoppingWagon/README.md)**, and **[BPSK QPSK](Library/College-Projects/BPSK-QPSK/README.md)**.
 
-## 📚 [Resources](Resources/README.md)
+## 🛠️ [Tools](Tools/README.md)
 
-* **[PDF Collection](Resources/PDF/README.md)**: Downloadable PDFs for Arduino, Azure IoT, AWS, MQTT, and more.
-* **[Paths to Learn](Resources/PDF/Paths-to-Learn.pdf)**: Roadmaps and learning paths for various technologies.
 * **[Useful Websites](https://im-rajat.github.io/Websites/)**: Curated list of useful websites, tools, and extensions.
 * **[Resume Builder](https://im-rajat.github.io/Resume/)**: Free ATS-friendly resume builder with live preview and PDF export. Data stays in your browser.
 * **[fck-mdr (Split UPI Payments)](https://im-rajat.github.io/fck-mdr/)**: Accept UPI payments directly with ₹0 fees by splitting amounts over ₹2,000 to bypass MDR.
