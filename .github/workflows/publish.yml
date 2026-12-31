@@ -1,16 +1,17 @@
+# Builds and deploys https://im-rajat.github.io/ on every push to main.
+# Notes are served under /Notes/; portfolio and tools are served at the root (/).
 name: publish
 on:
   push:
     branches:
-      - main 
+      - main
 
-# Strict permissions required for artifact deployment
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Prevents multiple pipelines from trying to deploy at the exact same time
+# Queue runs so two pushes don't deploy over each other
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -21,36 +22,38 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # Full history, so each page's "Last update" date comes from its own last commit
+          fetch-depth: 0  # Full git history so each note shows its real "Last update" date
 
       - uses: actions/setup-python@v5
         with:
           python-version: 3.x
 
-      # No build cache: Zensical's docs say not to use one in CI yet.
-      # Zensical is still before 1.0, so it is capped to the tested 0.1.x versions.
-      # It has the "Last update" date plugin built in, so it is not installed separately.
+      # Capped below 0.2 until Zensical hits 1.0 (date plugin is built in)
       - run: pip install "zensical<0.2"
 
-      # Retaining our folder hack to keep the root directory clean.
-      # docs/ is a git worktree (a second checkout sharing this repo's history) rather than a plain copy,
-      # so the git-revision-date plugin can still look up each page's commits.
-      # Standalone pages and tools are published outside /Notes/, so they stay out of the notes build.
-      - name: Hack to fix the folder structure dynamically
+      # Zensical reads notes from docs/, but we keep topic folders at the repo root.
+      # Using git worktree (not cp/mv) keeps git history so "Last update" dates still work.
+      # Remove non-note files from this temp docs/ copy so they stay out of /Notes/.
+      - name: Prepare docs/ folder
         run: |
           git worktree add --detach docs
-          rm -rf docs/.github docs/mkdocs.yml docs/index.html docs/LICENSE docs/assets/404.html docs/assets/robots.txt docs/assets/sitemap.xml docs/assets/og-image.png docs/Resume docs/Resources/Websites/index.html docs/Resources/fck-mdr docs/Resources/ig-unfollowers docs/AI/Prompts/index.html
+          rm -rf \
+            docs/.github docs/mkdocs.yml docs/index.html docs/LICENSE \
+            docs/assets/404.html docs/assets/robots.txt docs/assets/sitemap.xml docs/assets/og-image.png \
+            docs/Resume docs/Resources/fck-mdr docs/Resources/ig-unfollowers \
+            docs/Resources/Websites/index.html docs/AI/Prompts/index.html
 
-      # Turn the markdown sources of the Prompt Library and Useful Websites pages into the JSON they load
+      # Turn markdown sources into the JSON files loaded by /Prompts/ and /Websites/
       - run: |
           python docs/AI/Prompts/build.py
           python docs/Resources/Websites/build.py
 
-      # The notes go under /Notes/ (site_url and site_dir in mkdocs.yml), the root pages go at /
-      # --clean starts from an empty cache; --strict stops the build if a link or image is broken.
+      # Build /Notes/ into site/Notes/ (--clean: fresh build, --strict: fail on broken links/images)
       - run: zensical build --clean --strict
 
-      - name: Add the site-root pages
+      # Everything in site/ goes live as-is. Copy root pages and standalone tools into it.
+      # To add a new tool: delete it from docs/ above, then mkdir + cp it here.
+      - name: Copy root pages and tools into site/
         run: |
           cp -r index.html Resume site/
           cp assets/404.html assets/robots.txt assets/sitemap.xml assets/og-image.png site/
@@ -63,8 +66,7 @@ jobs:
           mkdir -p site/ig-unfollowers
           cp Resources/ig-unfollowers/index.html site/ig-unfollowers/
 
-      # Package the 'site/' folder into an artifact
-      - name: Upload artifact
+      - name: Upload site/ artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./site
