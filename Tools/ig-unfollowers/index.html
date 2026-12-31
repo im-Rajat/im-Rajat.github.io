@@ -11,7 +11,11 @@
   <meta property="og:url" content="https://im-rajat.github.io/ig-unfollowers/">
   <meta property="og:title" content="Instagram Unfollowers Checker · Rajat Kumar">
   <meta property="og:description" content="Compare Instagram followers and following locally in your browser. Zero login, zero uploads, zero ban risk.">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://im-rajat.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://im-rajat.github.io/og-image.png">
   <script>try { const t = localStorage.getItem('ig-unfollowers-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
   <style>
     :root {
@@ -320,6 +324,71 @@
     .slot strong { display: block; font-size: 13px; }
     .slot span { color: var(--muted); font-size: 12px; }
     .slot.ok span { color: var(--ok); }
+
+    /* Compare two exports mode */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .diff-grid { grid-template-columns: 1fr; }
+    }
+    .diff-drop {
+      border: 2px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 22px 16px;
+      text-align: center;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .diff-drop:hover, .diff-drop.dragover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .diff-drop.loaded {
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--ok) 50%, var(--border));
+      background: var(--ok-soft);
+    }
+    .diff-drop h3 {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+    }
+    .diff-drop p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .diff-drop.loaded p { color: var(--ok); font-weight: 600; }
+    .diff-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diff-hint {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .stat-sub {
+      margin-top: 2px;
+      font-size: 11.5px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-card:disabled {
+      opacity: .45;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .stat-card:disabled:hover {
+      box-shadow: var(--shadow);
+      border-color: var(--border);
+    }
 
     /* Paste mode */
     .paste-grid {
@@ -722,6 +791,7 @@
     <section class="card" aria-label="Input data">
       <div class="mode-tabs" role="tablist" aria-label="Input mode">
         <button class="mode-tab" id="tab-export" role="tab" aria-selected="true" aria-controls="panel-export" type="button">Upload Instagram Export</button>
+        <button class="mode-tab" id="tab-diff" role="tab" aria-selected="false" aria-controls="panel-diff" type="button">Compare Two Exports</button>
         <button class="mode-tab" id="tab-paste" role="tab" aria-selected="false" aria-controls="panel-paste" type="button">Paste Username Lists</button>
       </div>
 
@@ -767,7 +837,34 @@
         </details>
       </div>
 
-      <!-- Mode 2: Paste Lists -->
+      <!-- Mode 2: Compare Two Exports (Over Time) -->
+      <div id="panel-diff" role="tabpanel" aria-labelledby="tab-diff" class="hidden">
+        <div class="diff-grid">
+          <div>
+            <input id="diff-old-input" type="file" class="hidden" accept=".zip,.json,.html,.htm" multiple>
+            <div id="diff-old-drop" class="diff-drop" role="button" tabindex="0" aria-label="Upload older Instagram export">
+              <h3>Older Export (Before)</h3>
+              <p id="diff-old-status">Drop .zip, followers_*.json / following.json, or .html</p>
+            </div>
+          </div>
+          <div>
+            <input id="diff-new-input" type="file" class="hidden" accept=".zip,.json,.html,.htm" multiple>
+            <div id="diff-new-drop" class="diff-drop" role="button" tabindex="0" aria-label="Upload newer Instagram export">
+              <h3>Newer Export (After)</h3>
+              <p id="diff-new-status">Drop .zip, followers_*.json / following.json, or .html</p>
+            </div>
+          </div>
+        </div>
+        <div class="diff-actions">
+          <span class="diff-hint">Works with full <code>.zip</code> exports or just <code>followers_*.json</code> from two different dates.</span>
+          <div class="toolbar-group">
+            <button id="diff-sample-btn" class="btn" type="button">Try sample comparison</button>
+            <button id="diff-clear-btn" class="btn" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode 3: Paste Lists -->
       <div id="panel-paste" role="tabpanel" aria-labelledby="tab-paste" class="hidden">
         <div class="paste-grid">
           <div class="field">
@@ -858,6 +955,58 @@
         <div class="user-list" id="user-list" role="list"></div>
       </div>
     </section>
+
+    <!-- Diff Results Section (Compare Two Exports) -->
+    <section id="diff-results-section" class="hidden" aria-label="Export comparison results">
+      <div class="stats-grid">
+        <div class="stat-card static">
+          <div class="stat-label">Followers Change</div>
+          <div class="stat-value" id="diff-stat-delta">0</div>
+          <div class="stat-sub" id="diff-stat-range">0 → 0</div>
+        </div>
+        <button class="stat-card active" data-diff-view="unfollowed-you" type="button">
+          <div class="stat-label">Unfollowed You</div>
+          <div class="stat-value danger" id="diff-stat-lost">0</div>
+        </button>
+        <button class="stat-card" data-diff-view="new-followers" type="button">
+          <div class="stat-label">New Followers</div>
+          <div class="stat-value ok" id="diff-stat-gained">0</div>
+        </button>
+        <button class="stat-card" data-diff-view="you-unfollowed" type="button">
+          <div class="stat-label">You Unfollowed</div>
+          <div class="stat-value accent" id="diff-stat-you-lost">—</div>
+        </button>
+        <button class="stat-card" data-diff-view="you-followed" type="button">
+          <div class="stat-label">You Followed</div>
+          <div class="stat-value" id="diff-stat-you-gained">—</div>
+        </button>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <input id="diff-search-input" class="search-input" type="search" placeholder="Filter usernames…" aria-label="Filter comparison usernames">
+            <select id="diff-sort-select" class="select-input" aria-label="Sort comparison results">
+              <option value="alpha-asc">Username (A → Z)</option>
+              <option value="alpha-desc">Username (Z → A)</option>
+            </select>
+          </div>
+          <div class="toolbar-group">
+            <button id="diff-copy-btn" class="btn btn-sm" type="button">Copy list</button>
+            <button id="diff-csv-btn" class="btn btn-sm" type="button">Export CSV</button>
+            <button id="diff-txt-btn" class="btn btn-sm" type="button">Export TXT</button>
+            <button id="diff-reset-btn" class="btn btn-sm" type="button">Reset</button>
+          </div>
+        </div>
+
+        <div class="meta-row">
+          <span id="diff-showing-summary">Showing 0 accounts</span>
+          <span id="diff-note">Note: Deactivated or renamed accounts also appear as unfollowers until they return.</span>
+        </div>
+
+        <div class="user-list" id="diff-user-list" role="list"></div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -888,6 +1037,7 @@
       ]);
 
       const state = {
+        mode: 'export',
         followers: new Map(), // normalized username -> { username, href, timestamp }
         following: new Map(), // normalized username -> { username, href, timestamp }
         followersSources: [],
@@ -896,15 +1046,47 @@
         search: '',
         sort: 'alpha-asc',
         showIgnored: false,
-        ignored: loadIgnoredSet()
+        ignored: loadIgnoredSet(),
+        diff: {
+          old: { followers: new Map(), following: new Map(), loaded: false },
+          new: { followers: new Map(), following: new Map(), loaded: false },
+          activeView: 'unfollowed-you',
+          search: '',
+          sort: 'alpha-asc'
+        }
       };
 
       // DOM refs
       const $ = (id) => document.getElementById(id);
       const tabExport = $('tab-export');
+      const tabDiff = $('tab-diff');
       const tabPaste = $('tab-paste');
       const panelExport = $('panel-export');
+      const panelDiff = $('panel-diff');
       const panelPaste = $('panel-paste');
+      const diffOldInput = $('diff-old-input');
+      const diffNewInput = $('diff-new-input');
+      const diffOldDrop = $('diff-old-drop');
+      const diffNewDrop = $('diff-new-drop');
+      const diffOldStatus = $('diff-old-status');
+      const diffNewStatus = $('diff-new-status');
+      const diffSampleBtn = $('diff-sample-btn');
+      const diffClearBtn = $('diff-clear-btn');
+      const diffResultsSection = $('diff-results-section');
+      const diffStatDelta = $('diff-stat-delta');
+      const diffStatRange = $('diff-stat-range');
+      const diffStatLost = $('diff-stat-lost');
+      const diffStatGained = $('diff-stat-gained');
+      const diffStatYouLost = $('diff-stat-you-lost');
+      const diffStatYouGained = $('diff-stat-you-gained');
+      const diffSearchInput = $('diff-search-input');
+      const diffSortSelect = $('diff-sort-select');
+      const diffCopyBtn = $('diff-copy-btn');
+      const diffCsvBtn = $('diff-csv-btn');
+      const diffTxtBtn = $('diff-txt-btn');
+      const diffResetBtn = $('diff-reset-btn');
+      const diffShowingSummary = $('diff-showing-summary');
+      const diffUserList = $('diff-user-list');
       const fileInput = $('file-input');
       const dropzone = $('dropzone');
       const browseBtn = $('browse-btn');
@@ -1198,12 +1380,9 @@
         return extracted;
       }
 
-      // ---------- File handling ----------
-      async function handleFiles(fileList) {
+      // ---------- Shared file parser ----------
+      async function loadFilesIntoMaps(fileList, targetFollowers, targetFollowing, followersSources, followingSources) {
         const files = Array.from(fileList || []);
-        if (!files.length) return;
-        showNotice('');
-
         let addedFollowers = 0;
         let addedFollowing = 0;
         const unknownFiles = [];
@@ -1224,12 +1403,12 @@
                   ? parseInstagramJsonText(entry.text)
                   : parseInstagramHtmlText(entry.text);
                 if (entry.role === 'followers') {
-                  for (const item of map.values()) upsertEntry(state.followers, item.username, item.timestamp);
-                  state.followersSources.push(entry.name.split('/').pop());
+                  for (const item of map.values()) upsertEntry(targetFollowers, item.username, item.timestamp);
+                  if (followersSources) followersSources.push(entry.name.split('/').pop());
                   addedFollowers += map.size;
                 } else if (entry.role === 'following') {
-                  for (const item of map.values()) upsertEntry(state.following, item.username, item.timestamp);
-                  state.followingSources.push(entry.name.split('/').pop());
+                  for (const item of map.values()) upsertEntry(targetFollowing, item.username, item.timestamp);
+                  if (followingSources) followingSources.push(entry.name.split('/').pop());
                   addedFollowing += map.size;
                 }
               }
@@ -1253,12 +1432,12 @@
                 : parseInstagramHtmlText(text);
 
               if (role === 'followers') {
-                for (const item of map.values()) upsertEntry(state.followers, item.username, item.timestamp);
-                state.followersSources.push(file.name);
+                for (const item of map.values()) upsertEntry(targetFollowers, item.username, item.timestamp);
+                if (followersSources) followersSources.push(file.name);
                 addedFollowers += map.size;
               } else {
-                for (const item of map.values()) upsertEntry(state.following, item.username, item.timestamp);
-                state.followingSources.push(file.name);
+                for (const item of map.values()) upsertEntry(targetFollowing, item.username, item.timestamp);
+                if (followingSources) followingSources.push(file.name);
                 addedFollowing += map.size;
               }
             } else {
@@ -1268,6 +1447,18 @@
             errors.push(`${file.name}: ${err && err.message ? err.message : String(err)}`);
           }
         }
+
+        return { addedFollowers, addedFollowing, unknownFiles, errors };
+      }
+
+      // ---------- File handling (single export) ----------
+      async function handleFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        showNotice('');
+
+        const { addedFollowers, addedFollowing, unknownFiles, errors } = await loadFilesIntoMaps(
+          fileList, state.followers, state.following, state.followersSources, state.followingSources
+        );
 
         updateFileSlots();
 
@@ -1286,6 +1477,258 @@
         }
 
         fileInput.value = '';
+      }
+
+      // ---------- File handling (compare two exports) ----------
+      function updateDiffSlotUI(which) {
+        const snap = state.diff[which];
+        const dropEl = which === 'old' ? diffOldDrop : diffNewDrop;
+        const statusEl = which === 'old' ? diffOldStatus : diffNewStatus;
+        if (snap.followers.size > 0 || snap.following.size > 0) {
+          dropEl.classList.add('loaded');
+          const parts = [];
+          if (snap.followers.size > 0) parts.push(`${snap.followers.size.toLocaleString()} followers`);
+          if (snap.following.size > 0) parts.push(`${snap.following.size.toLocaleString()} following`);
+          statusEl.textContent = `Loaded: ${parts.join(' · ')}`;
+        } else {
+          dropEl.classList.remove('loaded');
+          statusEl.textContent = 'Drop .zip, followers_*.json / following.json, or .html';
+        }
+      }
+
+      async function handleDiffFiles(which, fileList) {
+        if (!fileList || !fileList.length) return;
+        showNotice('');
+        const snap = { followers: new Map(), following: new Map(), loaded: false };
+        const { addedFollowers, addedFollowing, unknownFiles, errors } = await loadFilesIntoMaps(
+          fileList, snap.followers, snap.following, null, null
+        );
+
+        if (errors.length) {
+          showNotice(errors.join(' | '), 'error');
+          return;
+        }
+        if (addedFollowers === 0 && addedFollowing === 0) {
+          showNotice(
+            unknownFiles.length
+              ? `No followers/following data recognized in: ${unknownFiles.join(', ')}.`
+              : 'No followers/following data found in the selected file(s).',
+            'warn'
+          );
+          return;
+        }
+
+        snap.loaded = true;
+        state.diff[which] = snap;
+        updateDiffSlotUI(which);
+
+        if (which === 'old') diffOldInput.value = '';
+        else diffNewInput.value = '';
+
+        const bothReady =
+          (state.diff.old.followers.size > 0 && state.diff.new.followers.size > 0) ||
+          (state.diff.old.following.size > 0 && state.diff.new.following.size > 0);
+
+        if (bothReady) {
+          renderDiffResults();
+          showToast('Export comparison ready');
+        } else {
+          const other = which === 'old' ? 'newer' : 'older';
+          showToast(`Loaded! Now add your ${other} export.`);
+        }
+      }
+
+      function computeDiffLists() {
+        const oldF = state.diff.old.followers;
+        const newF = state.diff.new.followers;
+        const oldG = state.diff.old.following;
+        const newG = state.diff.new.following;
+
+        const hasFollowers = oldF.size > 0 && newF.size > 0;
+        const hasFollowing = oldG.size > 0 && newG.size > 0;
+
+        const unfollowedYou = [];
+        const newFollowers = [];
+        const youUnfollowed = [];
+        const youFollowed = [];
+
+        if (hasFollowers) {
+          for (const [norm, item] of oldF.entries()) {
+            if (!newF.has(norm)) unfollowedYou.push(item);
+          }
+          for (const [norm, item] of newF.entries()) {
+            if (!oldF.has(norm)) newFollowers.push(item);
+          }
+        }
+        if (hasFollowing) {
+          for (const [norm, item] of oldG.entries()) {
+            if (!newG.has(norm)) youUnfollowed.push(item);
+          }
+          for (const [norm, item] of newG.entries()) {
+            if (!oldG.has(norm)) youFollowed.push(item);
+          }
+        }
+
+        return { hasFollowers, hasFollowing, unfollowedYou, newFollowers, youUnfollowed, youFollowed };
+      }
+
+      function getFilteredDiffItems() {
+        const d = computeDiffLists();
+        const raw = state.diff.activeView === 'new-followers'
+          ? d.newFollowers
+          : state.diff.activeView === 'you-unfollowed'
+            ? d.youUnfollowed
+            : state.diff.activeView === 'you-followed'
+              ? d.youFollowed
+              : d.unfollowedYou;
+
+        const q = state.diff.search.trim().toLowerCase().replace(/^@+/, '');
+        const items = raw.filter((item) => !q || item.username.includes(q));
+        items.sort((a, b) => state.diff.sort === 'alpha-desc'
+          ? b.username.localeCompare(a.username)
+          : a.username.localeCompare(b.username));
+        return { rawCount: raw.length, items, diff: d };
+      }
+
+      function renderDiffResults() {
+        const d = computeDiffLists();
+        if (!d.hasFollowers && !d.hasFollowing) {
+          diffResultsSection.classList.add('hidden');
+          return;
+        }
+        if (!d.hasFollowers && (state.diff.activeView === 'unfollowed-you' || state.diff.activeView === 'new-followers')) {
+          state.diff.activeView = 'you-unfollowed';
+        }
+        if (!d.hasFollowing && (state.diff.activeView === 'you-unfollowed' || state.diff.activeView === 'you-followed')) {
+          state.diff.activeView = 'unfollowed-you';
+        }
+
+        diffResultsSection.classList.remove('hidden');
+
+        if (d.hasFollowers) {
+          const oldCount = state.diff.old.followers.size;
+          const newCount = state.diff.new.followers.size;
+          const delta = newCount - oldCount;
+          diffStatDelta.textContent = (delta > 0 ? '+' : '') + delta.toLocaleString();
+          diffStatDelta.className = 'stat-value ' + (delta > 0 ? 'ok' : delta < 0 ? 'danger' : '');
+          diffStatRange.textContent = `${oldCount.toLocaleString()} → ${newCount.toLocaleString()}`;
+          diffStatLost.textContent = d.unfollowedYou.length.toLocaleString();
+          diffStatGained.textContent = d.newFollowers.length.toLocaleString();
+        } else {
+          diffStatDelta.textContent = '—';
+          diffStatDelta.className = 'stat-value';
+          diffStatRange.textContent = 'Add followers in both';
+          diffStatLost.textContent = '—';
+          diffStatGained.textContent = '—';
+        }
+
+        diffStatYouLost.textContent = d.hasFollowing ? d.youUnfollowed.length.toLocaleString() : '—';
+        diffStatYouGained.textContent = d.hasFollowing ? d.youFollowed.length.toLocaleString() : '—';
+
+        document.querySelectorAll('.stat-card[data-diff-view]').forEach((btn) => {
+          const v = btn.dataset.diffView;
+          const enabled = (v === 'unfollowed-you' || v === 'new-followers') ? d.hasFollowers : d.hasFollowing;
+          btn.disabled = !enabled;
+          btn.classList.toggle('active', enabled && v === state.diff.activeView);
+        });
+
+        const { rawCount, items } = getFilteredDiffItems();
+        const labels = {
+          'unfollowed-you': 'Unfollowed You',
+          'new-followers': 'New Followers',
+          'you-unfollowed': 'You Unfollowed',
+          'you-followed': 'You Followed'
+        };
+        diffShowingSummary.textContent = `Showing ${items.length.toLocaleString()} of ${rawCount.toLocaleString()} in ${labels[state.diff.activeView]}`;
+
+        diffUserList.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement('div');
+          empty.className = 'empty-state';
+          empty.textContent = state.diff.search
+            ? 'No usernames match your search filter.'
+            : 'No changes in this category between the two exports.';
+          diffUserList.appendChild(empty);
+          return;
+        }
+
+        const frag = document.createDocumentFragment();
+        for (const item of items) {
+          const row = document.createElement('div');
+          row.className = 'user-row';
+          row.setAttribute('role', 'listitem');
+
+          const info = document.createElement('div');
+          info.className = 'user-info';
+
+          const avatar = document.createElement('div');
+          avatar.className = 'avatar';
+          avatar.setAttribute('aria-hidden', 'true');
+          avatar.textContent = item.username.charAt(0).toUpperCase();
+
+          const wrap = document.createElement('div');
+          wrap.className = 'username-wrap';
+
+          const link = document.createElement('a');
+          link.className = 'username-link';
+          link.href = item.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = `@${item.username}`;
+          wrap.appendChild(link);
+
+          info.appendChild(avatar);
+          info.appendChild(wrap);
+
+          const actions = document.createElement('div');
+          actions.className = 'row-actions';
+          const openLink = document.createElement('a');
+          openLink.className = 'btn btn-sm';
+          openLink.href = item.href;
+          openLink.target = '_blank';
+          openLink.rel = 'noopener noreferrer';
+          openLink.textContent = 'Open';
+          actions.appendChild(openLink);
+
+          row.appendChild(info);
+          row.appendChild(actions);
+          frag.appendChild(row);
+        }
+        diffUserList.appendChild(frag);
+      }
+
+      function loadSampleDiffData() {
+        const oldSnap = { followers: new Map(), following: new Map(), loaded: true };
+        const newSnap = { followers: new Map(), following: new Map(), loaded: true };
+
+        ['alice.codes', 'bob_builds', 'charlie.ux', 'dev.maya', 'former_fan', 'quiet_unfollower', 'ghost_acct']
+          .forEach((u) => upsertEntry(oldSnap.followers, u));
+        ['alice.codes', 'bob_builds', 'charlie.ux', 'dev.maya', 'new_designer', 'rust_enjoyer']
+          .forEach((u) => upsertEntry(newSnap.followers, u));
+
+        ['alice.codes', 'bob_builds', 'old_brand', 'nike']
+          .forEach((u) => upsertEntry(oldSnap.following, u));
+        ['alice.codes', 'bob_builds', 'nike', 'new_designer']
+          .forEach((u) => upsertEntry(newSnap.following, u));
+
+        state.diff.old = oldSnap;
+        state.diff.new = newSnap;
+        state.diff.activeView = 'unfollowed-you';
+        updateDiffSlotUI('old');
+        updateDiffSlotUI('new');
+        showNotice('Loaded sample comparison — drop your older and newer exports anytime to replace it.', 'info');
+        renderDiffResults();
+      }
+
+      function clearDiffState() {
+        state.diff.old = { followers: new Map(), following: new Map(), loaded: false };
+        state.diff.new = { followers: new Map(), following: new Map(), loaded: false };
+        state.diff.search = '';
+        diffSearchInput.value = '';
+        updateDiffSlotUI('old');
+        updateDiffSlotUI('new');
+        diffResultsSection.classList.add('hidden');
+        showNotice('');
       }
 
       function updateFileSlots() {
@@ -1555,16 +1998,117 @@
 
       // ---------- Events ----------
       function switchMode(mode) {
+        state.mode = mode;
         const isExport = mode === 'export';
+        const isDiff = mode === 'diff';
+        const isPaste = mode === 'paste';
         tabExport.setAttribute('aria-selected', String(isExport));
-        tabPaste.setAttribute('aria-selected', String(!isExport));
+        tabDiff.setAttribute('aria-selected', String(isDiff));
+        tabPaste.setAttribute('aria-selected', String(isPaste));
         panelExport.classList.toggle('hidden', !isExport);
-        panelPaste.classList.toggle('hidden', isExport);
+        panelDiff.classList.toggle('hidden', !isDiff);
+        panelPaste.classList.toggle('hidden', !isPaste);
+        if (isDiff) {
+          resultsSection.classList.add('hidden');
+          renderDiffResults();
+        } else {
+          diffResultsSection.classList.add('hidden');
+          if (state.followers.size > 0 || state.following.size > 0) renderResults();
+        }
         showNotice('');
       }
 
       tabExport.addEventListener('click', () => switchMode('export'));
+      tabDiff.addEventListener('click', () => switchMode('diff'));
       tabPaste.addEventListener('click', () => switchMode('paste'));
+
+      // Wire Compare Two Exports dropzones
+      function wireDiffDropzone(which, dropEl, inputEl) {
+        dropEl.addEventListener('click', () => inputEl.click());
+        dropEl.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            inputEl.click();
+          }
+        });
+        ['dragenter', 'dragover'].forEach((evt) => {
+          dropEl.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropEl.classList.add('dragover');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          dropEl.addEventListener(evt, (e) => {
+            e.preventDefault();
+            dropEl.classList.remove('dragover');
+          });
+        });
+        dropEl.addEventListener('drop', (e) => {
+          if (e.dataTransfer && e.dataTransfer.files) {
+            handleDiffFiles(which, e.dataTransfer.files);
+          }
+        });
+        inputEl.addEventListener('change', () => handleDiffFiles(which, inputEl.files));
+      }
+
+      wireDiffDropzone('old', diffOldDrop, diffOldInput);
+      wireDiffDropzone('new', diffNewDrop, diffNewInput);
+
+      diffSampleBtn.addEventListener('click', loadSampleDiffData);
+      diffClearBtn.addEventListener('click', () => {
+        clearDiffState();
+        showToast('Cleared comparison');
+      });
+
+      document.querySelectorAll('.stat-card[data-diff-view]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          state.diff.activeView = btn.dataset.diffView;
+          renderDiffResults();
+        });
+      });
+
+      diffSearchInput.addEventListener('input', () => {
+        state.diff.search = diffSearchInput.value;
+        renderDiffResults();
+      });
+      diffSortSelect.addEventListener('change', () => {
+        state.diff.sort = diffSortSelect.value;
+        renderDiffResults();
+      });
+
+      diffCopyBtn.addEventListener('click', async () => {
+        const { items } = getFilteredDiffItems();
+        if (!items.length) return showToast('Nothing to copy');
+        try {
+          await navigator.clipboard.writeText(items.map((i) => i.username).join('\n'));
+          showToast(`Copied ${items.length} username${items.length === 1 ? '' : 's'}`);
+        } catch {
+          showToast('Copy failed — use Export TXT instead');
+        }
+      });
+
+      diffCsvBtn.addEventListener('click', () => {
+        const { items } = getFilteredDiffItems();
+        if (!items.length) return showToast('Nothing to export');
+        const rows = [['username', 'profile_url']];
+        for (const item of items) rows.push([item.username, item.href]);
+        const csv = rows.map((r) => r.map(csvEscape).join(',')).join('\r\n');
+        downloadFile(`instagram-${state.diff.activeView}.csv`, csv, 'text/csv;charset=utf-8');
+        showToast('Exported CSV');
+      });
+
+      diffTxtBtn.addEventListener('click', () => {
+        const { items } = getFilteredDiffItems();
+        if (!items.length) return showToast('Nothing to export');
+        downloadFile(`instagram-${state.diff.activeView}.txt`, items.map((i) => i.username).join('\n') + '\n', 'text/plain;charset=utf-8');
+        showToast('Exported TXT');
+      });
+
+      diffResetBtn.addEventListener('click', () => {
+        clearDiffState();
+        showToast('Reset');
+      });
 
       browseBtn.addEventListener('click', (e) => {
         e.stopPropagation();
