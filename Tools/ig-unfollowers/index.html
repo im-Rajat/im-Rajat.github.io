@@ -784,7 +784,7 @@
       </p>
       <div class="privacy-pill">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-        100% local in your browser — no login, no uploads, zero ban risk
+        100% local in your browser - no login, no uploads, zero ban risk
       </div>
     </section>
 
@@ -832,7 +832,7 @@
             <li>Select <strong>Download or transfer information</strong> → choose your Instagram profile → <strong>Some of your information</strong>.</li>
             <li>Under <em>Connections</em>, check only <strong>Followers and following</strong>.</li>
             <li>Set Date range to <strong>All time</strong> and Format to <strong>JSON</strong> (HTML also works).</li>
-            <li>When the email arrives, download the <code>.zip</code> file and drop it right here — you don't even need to unzip it.</li>
+            <li>When the email arrives, download the <code>.zip</code> file and drop it right here - you don't even need to unzip it.</li>
           </ol>
         </details>
       </div>
@@ -974,11 +974,11 @@
         </button>
         <button class="stat-card" data-diff-view="you-unfollowed" type="button">
           <div class="stat-label">You Unfollowed</div>
-          <div class="stat-value accent" id="diff-stat-you-lost">—</div>
+          <div class="stat-value accent" id="diff-stat-you-lost">-</div>
         </button>
         <button class="stat-card" data-diff-view="you-followed" type="button">
           <div class="stat-label">You Followed</div>
-          <div class="stat-value" id="diff-stat-you-gained">—</div>
+          <div class="stat-value" id="diff-stat-you-gained">-</div>
         </button>
       </div>
 
@@ -1615,15 +1615,15 @@
           diffStatLost.textContent = d.unfollowedYou.length.toLocaleString();
           diffStatGained.textContent = d.newFollowers.length.toLocaleString();
         } else {
-          diffStatDelta.textContent = '—';
+          diffStatDelta.textContent = '-';
           diffStatDelta.className = 'stat-value';
           diffStatRange.textContent = 'Add followers in both';
-          diffStatLost.textContent = '—';
-          diffStatGained.textContent = '—';
+          diffStatLost.textContent = '-';
+          diffStatGained.textContent = '-';
         }
 
-        diffStatYouLost.textContent = d.hasFollowing ? d.youUnfollowed.length.toLocaleString() : '—';
-        diffStatYouGained.textContent = d.hasFollowing ? d.youFollowed.length.toLocaleString() : '—';
+        diffStatYouLost.textContent = d.hasFollowing ? d.youUnfollowed.length.toLocaleString() : '-';
+        diffStatYouGained.textContent = d.hasFollowing ? d.youFollowed.length.toLocaleString() : '-';
 
         document.querySelectorAll('.stat-card[data-diff-view]').forEach((btn) => {
           const v = btn.dataset.diffView;
@@ -1716,7 +1716,7 @@
         state.diff.activeView = 'unfollowed-you';
         updateDiffSlotUI('old');
         updateDiffSlotUI('new');
-        showNotice('Loaded sample comparison — drop your older and newer exports anytime to replace it.', 'info');
+        showNotice('Loaded sample comparison - drop your older and newer exports anytime to replace it.', 'info');
         renderDiffResults();
       }
 
@@ -1801,7 +1801,7 @@
 
         state.activeView = 'not-back';
         updateFileSlots();
-        showNotice('Loaded sample data — drop your real Instagram export or paste lists anytime to replace it.', 'info');
+        showNotice('Loaded sample data - drop your real Instagram export or paste lists anytime to replace it.', 'info');
         renderResults();
       }
 
@@ -1898,7 +1898,7 @@
             ? 'No usernames match your search filter.'
             : rawCount > 0 && !state.showIgnored
               ? 'All accounts in this view are ignored. Check "Show ignored" to view them.'
-              : 'Nothing here — everyone is accounted for!';
+              : 'Nothing here - everyone is accounted for!';
           userList.appendChild(empty);
           return;
         }
@@ -2084,7 +2084,7 @@
           await navigator.clipboard.writeText(items.map((i) => i.username).join('\n'));
           showToast(`Copied ${items.length} username${items.length === 1 ? '' : 's'}`);
         } catch {
-          showToast('Copy failed — use Export TXT instead');
+          showToast('Copy failed - use Export TXT instead');
         }
       });
 
@@ -2212,7 +2212,7 @@
           await navigator.clipboard.writeText(text);
           showToast(`Copied ${items.length} username${items.length === 1 ? '' : 's'}`);
         } catch {
-          showToast('Copy failed — use Export TXT instead');
+          showToast('Copy failed - use Export TXT instead');
         }
       });
 

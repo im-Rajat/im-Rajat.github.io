@@ -201,7 +201,7 @@
 - Remove `ube` from `youtube` in URL to download any video
 - Open VS Code directly from any GitHub repository: Simply change `.com` to `.dev` or press `.`
 - `Runner.prototype.gameOver=function(){}`
-- `chrome://settings/content/all` — Delete cache of a particular website
+- `chrome://settings/content/all` - Delete cache of a particular website
 - Embed someone's Twitter video without retweeting them: copy tweet link, remove all text starting from `?` and add `/video/1`
 - `has:attachment larger:10m` (Gmail)
 - Hide your data in an image: `COPY /B IMAGEFILE.JPG + DATA.RAR HIDDEN.JPG`

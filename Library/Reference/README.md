@@ -35,9 +35,9 @@
 
 ## Book Notes & Reference Docs
 
-- [Computer Networks and Internet (5th Ed) — Douglas E. Comer](Computer-Networks-and-Internet-5th-Ed-Douglas-Comer-Notes.docx)
-- [Linux Kernel Development (3rd Ed) — Robert Love](Linux-Kernel-Development-3rd-Ed-Robert-Love-Notes.docx)
-- [TCP/IP Illustrated Vol. 1 — Richard Stevens](TCP-IP-Illustrated-V1-Richard-Stevens-Notes.docx)
+- [Computer Networks and Internet (5th Ed) - Douglas E. Comer](Computer-Networks-and-Internet-5th-Ed-Douglas-Comer-Notes.docx)
+- [Linux Kernel Development (3rd Ed) - Robert Love](Linux-Kernel-Development-3rd-Ed-Robert-Love-Notes.docx)
+- [TCP/IP Illustrated Vol. 1 - Richard Stevens](TCP-IP-Illustrated-V1-Richard-Stevens-Notes.docx)
 - [List of Numerical C Libraries](List-of-Numerical-C-Libraries.docx)
 - [Math Libraries for C/C++](Math-Libraries-for-C-CPP.xlsx)
 - [RTOS Training Plan](RTOS-Training-Plan.xlsx)

@@ -24,5 +24,5 @@ Part 3
 
 ## Makefiles
 
-- `Makefile` — default build for `main.cpp`, `Animal.cpp`, and `Dog.cpp` using variables and pattern rules (`make`).
-- `Makefile.basic` — simpler explicit-target build for `main.cpp` and `Animal.cpp` (`make -f Makefile.basic`).
+- `Makefile` - default build for `main.cpp`, `Animal.cpp`, and `Dog.cpp` using variables and pattern rules (`make`).
+- `Makefile.basic` - simpler explicit-target build for `main.cpp` and `Animal.cpp` (`make -f Makefile.basic`).

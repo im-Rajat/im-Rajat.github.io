@@ -23,7 +23,7 @@ Think of the Stack like a **stack of plates**. You add one on top (push) and tak
 ### **The Heap (Dynamic Allocation)**
 The Heap is a **giant warehouse**. It’s where you put things when you don't know how much space you'll need until the program is actually running.
 
-- **How it works:** You (the programmer) manually ask for space (e.g., `malloc` in C or `new` in Java) and—crucially—you are responsible for giving it back.
+- **How it works:** You (the programmer) manually ask for space (e.g., `malloc` in C or `new` in Java) and-crucially-you are responsible for giving it back.
 - **The Catch:** It's messy. Over time, you get **fragmentation** (empty holes between used blocks). If you forget to free the memory, you get a **Memory Leak**.
 - **Speed:** Slower because the OS has to "look" for a free spot to fit your data.
 

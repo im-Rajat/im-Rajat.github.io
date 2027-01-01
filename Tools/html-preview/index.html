@@ -636,7 +636,7 @@
     <section class="info-grid" aria-label="Details">
       <div class="info-box">
         <h2>Works with 4 hosts</h2>
-        <p>GitHub (<code>/blob/</code>, <code>/raw/</code>, <code>/tree/</code>), GitHub Gist, GitLab, and Bitbucket — plus any CORS-enabled raw HTML URL.</p>
+        <p>GitHub (<code>/blob/</code>, <code>/raw/</code>, <code>/tree/</code>), GitHub Gist, GitLab, and Bitbucket - plus any CORS-enabled raw HTML URL.</p>
       </div>
       <div class="info-box">
         <h2>Proper MIME types</h2>
@@ -1333,7 +1333,7 @@
             res = await fetch(source.rawUrl);
           }
           if (!res.ok) {
-            throw new Error(`HTTP ${res.status} — make sure the repository is public and the file path/branch are correct.`);
+            throw new Error(`HTTP ${res.status} - make sure the repository is public and the file path/branch are correct.`);
           }
 
           const html = await res.text();
@@ -1421,7 +1421,7 @@
           await navigator.clipboard.writeText(state.rawHtml);
           showToast('HTML source copied');
         } catch {
-          showToast('Copy failed — select manually');
+          showToast('Copy failed - select manually');
         }
       });
 

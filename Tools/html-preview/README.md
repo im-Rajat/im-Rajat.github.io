@@ -2,7 +2,7 @@
 
 Many GitHub repositories don't enable GitHub Pages for standalone HTML files, demos, or explainers. If you open the raw file directly, GitHub serves HTML, CSS, and JS with `Content-Type: text/plain` and `X-Content-Type-Options: nosniff`, so the browser shows source code instead of rendering the page.
 
-**HTML Preview** renders HTML files directly from **GitHub**, **GitHub Gist**, **GitLab**, and **Bitbucket** in your browser without cloning the repo or relying on a third-party CORS proxy — no backend, no uploads, no tracking.
+**HTML Preview** renders HTML files directly from **GitHub**, **GitHub Gist**, **GitLab**, and **Bitbucket** in your browser without cloning the repo or relying on a third-party CORS proxy - no backend, no uploads, no tracking.
 
 **Live:** [im-rajat.github.io/html-preview/](https://im-rajat.github.io/html-preview/)
 

@@ -1,6 +1,6 @@
 # Tools
 
-Free browser tools and curated directories — all run locally with no sign-up or tracking.
+Free browser tools and curated directories - all run locally with no sign-up or tracking.
 
 - **[Resume Builder](https://im-rajat.github.io/Resume/)**: Free ATS-friendly resume builder with live preview and PDF export.
 - **[Useful Websites](https://im-rajat.github.io/Websites/)**: Curated list of useful websites, tools, and extensions.

@@ -727,7 +727,7 @@
           skills: list(r.skills).map((s) => ({ title: s.name, items: Array.isArray(s.keywords) ? s.keywords.map(str).filter(Boolean).join(', ') : '' })),
           languages: list(r.languages).filter((l) => l.language).map((l) => (l.fluency ? `${l.language} (${l.fluency})` : l.language)).join(', '),
           certifications: list(r.certificates).map((c) => ({ name: c.name, issuer: c.issuer, date: date(c.date), link: c.url })),
-          awards: list(r.awards).map((a) => [a.title, a.awarder && `— ${a.awarder}`, a.date && `(${date(a.date)})`].filter(Boolean).join(' ')).join('\n'),
+          awards: list(r.awards).map((a) => [a.title, a.awarder && `- ${a.awarder}`, a.date && `(${date(a.date)})`].filter(Boolean).join(' ')).join('\n'),
         };
       }
 
@@ -1065,7 +1065,7 @@
           const certs = state.certifications.filter(filled);
           return certs.length ? h('ul', { class: 'r-list' }, certs.map((c) => h('li', {},
             c.name.trim() && (c.link.trim() ? link(c.link, c.name.trim()) : c.name.trim()),
-            c.issuer.trim() && ` — ${c.issuer.trim()}`, c.date.trim() && ` (${c.date.trim()})`))) : null;
+            c.issuer.trim() && ` - ${c.issuer.trim()}`, c.date.trim() && ` (${c.date.trim()})`))) : null;
         },
         awards: () => list(state.awards),
         languages: () => text(csv(state.languages)),
@@ -1341,7 +1341,7 @@
             para('', (g.title.trim() ? run(`${g.title.trim()}: `, { b: true }) : '') + run(csv(g.items)))).join(''),
           certifications: () => state.certifications.filter(filled).map((c) => para('ListBullet',
             (c.name.trim() ? (c.link.trim() ? hyper(c.link, c.name.trim()) : run(c.name.trim())) : '')
-            + (c.issuer.trim() ? run(` — ${c.issuer.trim()}`) : '') + (c.date.trim() ? run(` (${c.date.trim()})`) : ''))).join(''),
+            + (c.issuer.trim() ? run(` - ${c.issuer.trim()}`) : '') + (c.date.trim() ? run(` (${c.date.trim()})`) : ''))).join(''),
           awards: () => bulletParas(state.awards),
           languages: () => textPara(csv(state.languages)),
         };

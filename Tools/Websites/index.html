@@ -451,14 +451,14 @@
       }
 
       const prose = (segs) => segs.filter((s) => !s.code).map((s) => s.text).join('').replace(/\s{2,}/g, ' ').trim();
-      const clean = (s) => s.replace(/^[\s•]+/, '').replace(/[\s:,.\-–—]+$/, '').replace(/^\((.*)\)$/, '$1').trim();
+      const clean = (s) => s.replace(/^[\s•]+/, '').replace(/[\s:,.\-–-]+$/, '').replace(/^\((.*)\)$/, '$1').trim();
       const hasCode = (text) => segments(text).some((s) => s.code);
 
       // "Title: rest", else "Title - rest", else "Long title, rest", else the whole line is the title
       function splitHead(line) {
         const colon = line.match(/^(.{1,60}?)\s*:\s+(.+)$/);
         if (colon && !hasCode(colon[1])) return [colon[1], colon[2]];
-        const dash = line.match(/^(.{1,90}?)\s+[-–—]\s+(.+)$/);
+        const dash = line.match(/^(.{1,90}?)\s+[-–-]\s+(.+)$/);
         if (dash && !hasCode(dash[1])) return [dash[1], dash[2]];
         const comma = line.length > 60 && line.match(/^(.{20,60}?),\s+(.+)$/);
         if (comma && !hasCode(comma[1])) return [comma[1], comma[2]];
@@ -470,10 +470,10 @@
       function descNodes(segs) {
         const parts = segs.map((s) => ({ ...s }));
         while (parts[0]?.code) parts.shift();
-        while (parts.at(-1)?.code && (parts.length === 1 || /[:\-–—]\s*$/.test(parts.at(-2).text))) parts.pop();
+        while (parts.at(-1)?.code && (parts.length === 1 || /[:\-–-]\s*$/.test(parts.at(-2).text))) parts.pop();
         if (!parts.length) return [];
         if (!parts[0].code) parts[0].text = parts[0].text.replace(/^[\s•]+/, '');
-        if (!parts.at(-1).code) parts.at(-1).text = parts.at(-1).text.replace(/[\s:,.\-–—]+$/, '');
+        if (!parts.at(-1).code) parts.at(-1).text = parts.at(-1).text.replace(/[\s:,.\-–-]+$/, '');
         if (parts.length === 1) parts[0].text = parts[0].text.replace(/^\((.*)\)$/, '$1'); // "(Add this in URL)"
         return parts.filter((s) => s.text).map((s) => (s.code ? h('code', {}, s.text) : s.text));
       }

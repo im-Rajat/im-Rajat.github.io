@@ -34,7 +34,7 @@
 ### **Stage 1: Input (Breaking it Down)**
 
 - First, the text we type is converted into smaller pieces called "tokens."
-- These tokens are just small chunks of text—like words, parts of words, or punctuation marks—that are turned into numbers so the computer can process them.
+- These tokens are just small chunks of text-like words, parts of words, or punctuation marks-that are turned into numbers so the computer can process them.
 
 ### **Stage 2: Processing (Analyzing Patterns)**
 
@@ -98,7 +98,7 @@
 ### **Risk 1: Hallucinations (Confident Errors)**
 
 - **Made-up Information:** A hallucination happens when our AI confidently generates information that is completely wrong or totally made up.
-- **The Hidden Danger:** The dangerous part is that the AI presents this false information with extreme confidence. It won't warn us by saying, "I might be wrong"—it just sounds authoritative.
+- **The Hidden Danger:** The dangerous part is that the AI presents this false information with extreme confidence. It won't warn us by saying, "I might be wrong"-it just sounds authoritative.
 - **Why It Happens:** We have to remember that our AI generates answers based on matching patterns, not by looking up verified facts. If a pattern looks plausible, the AI will generate it, even if it isn't true.
 
 ### **Risk 2: Bias**
