@@ -1,0 +1,5 @@
+Output of Exercise3 program:-
+
+        10        20
+        21         1       200
+        20        10

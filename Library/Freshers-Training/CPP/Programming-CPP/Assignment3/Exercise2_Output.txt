@@ -1,0 +1,11 @@
+Output of Exercise2 program:-
+
+Within fun(): << setw(5) 0 Within main():   1.5
+Within fun(): << setw(5) 1 Within main():   3.5
+Within fun(): << setw(5) 2 Within main():   6.5
+Within fun(): << setw(5) 3 Within main():  10.5
+
+In function fun() the output is x++ which means the incresed
+x value will be print in the next iteration.
+If the output is ++x then the output of fun function start
+from 1 instead of 0;
