@@ -247,6 +247,14 @@
       background: var(--surface-2);
       border-bottom: 1px solid var(--border);
     }
+    .card-head.collapsible {
+      cursor: pointer;
+      user-select: none;
+      transition: background .12s;
+    }
+    .card-head.collapsible:hover {
+      background: color-mix(in srgb, var(--surface-2) 86%, var(--accent) 14%);
+    }
     .card-head.collapsed { border-bottom: 0; }
     .card-title-row {
       display: flex;
@@ -264,7 +272,6 @@
     .card-title {
       font-weight: 700;
       font-size: 13.5px;
-      cursor: pointer;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -920,7 +927,7 @@
         });
         if (state.stats.hideBorder) params.set('hide_border', 'true');
         if (state.stats.includePrivate) params.set('count_private', 'true');
-        return `https://github-readme-stats.vercel.app/api?${params.toString()}`;
+        return `https://github-readme-stats.shion.dev/api?${params.toString()}`;
       }
 
       function topLangsUrl() {
@@ -931,7 +938,7 @@
           theme: state.cardTheme,
         });
         if (state.stats.hideBorder) params.set('hide_border', 'true');
-        return `https://github-readme-stats.vercel.app/api/top-langs/?${params.toString()}`;
+        return `https://github-readme-stats.shion.dev/api/top-langs/?${params.toString()}`;
       }
 
       function streakUrl() {
@@ -951,7 +958,7 @@
           'margin-w': '8',
         });
         if (state.stats.hideBorder) params.set('no-frame', 'true');
-        return `https://github-profile-trophy.vercel.app/?${params.toString()}`;
+        return `https://github-profile-trophy.nixrajput.com/?${params.toString()}`;
       }
 
       function viewsUrl() {
@@ -1286,7 +1293,7 @@ jobs:
         card.className = `card${enabled ? '' : ' disabled'}${collapsed ? ' is-collapsed' : ''}`;
 
         const head = document.createElement('div');
-        head.className = 'card-head';
+        head.className = 'card-head collapsible';
 
         const titleRow = document.createElement('div');
         titleRow.className = 'card-title-row';
@@ -1295,6 +1302,7 @@ jobs:
         cb.type = 'checkbox';
         cb.checked = enabled;
         cb.id = `enable-${id}`;
+        cb.setAttribute('aria-label', `Enable ${SECTION_META[id].title}`);
         cb.addEventListener('change', () => {
           state.enabled[id] = cb.checked;
           card.classList.toggle('disabled', !cb.checked);
@@ -1304,11 +1312,6 @@ jobs:
         const title = document.createElement('span');
         title.className = 'card-title';
         title.textContent = SECTION_META[id].title;
-        title.addEventListener('click', () => {
-          state.collapsed[id] = !state.collapsed[id];
-          card.classList.toggle('is-collapsed', state.collapsed[id]);
-          saveState();
-        });
 
         titleRow.append(cb, title);
 
@@ -1335,12 +1338,21 @@ jobs:
         toggleBtn.type = 'button';
         toggleBtn.className = 'btn icon-sm ghost';
         toggleBtn.title = 'Expand / collapse';
+        toggleBtn.setAttribute('aria-expanded', String(!collapsed));
         toggleBtn.textContent = collapsed ? '+' : '-';
-        toggleBtn.addEventListener('click', () => {
+
+        function toggleCollapse() {
           state.collapsed[id] = !state.collapsed[id];
           card.classList.toggle('is-collapsed', state.collapsed[id]);
           toggleBtn.textContent = state.collapsed[id] ? '+' : '-';
+          toggleBtn.setAttribute('aria-expanded', String(!state.collapsed[id]));
           saveState();
+        }
+
+        toggleBtn.addEventListener('click', toggleCollapse);
+        head.addEventListener('click', (e) => {
+          if (e.target.closest('input, button')) return;
+          toggleCollapse();
         });
 
         actions.append(upBtn, downBtn, toggleBtn);
@@ -1568,7 +1580,7 @@ jobs:
 
           const note = document.createElement('p');
           note.className = 'hint';
-          note.textContent = 'Cards marked "third-party" rely on free Vercel hosts that occasionally go down or rate-limit.';
+          note.textContent = 'Cards marked "third-party" use community mirrors because the original Vercel hosts return 503/402.';
 
           body.append(
             fieldEl('Section Title', t),

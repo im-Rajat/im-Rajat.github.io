@@ -76,7 +76,6 @@
 - SlidesAI.io: Create Slides with AI    →    <https://www.slidesai.io>
 - Text2SQL.AI: Generate SQL queries with AI    →    <https://www.text2sql.ai>
 - CodeConverter: Convert code between languages    →    <https://www.codeconvert.ai/free-converter>
-- Git Profile Generator    →    <https://profile-readme-generator.com/>
 
 ---
 
