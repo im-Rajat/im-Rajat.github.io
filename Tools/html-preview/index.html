@@ -1,0 +1,1398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Preview · Rajat Kumar</title>
+  <meta name="description" content="Preview HTML files directly from GitHub, Gist, GitLab, and Bitbucket repositories in a sandboxed browser frame. Zero backend, zero tracking.">
+  <link rel="canonical" href="https://im-rajat.github.io/html-preview/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%2347D7AC' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://im-rajat.github.io/html-preview/">
+  <meta property="og:title" content="HTML Preview · Rajat Kumar">
+  <meta property="og:description" content="Render HTML files from GitHub, Gist, GitLab, and Bitbucket safely inside a sandboxed browser frame.">
+  <meta property="og:image" content="https://im-rajat.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://im-rajat.github.io/og-image.png">
+  <script>try { const t = localStorage.getItem('html-preview-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <style>
+    :root {
+      --bg: #f5f7f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f5;
+      --text: #121a21;
+      --muted: #56636f;
+      --border: #dfe5ea;
+      --border-strong: #c5cfd8;
+      --accent: #0e7490;
+      --accent-hover: #155e75;
+      --accent-text: #ffffff;
+      --accent-soft: #e3f4f8;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fdf3dc;
+      --ok: #047857;
+      --ok-soft: #dcf5ea;
+      --code-bg: #f1f5f9;
+      --shadow: 0 1px 2px rgb(16 24 40 / .04);
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1016;
+        --surface: #121a22;
+        --surface-2: #19232d;
+        --text: #e6edf3;
+        --muted: #93a1ad;
+        --border: #24313d;
+        --border-strong: #33424f;
+        --accent: #22d3ee;
+        --accent-hover: #67e8f9;
+        --accent-text: #0b1016;
+        --accent-soft: #0e2a33;
+        --danger: #f87171;
+        --danger-soft: #3b1518;
+        --warn: #fbbf24;
+        --warn-soft: #2e2410;
+        --ok: #34d399;
+        --ok-soft: #0c2b21;
+        --code-bg: rgb(0 0 0 / .35);
+        --shadow: 0 1px 2px rgb(0 0 0 / .3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1016;
+      --surface: #121a22;
+      --surface-2: #19232d;
+      --text: #e6edf3;
+      --muted: #93a1ad;
+      --border: #24313d;
+      --border-strong: #33424f;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-text: #0b1016;
+      --accent-soft: #0e2a33;
+      --danger: #f87171;
+      --danger-soft: #3b1518;
+      --warn: #fbbf24;
+      --warn-soft: #2e2410;
+      --ok: #34d399;
+      --ok-soft: #0c2b21;
+      --code-bg: rgb(0 0 0 / .35);
+      --shadow: 0 1px 2px rgb(0 0 0 / .3);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select { font: inherit; color: inherit; }
+    code {
+      font: 13px/1.4 var(--mono);
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Shared controls */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent); text-decoration: none; }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn.icon-only { width: 36px; padding: 0; }
+    .btn[aria-pressed="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn svg { width: 16px; height: 16px; flex: none; }
+
+    /* Landing header */
+    .landing-header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .landing-header-inner {
+      width: min(920px, 100% - 32px);
+      margin-inline: auto;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: 800 12px/1 var(--mono);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+    }
+    .back-link { color: var(--muted); font-weight: 500; }
+    .back-link:hover { color: var(--accent); }
+
+    /* Landing view */
+    .landing {
+      flex: 1;
+      width: min(820px, 100% - 32px);
+      margin: 0 auto;
+      padding: 48px 0 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.9rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 60ch;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .url-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .url-input {
+      flex: 1 1 320px;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font: 14px/1 var(--mono);
+    }
+    .url-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+    .url-form .btn.primary { height: 44px; padding: 0 20px; font-size: 14.5px; }
+
+    .options-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .check-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-label input { accent-color: var(--accent); }
+
+    .error-banner {
+      margin-top: 14px;
+      padding: 11px 14px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid color-mix(in srgb, var(--danger) 30%, transparent);
+      font-size: 13.5px;
+      display: none;
+    }
+    .error-banner.show { display: block; }
+
+    .prefix-tip {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      overflow-x: auto;
+    }
+    .prefix-tip strong { color: var(--text); }
+    .prefix-tip code { color: var(--accent); background: transparent; padding: 0; font-size: 12.5px; }
+
+    .examples {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .example-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      transition: border-color .15s, color .15s;
+    }
+    .example-chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .info-box {
+      padding: 14px 16px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+    .info-box h2 {
+      margin: 0 0 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .info-box p { margin: 0; color: var(--muted); line-height: 1.45; }
+
+    .landing-footer {
+      border-top: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .landing-footer a { color: var(--muted); }
+    .landing-footer a:hover { color: var(--accent); }
+
+    /* Preview mode */
+    body.previewing .landing-header,
+    body.previewing .landing,
+    body.previewing .landing-footer { display: none; }
+
+    .viewer {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+      height: 100vh;
+    }
+    body.previewing .viewer { display: flex; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      z-index: 10;
+    }
+    .toolbar-form {
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .toolbar-input {
+      flex: 1;
+      min-width: 0;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font: 13px/1 var(--mono);
+    }
+    .toolbar-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gist-select {
+      height: 36px;
+      padding: 0 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13px;
+      max-width: 180px;
+      display: none;
+    }
+    .gist-select.show { display: inline-block; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 5px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .status-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex: none;
+    }
+    .dot.loading { background: var(--warn); animation: pulse 1s ease-in-out infinite; }
+    .dot.ok { background: var(--ok); }
+    .dot.err { background: var(--danger); }
+    @keyframes pulse { 50% { opacity: .35; } }
+
+    .stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .stage.mobile {
+      background: var(--surface-2);
+      padding: 16px;
+      overflow: auto;
+    }
+    .preview-frame {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #ffffff;
+    }
+    .stage.mobile .preview-frame {
+      width: 390px;
+      max-width: 100%;
+      height: min(844px, 100%);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: 0 12px 36px rgb(0 0 0 / .22);
+    }
+
+    .source-view {
+      display: none;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 16px 20px;
+      overflow: auto;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.6 var(--mono);
+      white-space: pre;
+      tab-size: 2;
+    }
+    .stage.showing-source .preview-frame { display: none; }
+    .stage.showing-source .source-view { display: block; }
+    .stage.showing-source { background: var(--bg); padding: 0; }
+
+    .stage-overlay {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 24px;
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
+      color: var(--text);
+      text-align: center;
+    }
+    .stage-overlay.show { display: grid; }
+    .overlay-card {
+      max-width: 520px;
+      padding: 24px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .overlay-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .overlay-card p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .overlay-card.error { border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+    .overlay-card.error h3 { color: var(--danger); }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      border: 3px solid var(--border-strong);
+      border-top-color: var(--accent);
+      animation: spin .75s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 640px) {
+      .landing { padding: 28px 0; }
+      .toolbar .btn-label { display: none; }
+      .toolbar .btn { padding: 0 10px; }
+      .status-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Landing -->
+  <header class="landing-header">
+    <div class="landing-header-inner">
+      <a class="brand" href="./">
+        <span class="brand-badge">&lt;/&gt;</span>
+        <span>HTML Preview</span>
+      </a>
+      <div class="nav-right">
+        <a class="back-link" href="../">← Rajat Kumar</a>
+        <button class="btn icon-only" id="themeBtnLanding" type="button" aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="landing">
+    <div class="hero">
+      <h1>Preview HTML from Git repos</h1>
+      <p>Render HTML files from GitHub, Gist, GitLab, or Bitbucket directly in your browser inside a strictly sandboxed frame. No backend, no uploads, no tracking.</p>
+    </div>
+
+    <div class="card">
+      <form class="url-form" id="landingForm" autocomplete="off">
+        <input
+          class="url-input"
+          id="landingInput"
+          type="url"
+          placeholder="https://github.com/user/repo/blob/main/index.html"
+          aria-label="HTML file URL"
+          spellcheck="false"
+          required
+        >
+        <button class="btn primary" type="submit">Preview</button>
+      </form>
+
+      <div class="options-row">
+        <label class="check-label" title="Fetch relative CSS/JS files directly from the raw host and inline them (useful for GitLab, Bitbucket, or uncached GitHub branches).">
+          <input type="checkbox" id="inlineAssetsLanding">
+          <span>Inline relative CSS &amp; JS</span>
+        </label>
+      </div>
+
+      <div class="error-banner" id="landingError" role="alert"></div>
+
+      <div class="prefix-tip">
+        <strong>Quick URL trick:</strong> prepend
+        <code id="prefixBase">https://im-rajat.github.io/html-preview/?</code>
+        to any GitHub, Gist, GitLab, or Bitbucket HTML URL.
+      </div>
+
+      <div class="examples">
+        <span>Try an example:</span>
+        <button class="example-chip" type="button" data-example="https://github.com/im-Rajat/im-Rajat.github.io/blob/main/index.html">Portfolio index.html</button>
+        <button class="example-chip" type="button" data-example="https://github.com/im-Rajat/im-Rajat.github.io/blob/main/Tools/fck-mdr/index.html">fck-mdr tool</button>
+      </div>
+    </div>
+
+    <section class="info-grid" aria-label="Details">
+      <div class="info-box">
+        <h2>Works with 4 hosts</h2>
+        <p>GitHub (<code>/blob/</code>, <code>/raw/</code>, <code>/tree/</code>), GitHub Gist, GitLab, and Bitbucket — plus any CORS-enabled raw HTML URL.</p>
+      </div>
+      <div class="info-box">
+        <h2>Proper MIME types</h2>
+        <p>Relative CSS, JS, and images on GitHub are rewritten through jsDelivr CDN so modern stylesheets and modules actually execute.</p>
+      </div>
+      <div class="info-box">
+        <h2>Sandboxed by default</h2>
+        <p>Previewed HTML runs inside an isolated <code>&lt;iframe sandbox&gt;</code> without <code>allow-same-origin</code>, so untrusted scripts cannot touch this site.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    By <a href="../">Rajat Kumar</a> ·
+    <a href="../Notes/">Notes</a> ·
+    <a href="https://github.com/im-Rajat" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/imRajat/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <!-- Previewer -->
+  <div class="viewer" id="viewer">
+    <header class="toolbar">
+      <button class="btn icon-only" id="homeBtn" type="button" title="Back to home" aria-label="Back to home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <form class="toolbar-form" id="toolbarForm" autocomplete="off">
+        <input class="toolbar-input" id="toolbarInput" type="url" aria-label="Preview URL" spellcheck="false" required>
+        <button class="btn primary" type="submit">Go</button>
+      </form>
+
+      <select class="gist-select" id="gistSelect" aria-label="Select HTML file in Gist"></select>
+
+      <div class="toolbar-group">
+        <button class="btn icon-only" id="reloadBtn" type="button" title="Reload preview" aria-label="Reload preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>
+        </button>
+        <button class="btn" id="mobileBtn" type="button" aria-pressed="false" title="Toggle mobile viewport (390px)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>
+          <span class="btn-label">Mobile</span>
+        </button>
+        <button class="btn" id="inlineBtn" type="button" aria-pressed="false" title="Inline relative CSS and JS directly from raw host">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
+          <span class="btn-label">Inline</span>
+        </button>
+        <button class="btn" id="sourceBtn" type="button" aria-pressed="false" title="Toggle HTML source view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          <span class="btn-label">Source</span>
+        </button>
+        <button class="btn" id="copyBtn" type="button" title="Copy shareable preview link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">Share</span>
+        </button>
+        <a class="btn icon-only" id="openOrigBtn" href="#" target="_blank" rel="noopener noreferrer" title="Open original URL" aria-label="Open original URL">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></svg>
+        </a>
+        <button class="btn icon-only" id="themeBtnViewer" type="button" aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="status-bar">
+      <span class="status-text">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusLabel">Ready</span>
+      </span>
+      <span class="status-meta" id="statusMeta">Sandboxed iframe (no same-origin access)</span>
+    </div>
+
+    <div class="stage" id="stage">
+      <iframe
+        id="previewFrame"
+        class="preview-frame"
+        title="Sandboxed HTML preview"
+        sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads"
+        referrerpolicy="no-referrer"
+      ></iframe>
+      <pre class="source-view" id="sourceView"></pre>
+      <div class="stage-overlay" id="overlay">
+        <div class="overlay-card" id="overlayCard">
+          <div class="spinner" id="overlaySpinner"></div>
+          <h3 id="overlayTitle">Loading preview…</h3>
+          <p id="overlayDesc"></p>
+          <button class="btn" id="overlayRetry" type="button" style="display:none">Try Inline Mode</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'html-preview-theme';
+      const MAX_INLINE_ASSETS = 40;
+      const MAX_INLINE_BYTES = 1024 * 1024; // 1 MB per asset
+
+      const $ = (id) => document.getElementById(id);
+
+      const els = {
+        landingForm: $('landingForm'),
+        landingInput: $('landingInput'),
+        landingError: $('landingError'),
+        inlineAssetsLanding: $('inlineAssetsLanding'),
+        prefixBase: $('prefixBase'),
+        toolbarForm: $('toolbarForm'),
+        toolbarInput: $('toolbarInput'),
+        homeBtn: $('homeBtn'),
+        reloadBtn: $('reloadBtn'),
+        mobileBtn: $('mobileBtn'),
+        inlineBtn: $('inlineBtn'),
+        sourceBtn: $('sourceBtn'),
+        copyBtn: $('copyBtn'),
+        openOrigBtn: $('openOrigBtn'),
+        gistSelect: $('gistSelect'),
+        themeBtnLanding: $('themeBtnLanding'),
+        themeBtnViewer: $('themeBtnViewer'),
+        statusDot: $('statusDot'),
+        statusLabel: $('statusLabel'),
+        statusMeta: $('statusMeta'),
+        stage: $('stage'),
+        frame: $('previewFrame'),
+        sourceView: $('sourceView'),
+        overlay: $('overlay'),
+        overlayCard: $('overlayCard'),
+        overlaySpinner: $('overlaySpinner'),
+        overlayTitle: $('overlayTitle'),
+        overlayDesc: $('overlayDesc'),
+        overlayRetry: $('overlayRetry'),
+        toast: $('toast'),
+      };
+
+      const state = {
+        currentInputUrl: '',
+        currentSource: null,
+        gistFiles: null,
+        rawHtml: '',
+        inlineAssets: false,
+        mobile: false,
+        showingSource: false,
+        loadToken: 0,
+      };
+
+      const previewBaseUrl = () => location.origin + location.pathname;
+      els.prefixBase.textContent = `${previewBaseUrl()}?`;
+
+      // Theme toggle
+      function toggleTheme() {
+        const cur = document.documentElement.dataset.theme;
+        const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = cur ? cur === 'dark' : sysDark;
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      }
+      els.themeBtnLanding.addEventListener('click', toggleTheme);
+      els.themeBtnViewer.addEventListener('click', toggleTheme);
+
+      // Toast
+      let toastTimer;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.remove('show'), 2200);
+      }
+
+      // Query string parsing: supports ?https://github.com/... (like htmlpreview.github.io)
+      // and ?url=https://github.com/... plus optional &inline=1
+      function readInitialParams() {
+        const raw = location.search.slice(1);
+        if (!raw) return null;
+
+        // If user prepended directly: ?https://github.com/user/repo/blob/main/index.html
+        if (/^https?:\/\//i.test(raw)) {
+          return { url: raw + (raw.includes('#') ? '' : location.hash), inline: false };
+        }
+        try {
+          const decoded = decodeURIComponent(raw);
+          if (/^https?:\/\//i.test(decoded) && !raw.startsWith('url=')) {
+            return { url: decoded + (decoded.includes('#') ? '' : location.hash), inline: false };
+          }
+        } catch {}
+
+        const params = new URLSearchParams(location.search);
+        const url = params.get('url');
+        if (url && /^https?:\/\//i.test(url)) {
+          return { url, inline: params.get('inline') === '1' };
+        }
+        return null;
+      }
+
+      function buildShareUrl(targetUrl, inline) {
+        if (!inline) return `${previewBaseUrl()}?${targetUrl}`;
+        return `${previewBaseUrl()}?${new URLSearchParams({ url: targetUrl, inline: '1' }).toString()}`;
+      }
+
+      function validateUrl(raw) {
+        const trimmed = (raw || '').trim();
+        if (!trimmed) throw new Error('Enter an HTML file URL.');
+        let parsed;
+        try {
+          parsed = new URL(trimmed);
+        } catch {
+          throw new Error('That does not look like a valid URL.');
+        }
+        if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+          throw new Error('Only http:// and https:// URLs are supported.');
+        }
+        return parsed;
+      }
+
+      function dirOf(urlStr) {
+        const u = new URL(urlStr);
+        const idx = u.pathname.lastIndexOf('/');
+        u.pathname = idx >= 0 ? u.pathname.slice(0, idx + 1) : '/';
+        u.search = '';
+        u.hash = '';
+        return u.href;
+      }
+
+      function isHtmlPath(path) {
+        return /\.(html?|xhtml)$/i.test(path.split(/[?#]/)[0]);
+      }
+
+      // Resolve hosting URL -> { host, rawUrl, assetBase, rawBase, pageBase, gistId, gistFile }
+      function resolveSource(inputUrl) {
+        const u = validateUrl(inputUrl);
+        const host = u.hostname.toLowerCase();
+        const path = u.pathname;
+
+        // 1. GitHub Gist
+        if (host === 'gist.github.com' || host === 'gist.githubusercontent.com') {
+          const parts = path.split('/').filter(Boolean);
+          let gistId = null;
+          if (host === 'gist.github.com') {
+            gistId = parts.length >= 2 ? parts[1] : parts[0];
+          } else if (parts.length >= 2) {
+            gistId = parts[1];
+          }
+          if (!gistId || !/^[0-9a-f]+$/i.test(gistId)) {
+            throw new Error('Could not find a Gist ID in that URL.');
+          }
+          const hash = u.hash.replace(/^#file-/, '').toLowerCase();
+          return {
+            host: 'gist',
+            label: `Gist ${gistId.slice(0, 8)}`,
+            gistId,
+            gistFileHint: hash || null,
+            originalUrl: u.href,
+            rawUrl: null,
+            assetBase: null,
+            rawBase: null,
+            pageBase: null,
+          };
+        }
+
+        // 2. GitHub (blob / raw / tree)
+        if (host === 'github.com' || host === 'www.github.com') {
+          const m = path.match(/^\/([^/]+)\/([^/]+)\/(blob|raw|tree)\/([^/]+)\/?(.*)$/);
+          if (m) {
+            const [, user, repo, kind, ref, restRaw] = m;
+            let rest = restRaw || '';
+            if (kind === 'tree') {
+              rest = rest ? `${rest.replace(/\/+$/, '')}/index.html` : 'index.html';
+            }
+            const rawUrl = `https://raw.githubusercontent.com/${user}/${repo}/${ref}/${rest}`;
+            const cdnUrl = `https://cdn.jsdelivr.net/gh/${user}/${repo}@${ref}/${rest}`;
+            const pageUrl = `https://github.com/${user}/${repo}/blob/${ref}/${rest}`;
+            return {
+              host: 'github',
+              label: `${user}/${repo} @ ${ref}`,
+              originalUrl: u.href,
+              rawUrl,
+              assetBase: dirOf(cdnUrl),
+              rawBase: dirOf(rawUrl),
+              pageBase: dirOf(pageUrl),
+            };
+          }
+          // Bare repo URL: https://github.com/user/repo
+          const bare = path.match(/^\/([^/]+)\/([^/]+?)(?:\.git)?\/?$/);
+          if (bare) {
+            const [, user, repo] = bare;
+            return {
+              host: 'github',
+              label: `${user}/${repo}`,
+              originalUrl: u.href,
+              rawUrl: `https://raw.githubusercontent.com/${user}/${repo}/main/index.html`,
+              fallbackRawUrl: `https://raw.githubusercontent.com/${user}/${repo}/master/index.html`,
+              assetBase: `https://cdn.jsdelivr.net/gh/${user}/${repo}@main/`,
+              fallbackAssetBase: `https://cdn.jsdelivr.net/gh/${user}/${repo}@master/`,
+              rawBase: `https://raw.githubusercontent.com/${user}/${repo}/main/`,
+              fallbackRawBase: `https://raw.githubusercontent.com/${user}/${repo}/master/`,
+              pageBase: `https://github.com/${user}/${repo}/blob/main/`,
+              fallbackPageBase: `https://github.com/${user}/${repo}/blob/master/`,
+            };
+          }
+          throw new Error('Use a GitHub file URL like https://github.com/user/repo/blob/main/index.html');
+        }
+
+        // 3. raw.githubusercontent.com
+        if (host === 'raw.githubusercontent.com') {
+          const m = path.match(/^\/([^/]+)\/([^/]+)\/([^/]+)\/(.+)$/);
+          if (m) {
+            const [, user, repo, ref, rest] = m;
+            const cdnUrl = `https://cdn.jsdelivr.net/gh/${user}/${repo}@${ref}/${rest}`;
+            const pageUrl = `https://github.com/${user}/${repo}/blob/${ref}/${rest}`;
+            return {
+              host: 'github',
+              label: `${user}/${repo} @ ${ref}`,
+              originalUrl: u.href,
+              rawUrl: u.href,
+              assetBase: dirOf(cdnUrl),
+              rawBase: dirOf(u.href),
+              pageBase: dirOf(pageUrl),
+            };
+          }
+        }
+
+        // 4. jsDelivr GitHub URL
+        if (host === 'cdn.jsdelivr.net') {
+          const m = path.match(/^\/gh\/([^/]+)\/([^/@]+)@([^/]+)\/(.+)$/);
+          if (m) {
+            const [, user, repo, ref, rest] = m;
+            const rawUrl = `https://raw.githubusercontent.com/${user}/${repo}/${ref}/${rest}`;
+            return {
+              host: 'github',
+              label: `${user}/${repo} @ ${ref}`,
+              originalUrl: u.href,
+              rawUrl,
+              assetBase: dirOf(u.href),
+              rawBase: dirOf(rawUrl),
+              pageBase: dirOf(`https://github.com/${user}/${repo}/blob/${ref}/${rest}`),
+            };
+          }
+        }
+
+        // 5. GitLab (blob / raw / tree)
+        if (host === 'gitlab.com' || host === 'www.gitlab.com') {
+          const m = path.match(/^\/(.+?)\/(?:-\/)?(blob|raw|tree)\/([^/]+)\/?(.*)$/);
+          if (m) {
+            const [, nsRepo, kind, ref, restRaw] = m;
+            let rest = restRaw || '';
+            if (kind === 'tree') {
+              rest = rest ? `${rest.replace(/\/+$/, '')}/index.html` : 'index.html';
+            }
+            const rawUrl = `https://gitlab.com/${nsRepo}/-/raw/${ref}/${rest}`;
+            return {
+              host: 'gitlab',
+              label: `${nsRepo} @ ${ref}`,
+              originalUrl: u.href,
+              rawUrl,
+              assetBase: dirOf(rawUrl),
+              rawBase: dirOf(rawUrl),
+              pageBase: dirOf(`https://gitlab.com/${nsRepo}/-/blob/${ref}/${rest}`),
+            };
+          }
+        }
+
+        // 6. Bitbucket (src / raw)
+        if (host === 'bitbucket.org' || host === 'www.bitbucket.org') {
+          const m = path.match(/^\/([^/]+)\/([^/]+)\/(src|raw)\/([^/]+)\/?(.*)$/);
+          if (m) {
+            const [, ws, repo, , ref, restRaw] = m;
+            const rest = restRaw || 'index.html';
+            const rawUrl = `https://bitbucket.org/${ws}/${repo}/raw/${ref}/${rest}`;
+            return {
+              host: 'bitbucket',
+              label: `${ws}/${repo} @ ${ref}`,
+              originalUrl: u.href,
+              rawUrl,
+              assetBase: dirOf(rawUrl),
+              rawBase: dirOf(rawUrl),
+              pageBase: dirOf(`https://bitbucket.org/${ws}/${repo}/src/${ref}/${rest}`),
+            };
+          }
+        }
+
+        // 7. Generic direct HTML URL (requires CORS)
+        return {
+          host: 'direct',
+          label: u.hostname,
+          originalUrl: u.href,
+          rawUrl: u.href,
+          assetBase: dirOf(u.href),
+          rawBase: dirOf(u.href),
+          pageBase: dirOf(u.href),
+        };
+      }
+
+      function isRelativeAsset(val) {
+        if (!val) return false;
+        const v = val.trim();
+        if (!v) return false;
+        if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(v)) return false;
+        return true;
+      }
+
+      function resolveRelative(val, base) {
+        if (!base || !isRelativeAsset(val)) return val;
+        try {
+          return new URL(val.trim(), base).href;
+        } catch {
+          return val;
+        }
+      }
+
+      function rewriteSrcset(srcset, base) {
+        if (!srcset || !base) return srcset;
+        return srcset
+          .split(',')
+          .map((part) => {
+            const trimmed = part.trim();
+            if (!trimmed) return '';
+            const pieces = trimmed.split(/\s+/);
+            if (isRelativeAsset(pieces[0])) {
+              pieces[0] = resolveRelative(pieces[0], base);
+            }
+            return pieces.join(' ');
+          })
+          .filter(Boolean)
+          .join(', ');
+      }
+
+      function rewriteCssUrls(cssText, base) {
+        if (!cssText || !base) return cssText;
+        return cssText.replace(/url\(\s*(['"]?)([^'")]+)\1\s*\)/gi, (match, quote, url) => {
+          if (!isRelativeAsset(url)) return match;
+          return `url(${quote}${resolveRelative(url, base)}${quote})`;
+        });
+      }
+
+      async function fetchAssetText(url) {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const text = await res.text();
+        if (text.length > MAX_INLINE_BYTES) throw new Error('Asset exceeds 1 MB inline limit');
+        return text;
+      }
+
+      async function transformHtml(html, source, inlineAssets) {
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        const assetBase = source.assetBase;
+        const rawBase = source.rawBase || assetBase;
+        const pageBase = source.pageBase || assetBase;
+
+        // Avoid conflicting <base> tags
+        doc.querySelectorAll('base').forEach((el) => el.remove());
+
+        // Rewrite CSS url(...) inside <style> tags
+        doc.querySelectorAll('style').forEach((style) => {
+          if (style.textContent && assetBase) {
+            style.textContent = rewriteCssUrls(style.textContent, assetBase);
+          }
+        });
+
+        // Rewrite inline style="background: url(...)"
+        doc.querySelectorAll('[style]').forEach((el) => {
+          const s = el.getAttribute('style');
+          if (s && /url\(/i.test(s) && assetBase) {
+            el.setAttribute('style', rewriteCssUrls(s, assetBase));
+          }
+        });
+
+        // Inline or rewrite stylesheets
+        let inlinedCount = 0;
+        const styleLinks = Array.from(doc.querySelectorAll('link[href]'));
+        for (const link of styleLinks) {
+          const href = link.getAttribute('href');
+          const rel = (link.getAttribute('rel') || '').toLowerCase();
+          if (!isRelativeAsset(href)) continue;
+
+          if (inlineAssets && rel.includes('stylesheet') && inlinedCount < MAX_INLINE_ASSETS) {
+            try {
+              const targetRaw = resolveRelative(href, rawBase);
+              const css = await fetchAssetText(targetRaw);
+              const style = doc.createElement('style');
+              style.setAttribute('data-inlined-from', href);
+              style.textContent = rewriteCssUrls(css, dirOf(targetRaw));
+              link.replaceWith(style);
+              inlinedCount++;
+              continue;
+            } catch {
+              // Fall back to rewritten href below
+            }
+          }
+          link.setAttribute('href', resolveRelative(href, assetBase));
+        }
+
+        // Inline or rewrite scripts
+        const scripts = Array.from(doc.querySelectorAll('script[src]'));
+        for (const script of scripts) {
+          const src = script.getAttribute('src');
+          if (!isRelativeAsset(src)) continue;
+
+          if (inlineAssets && inlinedCount < MAX_INLINE_ASSETS) {
+            try {
+              const targetRaw = resolveRelative(src, rawBase);
+              const code = await fetchAssetText(targetRaw);
+              const inline = doc.createElement('script');
+              for (const attr of script.attributes) {
+                if (attr.name !== 'src' && attr.name !== 'integrity') {
+                  inline.setAttribute(attr.name, attr.value);
+                }
+              }
+              inline.setAttribute('data-inlined-from', src);
+              inline.textContent = code;
+              script.replaceWith(inline);
+              inlinedCount++;
+              continue;
+            } catch {
+              // Fall back to rewritten src below
+            }
+          }
+          script.setAttribute('src', resolveRelative(src, assetBase));
+          script.removeAttribute('integrity');
+        }
+
+        // Media & embeds
+        const srcAttrs = ['img', 'source', 'video', 'audio', 'iframe', 'embed', 'track'];
+        for (const tag of srcAttrs) {
+          doc.querySelectorAll(`${tag}[src]`).forEach((el) => {
+            const val = el.getAttribute('src');
+            if (isRelativeAsset(val)) el.setAttribute('src', resolveRelative(val, assetBase));
+          });
+        }
+        doc.querySelectorAll('[srcset]').forEach((el) => {
+          const val = el.getAttribute('srcset');
+          if (val && assetBase) el.setAttribute('srcset', rewriteSrcset(val, assetBase));
+        });
+        doc.querySelectorAll('video[poster]').forEach((el) => {
+          const val = el.getAttribute('poster');
+          if (isRelativeAsset(val)) el.setAttribute('poster', resolveRelative(val, assetBase));
+        });
+        doc.querySelectorAll('object[data]').forEach((el) => {
+          const val = el.getAttribute('data');
+          if (isRelativeAsset(val)) el.setAttribute('data', resolveRelative(val, assetBase));
+        });
+
+        // Links: open relative .html pages via this previewer in a new tab
+        doc.querySelectorAll('a[href]').forEach((a) => {
+          const href = a.getAttribute('href');
+          if (!isRelativeAsset(href)) return;
+          if (isHtmlPath(href)) {
+            const targetPage = resolveRelative(href, pageBase);
+            a.setAttribute('href', buildShareUrl(targetPage, inlineAssets));
+          } else {
+            a.setAttribute('href', resolveRelative(href, pageBase));
+          }
+          if (!a.getAttribute('target')) a.setAttribute('target', '_blank');
+          a.setAttribute('rel', 'noopener noreferrer');
+        });
+
+        const serialized = '<!doctype html>\n' + doc.documentElement.outerHTML;
+        return { html: serialized, inlinedCount, title: doc.title || '' };
+      }
+
+      function setStatus(kind, text, meta) {
+        els.statusDot.className = `dot ${kind}`;
+        els.statusLabel.textContent = text;
+        if (meta !== undefined) els.statusMeta.textContent = meta;
+      }
+
+      function showLoading(msg) {
+        els.overlayCard.className = 'overlay-card';
+        els.overlaySpinner.style.display = 'block';
+        els.overlayTitle.textContent = msg || 'Loading preview…';
+        els.overlayDesc.textContent = '';
+        els.overlayRetry.style.display = 'none';
+        els.overlay.classList.add('show');
+      }
+
+      function showOverlayError(title, desc, showInlineRetry) {
+        els.overlayCard.className = 'overlay-card error';
+        els.overlaySpinner.style.display = 'none';
+        els.overlayTitle.textContent = title;
+        els.overlayDesc.textContent = desc;
+        els.overlayRetry.style.display = showInlineRetry ? 'inline-flex' : 'none';
+        els.overlay.classList.add('show');
+      }
+
+      function hideOverlay() {
+        els.overlay.classList.remove('show');
+      }
+
+      function showLandingError(msg) {
+        els.landingError.textContent = msg;
+        els.landingError.classList.toggle('show', Boolean(msg));
+      }
+
+      async function renderGistFile(file, source, token) {
+        let content = file.content || '';
+        if (file.truncated && file.raw_url) {
+          const r = await fetch(file.raw_url);
+          if (!r.ok) throw new Error(`HTTP ${r.status} fetching full Gist file`);
+          content = await r.text();
+        }
+        const transformed = await transformHtml(content, source, state.inlineAssets);
+        if (token !== state.loadToken) return;
+        state.rawHtml = content;
+        els.sourceView.textContent = content;
+        els.frame.srcdoc = transformed.html;
+        document.title = `${transformed.title || file.filename} · HTML Preview`;
+        hideOverlay();
+        setStatus('ok', `${source.label} · ${file.filename}`, 'Sandboxed iframe (no same-origin access)');
+      }
+
+      async function loadPreview(rawInput, { pushHistory = true, inline = state.inlineAssets } = {}) {
+        let source;
+        try {
+          source = resolveSource(rawInput);
+        } catch (err) {
+          if (document.body.classList.contains('previewing')) {
+            showOverlayError('Invalid URL', err.message, false);
+            setStatus('err', err.message);
+          } else {
+            showLandingError(err.message);
+          }
+          return;
+        }
+
+        showLandingError('');
+        state.inlineAssets = inline;
+        state.currentInputUrl = source.originalUrl;
+        state.currentSource = source;
+        state.loadToken++;
+        const token = state.loadToken;
+
+        els.inlineBtn.setAttribute('aria-pressed', String(inline));
+        els.toolbarInput.value = source.originalUrl;
+        els.openOrigBtn.href = source.originalUrl;
+        els.gistSelect.classList.remove('show');
+        els.gistSelect.innerHTML = '';
+
+        document.body.classList.add('previewing');
+        showLoading(`Fetching from ${source.label}…`);
+        setStatus('loading', `Loading ${source.label}…`);
+
+        if (pushHistory) {
+          history.replaceState(null, '', buildShareUrl(source.originalUrl, inline));
+        }
+
+        try {
+          if (source.host === 'gist') {
+            const res = await fetch(`https://api.github.com/gists/${source.gistId}`);
+            if (!res.ok) throw new Error(`GitHub Gist API returned HTTP ${res.status}`);
+            const data = await res.json();
+            const files = Object.values(data.files || {});
+            const htmlFiles = files.filter((f) => isHtmlPath(f.filename));
+            const list = htmlFiles.length ? htmlFiles : files;
+            if (!list.length) throw new Error('This Gist has no files.');
+
+            state.gistFiles = list;
+            let chosen = list[0];
+            if (source.gistFileHint) {
+              const matched = list.find((f) => f.filename.toLowerCase().replace(/[^a-z0-9]+/g, '-') === source.gistFileHint);
+              if (matched) chosen = matched;
+            }
+            if (list.length > 1) {
+              list.forEach((f, idx) => {
+                const opt = document.createElement('option');
+                opt.value = String(idx);
+                opt.textContent = f.filename;
+                if (f === chosen) opt.selected = true;
+                els.gistSelect.appendChild(opt);
+              });
+              els.gistSelect.classList.add('show');
+            }
+            await renderGistFile(chosen, source, token);
+            return;
+          }
+
+          let res = await fetch(source.rawUrl);
+          if (!res.ok && source.fallbackRawUrl) {
+            source.rawUrl = source.fallbackRawUrl;
+            source.assetBase = source.fallbackAssetBase;
+            source.rawBase = source.fallbackRawBase;
+            source.pageBase = source.fallbackPageBase;
+            res = await fetch(source.rawUrl);
+          }
+          if (!res.ok) {
+            throw new Error(`HTTP ${res.status} — make sure the repository is public and the file path/branch are correct.`);
+          }
+
+          const html = await res.text();
+          if (token !== state.loadToken) return;
+
+          const transformed = await transformHtml(html, source, inline);
+          if (token !== state.loadToken) return;
+
+          state.rawHtml = html;
+          els.sourceView.textContent = html;
+          els.frame.srcdoc = transformed.html;
+          document.title = `${transformed.title || source.label} · HTML Preview`;
+          hideOverlay();
+
+          const modeNote = inline
+            ? `Inlined ${transformed.inlinedCount} asset${transformed.inlinedCount === 1 ? '' : 's'} · Sandboxed`
+            : source.host === 'github'
+              ? 'Assets via jsDelivr · Sandboxed'
+              : 'Sandboxed iframe (no same-origin access)';
+          setStatus('ok', source.label, modeNote);
+        } catch (err) {
+          if (token !== state.loadToken) return;
+          const desc = err && err.message ? err.message : 'Unable to fetch this URL (it may be private, missing, or blocked by CORS).';
+          setStatus('err', 'Failed to load', 'Check URL, visibility, or CORS');
+          showOverlayError('Could not load preview', desc, !inline && source.host !== 'gist');
+        }
+      }
+
+      // Event bindings
+      els.landingForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadPreview(els.landingInput.value, { inline: els.inlineAssetsLanding.checked });
+      });
+
+      document.querySelectorAll('[data-example]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const url = btn.dataset.example;
+          els.landingInput.value = url;
+          loadPreview(url, { inline: els.inlineAssetsLanding.checked });
+        });
+      });
+
+      els.toolbarForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        loadPreview(els.toolbarInput.value, { inline: state.inlineAssets });
+      });
+
+      els.homeBtn.addEventListener('click', () => {
+        state.loadToken++;
+        document.body.classList.remove('previewing');
+        document.title = 'HTML Preview · Rajat Kumar';
+        els.frame.srcdoc = '';
+        els.sourceView.textContent = '';
+        hideOverlay();
+        history.replaceState(null, '', previewBaseUrl());
+        els.landingInput.focus();
+      });
+
+      els.reloadBtn.addEventListener('click', () => {
+        if (state.currentInputUrl) loadPreview(state.currentInputUrl, { pushHistory: false, inline: state.inlineAssets });
+      });
+
+      els.inlineBtn.addEventListener('click', () => {
+        if (!state.currentInputUrl) return;
+        loadPreview(state.currentInputUrl, { inline: !state.inlineAssets });
+      });
+
+      els.overlayRetry.addEventListener('click', () => {
+        if (state.currentInputUrl) loadPreview(state.currentInputUrl, { inline: true });
+      });
+
+      els.mobileBtn.addEventListener('click', () => {
+        state.mobile = !state.mobile;
+        els.mobileBtn.setAttribute('aria-pressed', String(state.mobile));
+        els.stage.classList.toggle('mobile', state.mobile);
+      });
+
+      els.sourceBtn.addEventListener('click', () => {
+        state.showingSource = !state.showingSource;
+        els.sourceBtn.setAttribute('aria-pressed', String(state.showingSource));
+        els.stage.classList.toggle('showing-source', state.showingSource);
+      });
+
+      els.gistSelect.addEventListener('change', async () => {
+        const idx = Number(els.gistSelect.value);
+        if (!state.gistFiles || !state.gistFiles[idx] || !state.currentSource) return;
+        state.loadToken++;
+        showLoading(`Loading ${state.gistFiles[idx].filename}…`);
+        try {
+          await renderGistFile(state.gistFiles[idx], state.currentSource, state.loadToken);
+        } catch (err) {
+          showOverlayError('Could not load Gist file', err.message, false);
+        }
+      });
+
+      els.copyBtn.addEventListener('click', async () => {
+        const shareUrl = buildShareUrl(state.currentInputUrl, state.inlineAssets);
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          showToast('Share link copied');
+        } catch {
+          prompt('Copy this preview link:', shareUrl);
+        }
+      });
+
+      // Boot from URL query if present
+      const init = readInitialParams();
+      if (init) {
+        els.landingInput.value = init.url;
+        els.inlineAssetsLanding.checked = init.inline;
+        loadPreview(init.url, { pushHistory: false, inline: init.inline });
+      }
+    })();
+  </script>
+</body>
+</html>

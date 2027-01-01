@@ -83,6 +83,7 @@
 
 ### Softwares
 
+- Useful tools    →    <https://im-rajat.github.io/Notes/Tools/>
 - Open Source Tools. No Signups. Right in our browser    →    <https://nosignups.net/>
 - Everything you need. Right in your browser.    →    <https://jellykit.site/>
 - FileCR: Download software/apps    →    <https://filecr.com>
