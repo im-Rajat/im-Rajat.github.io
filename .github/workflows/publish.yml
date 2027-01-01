@@ -40,7 +40,7 @@ jobs:
           rm -rf \
             docs/.github docs/mkdocs.yml docs/index.html docs/LICENSE \
             docs/assets/404.html docs/assets/robots.txt docs/assets/sitemap.xml docs/assets/og-image.png \
-            docs/Resume docs/Tools/fck-mdr docs/Tools/ig-unfollowers docs/Tools/html-preview \
+            docs/Resume docs/Tools/fck-mdr docs/Tools/ig-unfollowers docs/Tools/html-preview docs/Tools/profile-readme \
             docs/Tools/Websites/index.html docs/AI/Prompts/index.html
 
       # Turn markdown sources into the JSON files loaded by /Prompts/ and /Websites/
@@ -67,6 +67,8 @@ jobs:
           cp Tools/ig-unfollowers/index.html site/ig-unfollowers/
           mkdir -p site/html-preview
           cp Tools/html-preview/index.html site/html-preview/
+          mkdir -p site/profile-readme
+          cp Tools/profile-readme/index.html site/profile-readme/
 
       - name: Upload site/ artifact
         uses: actions/upload-pages-artifact@v3

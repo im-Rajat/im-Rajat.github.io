@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile README Generator · Rajat Kumar</title>
+  <meta name="description" content="Build a clean GitHub profile README.md with live preview, tech stack icons, social badges, stats cards, and Snake/Pac-Man workflow YAML. Runs 100% in your browser.">
+  <link rel="canonical" href="https://im-rajat.github.io/profile-readme/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23080808'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12' fill='none' stroke='%2347D7AC' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://im-rajat.github.io/profile-readme/">
+  <meta property="og:title" content="Profile README Generator · Rajat Kumar">
+  <meta property="og:description" content="Build a clean GitHub profile README.md with live preview, icons, badges, stats, and Snake/Pac-Man GitHub Actions YAML.">
+  <meta property="og:image" content="https://im-rajat.github.io/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://im-rajat.github.io/og-image.png">
+  <script>try { const t = localStorage.getItem('profile-readme-theme'); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+  <style>
+    :root {
+      --bg: #f5f7f9;
+      --surface: #ffffff;
+      --surface-2: #eef2f5;
+      --text: #121a21;
+      --muted: #56636f;
+      --border: #dfe5ea;
+      --border-strong: #c5cfd8;
+      --accent: #0e7490;
+      --accent-hover: #155e75;
+      --accent-text: #ffffff;
+      --accent-soft: #e3f4f8;
+      --warn: #b45309;
+      --warn-soft: #fdf3dc;
+      --ok: #047857;
+      --ok-soft: #dcf5ea;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --preview-bg: #ffffff;
+      --preview-border: #d0d7de;
+      --preview-text: #1f2328;
+      --preview-muted: #59636e;
+      --preview-link: #0969da;
+      --code-bg: #f1f5f9;
+      --shadow: 0 1px 2px rgb(16 24 40 / .04);
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1016;
+        --surface: #121a22;
+        --surface-2: #19232d;
+        --text: #e6edf3;
+        --muted: #93a1ad;
+        --border: #24313d;
+        --border-strong: #33424f;
+        --accent: #22d3ee;
+        --accent-hover: #67e8f9;
+        --accent-text: #0b1016;
+        --accent-soft: #0e2a33;
+        --warn: #fbbf24;
+        --warn-soft: #2e2410;
+        --ok: #34d399;
+        --ok-soft: #0c2b21;
+        --danger: #f87171;
+        --danger-soft: #3b1518;
+        --preview-bg: #0d1117;
+        --preview-border: #30363d;
+        --preview-text: #e6edf3;
+        --preview-muted: #8b949e;
+        --preview-link: #58a6ff;
+        --code-bg: rgb(0 0 0 / .35);
+        --shadow: 0 1px 2px rgb(0 0 0 / .3);
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1016;
+      --surface: #121a22;
+      --surface-2: #19232d;
+      --text: #e6edf3;
+      --muted: #93a1ad;
+      --border: #24313d;
+      --border-strong: #33424f;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --accent-text: #0b1016;
+      --accent-soft: #0e2a33;
+      --warn: #fbbf24;
+      --warn-soft: #2e2410;
+      --ok: #34d399;
+      --ok-soft: #0c2b21;
+      --danger: #f87171;
+      --danger-soft: #3b1518;
+      --preview-bg: #0d1117;
+      --preview-border: #30363d;
+      --preview-text: #e6edf3;
+      --preview-muted: #8b949e;
+      --preview-link: #58a6ff;
+      --code-bg: rgb(0 0 0 / .35);
+      --shadow: 0 1px 2px rgb(0 0 0 / .3);
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font: 14.5px/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: color-mix(in srgb, var(--bg) 90%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 8px 18px;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font: 800 12px/1 var(--mono);
+    }
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .templates-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .templates-label { font-size: 12.5px; color: var(--muted); margin-right: 2px; }
+    .back-link { color: var(--muted); font-size: 13.5px; font-weight: 500; margin-left: 6px; }
+    .back-link:hover { color: var(--accent); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background .15s, border-color .15s, color .15s;
+    }
+    .btn:hover { background: var(--surface-2); border-color: var(--accent); text-decoration: none; }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .btn.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn.small { height: 28px; padding: 0 8px; font-size: 12px; border-radius: 6px; }
+    .btn.icon-only { width: 34px; padding: 0; }
+    .btn.icon-sm { width: 28px; height: 28px; padding: 0; border-radius: 6px; }
+    .btn.ghost { background: transparent; border-color: var(--border); }
+    .btn.danger:hover { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+    .btn.pill { border-radius: 999px; height: 28px; padding: 0 10px; font-size: 12px; }
+    .btn[aria-pressed="true"] { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .btn:disabled { opacity: .4; cursor: not-allowed; }
+    .btn svg { width: 15px; height: 15px; flex: none; }
+
+    /* Workspace */
+    .workspace {
+      flex: 1;
+      width: 100%;
+      max-width: 1420px;
+      margin: 0 auto;
+      padding: 16px 18px 28px;
+      display: grid;
+      grid-template-columns: minmax(340px, 500px) minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Builder panel */
+    .builder {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .card-head.collapsed { border-bottom: 0; }
+    .card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .card-title-row input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .card-title {
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card.disabled .card-title { color: var(--muted); text-decoration: line-through; }
+    .card.is-collapsed .card-body { display: none; }
+    .card.is-collapsed .card-head { border-bottom: 0; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13.5px;
+    }
+    .textarea { resize: vertical; min-height: 76px; line-height: 1.45; }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .inline-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .inline-check input { accent-color: var(--accent); }
+    .badge-note {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--warn-soft);
+      color: var(--warn);
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    /* Tech picker */
+    .tech-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 4px 2px;
+    }
+    .tech-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 12px;
+      cursor: pointer;
+      transition: border-color .12s, background .12s;
+    }
+    .tech-chip:hover { border-color: var(--accent); }
+    .tech-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .selected-techs {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* List rows (projects / socials) */
+    .social-row {
+      display: grid;
+      grid-template-columns: 94px 1fr;
+      gap: 8px;
+      align-items: center;
+    }
+    .social-name { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+    .project-item {
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .project-row-top { display: flex; gap: 6px; }
+    .radio-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .radio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .radio-pill input { accent-color: var(--accent); margin: 0; }
+    .radio-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+
+    /* Output panel */
+    .output-panel {
+      position: sticky;
+      top: 74px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 92px);
+      overflow: hidden;
+    }
+    .output-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tabs { display: flex; gap: 4px; }
+    .tab {
+      height: 32px;
+      padding: 0 12px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab:hover { color: var(--text); background: var(--surface); }
+    .tab.active {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+    .output-actions { display: flex; gap: 6px; }
+    .output-body {
+      flex: 1;
+      overflow: auto;
+      min-height: 380px;
+    }
+
+    /* GitHub-like preview */
+    .preview-pane {
+      padding: 28px 32px;
+      background: var(--preview-bg);
+      color: var(--preview-text);
+      min-height: 100%;
+      font: 15px/1.6 var(--sans);
+    }
+    .preview-pane h1 {
+      margin: 0 0 8px;
+      font-size: 1.9em;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--preview-border);
+      padding-bottom: 8px;
+    }
+    .preview-pane h2 {
+      margin: 22px 0 10px;
+      font-size: 1.35em;
+      line-height: 1.25;
+      border-bottom: 1px solid var(--preview-border);
+      padding-bottom: 6px;
+    }
+    .preview-pane p { margin: 0 0 12px; }
+    .preview-pane ul { margin: 0 0 14px; padding-left: 22px; }
+    .preview-pane li { margin: 4px 0; }
+    .preview-pane a { color: var(--preview-link); }
+    .preview-pane img { max-width: 100%; height: auto; }
+    .preview-pane .center { text-align: center; }
+    .preview-pane .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .preview-pane .badges.center { justify-content: center; }
+    .preview-pane .stats-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+    .preview-pane .stats-row.center { justify-content: center; }
+    .preview-pane .proj-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .preview-pane .proj-table th,
+    .preview-pane .proj-table td {
+      border: 1px solid var(--preview-border);
+      padding: 7px 12px;
+      text-align: left;
+    }
+    .preview-pane .proj-table th {
+      background: color-mix(in srgb, var(--preview-border) 28%, transparent);
+    }
+    .preview-empty {
+      color: var(--preview-muted);
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .code-pane {
+      display: none;
+      margin: 0;
+      padding: 18px 20px;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font: 13px/1.6 var(--mono);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .output-body[data-tab="markdown"] .preview-pane { display: none; }
+    .output-body[data-tab="markdown"] #mdOutput { display: block; }
+    .output-body[data-tab="yaml"] .preview-pane { display: none; }
+    .output-body[data-tab="yaml"] #yamlOutput { display: block; }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .site-footer a { color: var(--muted); }
+    .site-footer a:hover { color: var(--accent); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(10px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .2s, transform .2s;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 980px) {
+      .workspace { grid-template-columns: 1fr; }
+      .output-panel { position: static; max-height: none; }
+      .preview-pane { padding: 20px 18px; }
+    }
+    @media (max-width: 560px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .social-row { grid-template-columns: 1fr; gap: 3px; }
+      .templates-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./">
+        <span class="brand-badge">MD</span>
+        <span>Profile README Generator</span>
+      </a>
+      <div class="header-right">
+        <div class="templates-bar" aria-label="Starter templates">
+          <span class="templates-label">Templates:</span>
+          <button class="btn pill ghost" type="button" data-template="minimal">Minimal</button>
+          <button class="btn pill ghost" type="button" data-template="dev">Clean Dev</button>
+          <button class="btn pill ghost" type="button" data-template="visual">Visual</button>
+          <button class="btn pill ghost" type="button" data-template="full">Full</button>
+        </div>
+        <a class="back-link" href="../">← Rajat Kumar</a>
+        <button class="btn icon-only" id="themeBtn" type="button" aria-label="Toggle theme" title="Toggle light/dark theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <!-- Builder -->
+    <section class="builder" id="builder" aria-label="README builder controls">
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title-row"><span class="card-title">Settings</span></div>
+          <div class="card-actions">
+            <button class="btn small ghost danger" id="resetBtn" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="grid-2">
+            <div class="field">
+              <label for="usernameInput">GitHub Username</label>
+              <input class="input" id="usernameInput" type="text" placeholder="im-Rajat" spellcheck="false">
+            </div>
+            <div class="field">
+              <label for="cardThemeSelect">Card Theme</label>
+              <select class="select" id="cardThemeSelect">
+                <option value="tokyonight">Tokyo Night</option>
+                <option value="dracula">Dracula</option>
+                <option value="radical">Radical</option>
+                <option value="dark">Dark</option>
+                <option value="transparent">Transparent</option>
+                <option value="default">Light (Default)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="badgeStyleSelect">Badge Style</label>
+              <select class="select" id="badgeStyleSelect">
+                <option value="for-the-badge">For the Badge</option>
+                <option value="flat-square">Flat Square</option>
+                <option value="flat">Flat</option>
+                <option value="plastic">Plastic</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="alignSelect">Header / Visual Alignment</label>
+              <select class="select" id="alignSelect">
+                <option value="left">Left</option>
+                <option value="center">Center</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="sectionsContainer"></div>
+    </section>
+
+    <!-- Output -->
+    <section class="output-panel" aria-label="Preview and Markdown output">
+      <div class="output-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" id="tabPreview" type="button" role="tab" aria-selected="true" data-tab="preview">Preview</button>
+          <button class="tab" id="tabMarkdown" type="button" role="tab" aria-selected="false" data-tab="markdown">Markdown</button>
+          <button class="tab" id="tabYaml" type="button" role="tab" aria-selected="false" data-tab="yaml" hidden>Workflow YAML</button>
+        </div>
+        <div class="output-actions">
+          <button class="btn primary" id="copyBtn" type="button">Copy Markdown</button>
+          <button class="btn" id="downloadBtn" type="button">Download README.md</button>
+        </div>
+      </div>
+      <div class="output-body" id="outputBody" data-tab="preview">
+        <div class="preview-pane" id="previewPane"></div>
+        <pre class="code-pane" id="mdOutput"></pre>
+        <pre class="code-pane" id="yamlOutput"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    By <a href="../">Rajat Kumar</a> ·
+    <a href="../Notes/">Notes</a> ·
+    <a href="https://github.com/im-Rajat" target="_blank" rel="noopener">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/imRajat/" target="_blank" rel="noopener">LinkedIn</a>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const THEME_KEY = 'profile-readme-theme';
+      const STATE_KEY = 'profile-readme-state';
+
+      const TECH_CATALOG = [
+        ['c', 'C'], ['cpp', 'C++'], ['python', 'Python'], ['java', 'Java'],
+        ['js', 'JavaScript'], ['ts', 'TypeScript'], ['go', 'Go'], ['rust', 'Rust'],
+        ['cs', 'C#'], ['kotlin', 'Kotlin'], ['swift', 'Swift'], ['php', 'PHP'],
+        ['ruby', 'Ruby'], ['dart', 'Dart'], ['r', 'R'], ['bash', 'Bash'],
+        ['html', 'HTML'], ['css', 'CSS'], ['sass', 'Sass'], ['tailwind', 'Tailwind'],
+        ['react', 'React'], ['nextjs', 'Next.js'], ['vue', 'Vue'], ['angular', 'Angular'],
+        ['svelte', 'Svelte'], ['nodejs', 'Node.js'], ['express', 'Express'],
+        ['fastapi', 'FastAPI'], ['django', 'Django'], ['flask', 'Flask'], ['spring', 'Spring'],
+        ['graphql', 'GraphQL'], ['redux', 'Redux'], ['vite', 'Vite'],
+        ['postgres', 'PostgreSQL'], ['mysql', 'MySQL'], ['sqlite', 'SQLite'],
+        ['mongodb', 'MongoDB'], ['redis', 'Redis'], ['firebase', 'Firebase'], ['supabase', 'Supabase'],
+        ['aws', 'AWS'], ['azure', 'Azure'], ['gcp', 'GCP'], ['docker', 'Docker'],
+        ['kubernetes', 'Kubernetes'], ['terraform', 'Terraform'], ['nginx', 'Nginx'],
+        ['jenkins', 'Jenkins'], ['githubactions', 'GitHub Actions'], ['ansible', 'Ansible'],
+        ['linux', 'Linux'], ['ubuntu', 'Ubuntu'], ['git', 'Git'], ['github', 'GitHub'],
+        ['cmake', 'CMake'], ['qt', 'Qt'], ['arduino', 'Arduino'], ['raspberrypi', 'Raspberry Pi'],
+        ['opencv', 'OpenCV'], ['pytorch', 'PyTorch'], ['tensorflow', 'TensorFlow'],
+        ['vscode', 'VS Code'], ['vim', 'Vim'], ['postman', 'Postman'], ['figma', 'Figma'],
+      ];
+
+      const SOCIAL_CATALOG = [
+        { key: 'linkedin', label: 'LinkedIn', color: '0A66C2', logo: 'linkedin', prefix: 'https://www.linkedin.com/in/', placeholder: 'imRajat' },
+        { key: 'portfolio', label: 'Portfolio', color: '0E7490', logo: 'googlechrome', prefix: '', placeholder: 'https://im-rajat.github.io/' },
+        { key: 'email', label: 'Email', color: 'D14836', logo: 'gmail', prefix: 'mailto:', placeholder: 'you@example.com' },
+        { key: 'x', label: 'X / Twitter', color: '000000', logo: 'x', prefix: 'https://x.com/', placeholder: 'username' },
+        { key: 'leetcode', label: 'LeetCode', color: 'FFA116', logo: 'leetcode', prefix: 'https://leetcode.com/u/', placeholder: 'username' },
+        { key: 'codeforces', label: 'Codeforces', color: '1F8ACB', logo: 'codeforces', prefix: 'https://codeforces.com/profile/', placeholder: 'handle' },
+        { key: 'youtube', label: 'YouTube', color: 'FF0000', logo: 'youtube', prefix: 'https://youtube.com/@', placeholder: 'channel' },
+        { key: 'medium', label: 'Medium', color: '12100E', logo: 'medium', prefix: 'https://medium.com/@', placeholder: 'username' },
+        { key: 'devto', label: 'Dev.to', color: '0A0A0A', logo: 'devdotto', prefix: 'https://dev.to/', placeholder: 'username' },
+        { key: 'hashnode', label: 'Hashnode', color: '2962FF', logo: 'hashnode', prefix: 'https://hashnode.com/@', placeholder: 'username' },
+        { key: 'stackoverflow', label: 'StackOverflow', color: 'F58025', logo: 'stackoverflow', prefix: 'https://stackoverflow.com/users/', placeholder: '123456/name' },
+        { key: 'discord', label: 'Discord', color: '5865F2', logo: 'discord', prefix: '', placeholder: 'https://discord.gg/...' },
+        { key: 'instagram', label: 'Instagram', color: 'E4405F', logo: 'instagram', prefix: 'https://instagram.com/', placeholder: 'username' },
+      ];
+
+      const SECTION_META = {
+        intro: { title: 'Header / Intro' },
+        about: { title: 'About Me' },
+        tech: { title: 'Tech Stack' },
+        socials: { title: 'Social Badges' },
+        projects: { title: 'Featured Projects' },
+        stats: { title: 'Stats, Streak & Views' },
+        game: { title: 'Contribution Game (Snake / Pac-Man)' },
+      };
+
+      function createDefaultState() {
+        return {
+          username: 'im-Rajat',
+          cardTheme: 'tokyonight',
+          badgeStyle: 'for-the-badge',
+          align: 'left',
+          order: ['intro', 'about', 'tech', 'socials', 'projects', 'stats', 'game'],
+          enabled: {
+            intro: true,
+            about: true,
+            tech: true,
+            socials: true,
+            projects: true,
+            stats: true,
+            game: false,
+          },
+          collapsed: {
+            intro: false,
+            about: false,
+            tech: true,
+            socials: true,
+            projects: true,
+            stats: false,
+            game: true,
+          },
+          intro: {
+            heading: "Hi, I'm Rajat",
+            wave: true,
+            tagline: 'Software engineer building fast C++ services, cloud infra, and small web tools.',
+          },
+          about: {
+            title: 'About Me',
+            bullets: [
+              'Working on real-time C++20 microservices on AWS',
+              'Sharing notes & explainers at [im-rajat.github.io](https://im-rajat.github.io/)',
+              'Ask me about C++, Linux, Docker, AWS, or embedded systems',
+            ].join('\n'),
+          },
+          tech: {
+            title: 'Tech Stack',
+            selected: ['cpp', 'c', 'python', 'java', 'bash', 'aws', 'docker', 'linux', 'git', 'mysql'],
+            perLine: 10,
+            query: '',
+          },
+          socials: {
+            linkedin: 'imRajat',
+            portfolio: 'https://im-rajat.github.io/',
+            email: '',
+            x: '',
+            leetcode: '',
+            codeforces: '',
+            youtube: '',
+            medium: '',
+            devto: '',
+            hashnode: '',
+            stackoverflow: '',
+            discord: '',
+            instagram: '',
+          },
+          projects: {
+            title: 'Featured Projects',
+            items: [
+              { name: 'rkformat', url: 'https://github.com/im-Rajat/rkformat', desc: 'Single-file Markdown + raw images container (.rkf)' },
+              { name: 'Resume Builder', url: 'https://im-rajat.github.io/Resume/', desc: 'Free ATS-friendly resume builder that runs locally' },
+            ],
+          },
+          stats: {
+            title: 'GitHub Stats',
+            streak: true,
+            views: true,
+            readmeStats: false,
+            topLangs: false,
+            trophies: false,
+            hideBorder: true,
+            includePrivate: false,
+          },
+          game: {
+            title: 'Contribution Graph',
+            type: 'snake', // 'snake' | 'pacman'
+          },
+        };
+      }
+
+      const TEMPLATES = {
+        minimal: (s) => ({
+          ...s,
+          align: 'left',
+          enabled: { intro: true, about: true, tech: false, socials: true, projects: true, stats: false, game: false },
+          collapsed: { intro: false, about: false, tech: true, socials: true, projects: false, stats: true, game: true },
+        }),
+        dev: (s) => ({
+          ...s,
+          align: 'left',
+          enabled: { intro: true, about: true, tech: true, socials: true, projects: true, stats: true, game: false },
+          stats: { ...s.stats, streak: true, views: true, readmeStats: false, topLangs: false, trophies: false },
+        }),
+        visual: (s) => ({
+          ...s,
+          align: 'center',
+          enabled: { intro: true, about: false, tech: true, socials: true, projects: false, stats: true, game: true },
+          stats: { ...s.stats, streak: true, views: true, readmeStats: true, topLangs: true, trophies: false },
+          game: { ...s.game, type: 'snake' },
+        }),
+        full: (s) => ({
+          ...s,
+          align: 'center',
+          enabled: { intro: true, about: true, tech: true, socials: true, projects: true, stats: true, game: true },
+          stats: { ...s.stats, streak: true, views: true, readmeStats: true, topLangs: true, trophies: true },
+          game: { ...s.game, type: 'pacman' },
+        }),
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STATE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            const base = createDefaultState();
+            return {
+              ...base,
+              ...parsed,
+              enabled: { ...base.enabled, ...(parsed.enabled || {}) },
+              collapsed: { ...base.collapsed, ...(parsed.collapsed || {}) },
+              intro: { ...base.intro, ...(parsed.intro || {}) },
+              about: { ...base.about, ...(parsed.about || {}) },
+              tech: { ...base.tech, ...(parsed.tech || {}), query: '' },
+              socials: { ...base.socials, ...(parsed.socials || {}) },
+              projects: {
+                title: parsed.projects?.title ?? base.projects.title,
+                items: Array.isArray(parsed.projects?.items) ? parsed.projects.items : base.projects.items,
+              },
+              stats: { ...base.stats, ...(parsed.stats || {}) },
+              game: { ...base.game, ...(parsed.game || {}) },
+              order: Array.isArray(parsed.order) && parsed.order.length === base.order.length ? parsed.order : base.order,
+            };
+          }
+        } catch {}
+        return createDefaultState();
+      }
+
+      let state = loadState();
+      let activeTab = 'preview';
+
+      function saveState() {
+        try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch {}
+      }
+
+      const $ = (id) => document.getElementById(id);
+      const esc = (s) => String(s || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+      function safeHttpUrl(val) {
+        const s = (val || '').trim();
+        if (!s) return '';
+        if (/^(https?:\/\/|mailto:)/i.test(s)) return s;
+        return '';
+      }
+
+      function renderInlineMd(text) {
+        // Escape first, then turn [label](url) and **bold** and `code` into safe HTML
+        let out = esc(text);
+        out = out.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+        out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+        out = out.replace(/`([^`]+)`/g, '<code>$1</code>');
+        return out;
+      }
+
+      let toastTimer;
+      function showToast(msg) {
+        const t = $('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+      }
+
+      function toggleTheme() {
+        const cur = document.documentElement.dataset.theme;
+        const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const next = (cur ? cur === 'dark' : sysDark) ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem(THEME_KEY, next); } catch {}
+      }
+      $('themeBtn').addEventListener('click', toggleTheme);
+
+      function getSocialUrl(meta, val) {
+        const v = (val || '').trim();
+        if (!v) return '';
+        if (/^(https?:\/\/|mailto:)/i.test(v)) return v;
+        if (!meta.prefix) return `https://${v}`;
+        return meta.prefix + v.replace(/^@/, '');
+      }
+
+      function skillTheme() {
+        return state.cardTheme === 'default' ? 'light' : 'dark';
+      }
+
+      function statsUrl() {
+        const u = encodeURIComponent(state.username.trim() || 'your-username');
+        const params = new URLSearchParams({
+          username: state.username.trim() || 'your-username',
+          show_icons: 'true',
+          theme: state.cardTheme,
+        });
+        if (state.stats.hideBorder) params.set('hide_border', 'true');
+        if (state.stats.includePrivate) params.set('count_private', 'true');
+        return `https://github-readme-stats.vercel.app/api?${params.toString()}`;
+      }
+
+      function topLangsUrl() {
+        const params = new URLSearchParams({
+          username: state.username.trim() || 'your-username',
+          layout: 'compact',
+          langs_count: '6',
+          theme: state.cardTheme,
+        });
+        if (state.stats.hideBorder) params.set('hide_border', 'true');
+        return `https://github-readme-stats.vercel.app/api/top-langs/?${params.toString()}`;
+      }
+
+      function streakUrl() {
+        const params = new URLSearchParams({
+          user: state.username.trim() || 'your-username',
+          theme: state.cardTheme === 'default' ? 'default' : state.cardTheme,
+        });
+        if (state.stats.hideBorder) params.set('hide_border', 'true');
+        return `https://streak-stats.demolab.com?${params.toString()}`;
+      }
+
+      function trophyUrl() {
+        const params = new URLSearchParams({
+          username: state.username.trim() || 'your-username',
+          theme: state.cardTheme === 'default' ? 'flat' : state.cardTheme === 'transparent' ? 'flat' : state.cardTheme,
+          row: '1',
+          'margin-w': '8',
+        });
+        if (state.stats.hideBorder) params.set('no-frame', 'true');
+        return `https://github-profile-trophy.vercel.app/?${params.toString()}`;
+      }
+
+      function viewsUrl() {
+        const u = encodeURIComponent(state.username.trim() || 'your-username');
+        return `https://komarev.com/ghpvc/?username=${u}&label=Profile+views&color=0e75b6&style=flat-square`;
+      }
+
+      function buildWorkflowYaml() {
+        if (state.game.type === 'pacman') {
+          return `name: Generate Pac-Man Contribution Graph
+
+on:
+  schedule:
+    - cron: "0 */24 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Generate pacman-contribution-graph.svg
+        uses: abozanona/pacman-contribution-graph@main
+        with:
+          github_user_name: \${{ github.repository_owner }}
+
+      - name: Push SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+`;
+        }
+        return `name: Generate Snake Contribution Graph
+
+on:
+  schedule:
+    - cron: "0 */24 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  generate:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Generate snake SVGs
+        uses: Platane/snk@v3
+        with:
+          github_user_name: \${{ github.repository_owner }}
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Push SVGs to output branch
+        uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+`;
+      }
+
+      function buildMarkdown() {
+        const blocks = [];
+        const user = state.username.trim() || 'your-username';
+        const isCenter = state.align === 'center';
+
+        for (const id of state.order) {
+          if (!state.enabled[id]) continue;
+
+          if (id === 'intro') {
+            const heading = (state.intro.heading.trim() || `Hi, I'm ${user}`) + (state.intro.wave ? ' 👋' : '');
+            const tag = state.intro.tagline.trim();
+            if (isCenter) {
+              const lines = [`<h1 align="center">${heading}</h1>`];
+              if (tag) lines.push(`<p align="center">${tag}</p>`);
+              blocks.push(lines.join('\n'));
+            } else {
+              const lines = [`# ${heading}`];
+              if (tag) lines.push('', tag);
+              blocks.push(lines.join('\n'));
+            }
+          }
+
+          if (id === 'about') {
+            const items = state.about.bullets.split('\n').map((l) => l.trim().replace(/^[-*]\s+/, '')).filter(Boolean);
+            if (!items.length) continue;
+            const lines = [`## ${state.about.title.trim() || 'About Me'}`, ''];
+            items.forEach((item) => lines.push(`- ${item}`));
+            blocks.push(lines.join('\n'));
+          }
+
+          if (id === 'tech') {
+            if (!state.tech.selected.length) continue;
+            const iconUrl = `https://skillicons.dev/icons?i=${state.tech.selected.join(',')}&perline=${state.tech.perLine}&theme=${skillTheme()}`;
+            const title = state.tech.title.trim() || 'Tech Stack';
+            if (isCenter) {
+              blocks.push(`## ${title}\n\n<p align="center">\n  <img src="${iconUrl}" alt="Tech Stack" />\n</p>`);
+            } else {
+              blocks.push(`## ${title}\n\n![Tech Stack](${iconUrl})`);
+            }
+          }
+
+          if (id === 'socials') {
+            const active = SOCIAL_CATALOG.filter((m) => (state.socials[m.key] || '').trim());
+            if (!active.length) continue;
+            const badges = active.map((m) => {
+              const href = getSocialUrl(m, state.socials[m.key]);
+              const label = encodeURIComponent(m.label).replace(/%20/g, '_');
+              const src = `https://img.shields.io/badge/${label}-${m.color}?style=${state.badgeStyle}&logo=${m.logo}&logoColor=white`;
+              return `  <a href="${href}" target="_blank"><img src="${src}" alt="${m.label}" /></a>`;
+            });
+            blocks.push(`<p align="${isCenter ? 'center' : 'left'}">\n${badges.join('\n')}\n</p>`);
+          }
+
+          if (id === 'projects') {
+            const rows = state.projects.items.filter((p) => p.name.trim());
+            if (!rows.length) continue;
+            const title = state.projects.title.trim() || 'Featured Projects';
+            const lines = [`## ${title}`, '', '| Project | Description |', '|---|---|'];
+            rows.forEach((p) => {
+              const name = p.url.trim() ? `[${p.name.trim()}](${p.url.trim()})` : p.name.trim();
+              const desc = (p.desc || '').replace(/\|/g, '\\|').trim();
+              lines.push(`| **${name}** | ${desc} |`);
+            });
+            blocks.push(lines.join('\n'));
+          }
+
+          if (id === 'stats') {
+            const parts = [];
+            if (state.stats.readmeStats) {
+              parts.push(`  <img src="${statsUrl()}" height="165" alt="GitHub Stats" />`);
+            }
+            if (state.stats.topLangs) {
+              parts.push(`  <img src="${topLangsUrl()}" height="165" alt="Top Languages" />`);
+            }
+            const lines = [];
+            const title = state.stats.title.trim() || 'GitHub Stats';
+            const any = state.stats.views || state.stats.streak || parts.length || state.stats.trophies;
+            if (!any) continue;
+            lines.push(`## ${title}`, '');
+            if (state.stats.views) {
+              lines.push(`<p align="${isCenter ? 'center' : 'left'}">\n  <img src="${viewsUrl()}" alt="Profile views" />\n</p>`);
+            }
+            if (parts.length) {
+              lines.push(`<p align="${isCenter ? 'center' : 'left'}">\n${parts.join('\n')}\n</p>`);
+            }
+            if (state.stats.streak) {
+              lines.push(`<p align="${isCenter ? 'center' : 'left'}">\n  <img src="${streakUrl()}" alt="GitHub Streak" />\n</p>`);
+            }
+            if (state.stats.trophies) {
+              lines.push(`<p align="${isCenter ? 'center' : 'left'}">\n  <img src="${trophyUrl()}" alt="GitHub Trophies" />\n</p>`);
+            }
+            blocks.push(lines.join('\n\n'));
+          }
+
+          if (id === 'game') {
+            const title = state.game.title.trim() || 'Contribution Graph';
+            const darkFile = state.game.type === 'pacman'
+              ? `https://raw.githubusercontent.com/${user}/${user}/output/pacman-contribution-graph-dark.svg`
+              : `https://raw.githubusercontent.com/${user}/${user}/output/github-contribution-grid-snake-dark.svg`;
+            const lightFile = state.game.type === 'pacman'
+              ? `https://raw.githubusercontent.com/${user}/${user}/output/pacman-contribution-graph.svg`
+              : `https://raw.githubusercontent.com/${user}/${user}/output/github-contribution-grid-snake.svg`;
+            const alt = state.game.type === 'pacman' ? 'Pac-Man contribution graph' : 'Snake contribution graph';
+            blocks.push(
+              `## ${title}\n\n<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="${darkFile}">\n  <source media="(prefers-color-scheme: light)" srcset="${lightFile}">\n  <img alt="${alt}" src="${lightFile}">\n</picture>`
+            );
+          }
+        }
+
+        return blocks.join('\n\n');
+      }
+
+      function buildPreviewHtml() {
+        const parts = [];
+        const user = state.username.trim() || 'your-username';
+        const isCenter = state.align === 'center';
+        const cls = isCenter ? ' center' : '';
+
+        for (const id of state.order) {
+          if (!state.enabled[id]) continue;
+
+          if (id === 'intro') {
+            const heading = esc(state.intro.heading.trim() || `Hi, I'm ${user}`) + (state.intro.wave ? ' 👋' : '');
+            const tag = state.intro.tagline.trim();
+            parts.push(`<h1 class="${cls.trim()}">${heading}</h1>`);
+            if (tag) parts.push(`<p class="${cls.trim()}">${renderInlineMd(tag)}</p>`);
+          }
+
+          if (id === 'about') {
+            const items = state.about.bullets.split('\n').map((l) => l.trim().replace(/^[-*]\s+/, '')).filter(Boolean);
+            if (!items.length) continue;
+            parts.push(`<h2>${esc(state.about.title.trim() || 'About Me')}</h2>`);
+            parts.push(`<ul>${items.map((it) => `<li>${renderInlineMd(it)}</li>`).join('')}</ul>`);
+          }
+
+          if (id === 'tech') {
+            if (!state.tech.selected.length) continue;
+            const iconUrl = `https://skillicons.dev/icons?i=${state.tech.selected.join(',')}&perline=${state.tech.perLine}&theme=${skillTheme()}`;
+            parts.push(`<h2>${esc(state.tech.title.trim() || 'Tech Stack')}</h2>`);
+            parts.push(`<p class="${cls.trim()}"><img src="${esc(iconUrl)}" alt="Tech Stack"></p>`);
+          }
+
+          if (id === 'socials') {
+            const active = SOCIAL_CATALOG.filter((m) => (state.socials[m.key] || '').trim());
+            if (!active.length) continue;
+            const items = active.map((m) => {
+              const href = safeHttpUrl(getSocialUrl(m, state.socials[m.key]));
+              const label = encodeURIComponent(m.label).replace(/%20/g, '_');
+              const src = `https://img.shields.io/badge/${label}-${m.color}?style=${state.badgeStyle}&logo=${m.logo}&logoColor=white`;
+              return `<a href="${esc(href)}" target="_blank" rel="noopener"><img src="${esc(src)}" alt="${esc(m.label)}"></a>`;
+            }).join('');
+            parts.push(`<div class="badges${cls}">${items}</div>`);
+          }
+
+          if (id === 'projects') {
+            const rows = state.projects.items.filter((p) => p.name.trim());
+            if (!rows.length) continue;
+            parts.push(`<h2>${esc(state.projects.title.trim() || 'Featured Projects')}</h2>`);
+            const trs = rows.map((p) => {
+              const u = safeHttpUrl(p.url);
+              const nameHtml = u
+                ? `<a href="${esc(u)}" target="_blank" rel="noopener"><strong>${esc(p.name.trim())}</strong></a>`
+                : `<strong>${esc(p.name.trim())}</strong>`;
+              return `<tr><td>${nameHtml}</td><td>${renderInlineMd(p.desc || '')}</td></tr>`;
+            }).join('');
+            parts.push(`<table class="proj-table"><thead><tr><th>Project</th><th>Description</th></tr></thead><tbody>${trs}</tbody></table>`);
+          }
+
+          if (id === 'stats') {
+            const any = state.stats.views || state.stats.streak || state.stats.readmeStats || state.stats.topLangs || state.stats.trophies;
+            if (!any) continue;
+            parts.push(`<h2>${esc(state.stats.title.trim() || 'GitHub Stats')}</h2>`);
+            if (state.stats.views) {
+              parts.push(`<p class="${cls.trim()}"><img src="${esc(viewsUrl())}" alt="Profile views"></p>`);
+            }
+            if (state.stats.readmeStats || state.stats.topLangs) {
+              const imgs = [];
+              if (state.stats.readmeStats) imgs.push(`<img src="${esc(statsUrl())}" alt="GitHub Stats" style="max-height:165px">`);
+              if (state.stats.topLangs) imgs.push(`<img src="${esc(topLangsUrl())}" alt="Top Languages" style="max-height:165px">`);
+              parts.push(`<div class="stats-row${cls}">${imgs.join('')}</div>`);
+            }
+            if (state.stats.streak) {
+              parts.push(`<p class="${cls.trim()}"><img src="${esc(streakUrl())}" alt="GitHub Streak"></p>`);
+            }
+            if (state.stats.trophies) {
+              parts.push(`<p class="${cls.trim()}"><img src="${esc(trophyUrl())}" alt="GitHub Trophies"></p>`);
+            }
+          }
+
+          if (id === 'game') {
+            const dark = state.cardTheme !== 'default';
+            const src = state.game.type === 'pacman'
+              ? `https://raw.githubusercontent.com/${encodeURIComponent(user)}/${encodeURIComponent(user)}/output/pacman-contribution-graph${dark ? '-dark' : ''}.svg`
+              : `https://raw.githubusercontent.com/${encodeURIComponent(user)}/${encodeURIComponent(user)}/output/github-contribution-grid-snake${dark ? '-dark' : ''}.svg`;
+            parts.push(`<h2>${esc(state.game.title.trim() || 'Contribution Graph')}</h2>`);
+            parts.push(`<p class="${cls.trim()}"><img src="${esc(src)}" alt="Contribution graph animation (shows once GitHub Action runs)"></p>`);
+            parts.push(`<p style="font-size:12.5px;color:var(--preview-muted)">If this image looks broken, add the file from the <strong>Workflow YAML</strong> tab to <code>${esc(user)}/${esc(user)}/.github/workflows/main.yml</code> and run it once.</p>`);
+          }
+        }
+
+        if (!parts.length) {
+          return '<div class="preview-empty">Enable at least one section on the left to build your README.</div>';
+        }
+        return parts.join('\n');
+      }
+
+      function updateOutputs() {
+        const md = buildMarkdown();
+        const yaml = buildWorkflowYaml();
+        $('previewPane').innerHTML = buildPreviewHtml();
+        $('mdOutput').textContent = md;
+        $('yamlOutput').textContent = yaml;
+
+        const yamlTab = $('tabYaml');
+        const showYaml = Boolean(state.enabled.game);
+        yamlTab.hidden = !showYaml;
+        if (!showYaml && activeTab === 'yaml') {
+          setTab('preview');
+        }
+        $('copyBtn').textContent = activeTab === 'yaml' ? 'Copy YAML' : 'Copy Markdown';
+        saveState();
+      }
+
+      function setTab(tab) {
+        activeTab = tab;
+        $('outputBody').dataset.tab = tab;
+        document.querySelectorAll('.tab').forEach((btn) => {
+          const isActive = btn.dataset.tab === tab;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+        $('copyBtn').textContent = tab === 'yaml' ? 'Copy YAML' : 'Copy Markdown';
+      }
+
+      function syncSettingsInputs() {
+        $('usernameInput').value = state.username;
+        $('cardThemeSelect').value = state.cardTheme;
+        $('badgeStyleSelect').value = state.badgeStyle;
+        $('alignSelect').value = state.align;
+      }
+
+      function moveSection(id, delta) {
+        const idx = state.order.indexOf(id);
+        const next = idx + delta;
+        if (idx < 0 || next < 0 || next >= state.order.length) return;
+        const copy = state.order.slice();
+        [copy[idx], copy[next]] = [copy[next], copy[idx]];
+        state.order = copy;
+        renderSections();
+        updateOutputs();
+      }
+
+      function makeCard(id, index, bodyEl) {
+        const card = document.createElement('div');
+        const enabled = Boolean(state.enabled[id]);
+        const collapsed = Boolean(state.collapsed[id]);
+        card.className = `card${enabled ? '' : ' disabled'}${collapsed ? ' is-collapsed' : ''}`;
+
+        const head = document.createElement('div');
+        head.className = 'card-head';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'card-title-row';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = enabled;
+        cb.id = `enable-${id}`;
+        cb.addEventListener('change', () => {
+          state.enabled[id] = cb.checked;
+          card.classList.toggle('disabled', !cb.checked);
+          updateOutputs();
+        });
+
+        const title = document.createElement('span');
+        title.className = 'card-title';
+        title.textContent = SECTION_META[id].title;
+        title.addEventListener('click', () => {
+          state.collapsed[id] = !state.collapsed[id];
+          card.classList.toggle('is-collapsed', state.collapsed[id]);
+          saveState();
+        });
+
+        titleRow.append(cb, title);
+
+        const actions = document.createElement('div');
+        actions.className = 'card-actions';
+
+        const upBtn = document.createElement('button');
+        upBtn.type = 'button';
+        upBtn.className = 'btn icon-sm ghost';
+        upBtn.title = 'Move up';
+        upBtn.textContent = '↑';
+        upBtn.disabled = index === 0;
+        upBtn.addEventListener('click', () => moveSection(id, -1));
+
+        const downBtn = document.createElement('button');
+        downBtn.type = 'button';
+        downBtn.className = 'btn icon-sm ghost';
+        downBtn.title = 'Move down';
+        downBtn.textContent = '↓';
+        downBtn.disabled = index === state.order.length - 1;
+        downBtn.addEventListener('click', () => moveSection(id, 1));
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'btn icon-sm ghost';
+        toggleBtn.title = 'Expand / collapse';
+        toggleBtn.textContent = collapsed ? '+' : '-';
+        toggleBtn.addEventListener('click', () => {
+          state.collapsed[id] = !state.collapsed[id];
+          card.classList.toggle('is-collapsed', state.collapsed[id]);
+          toggleBtn.textContent = state.collapsed[id] ? '+' : '-';
+          saveState();
+        });
+
+        actions.append(upBtn, downBtn, toggleBtn);
+        head.append(titleRow, actions);
+        card.append(head, bodyEl);
+        return card;
+      }
+
+      function fieldEl(labelText, control) {
+        const wrap = document.createElement('div');
+        wrap.className = 'field';
+        const l = document.createElement('label');
+        l.textContent = labelText;
+        wrap.append(l, control);
+        return wrap;
+      }
+
+      function checkEl(labelText, checked, onChange, noteBadge) {
+        const l = document.createElement('label');
+        l.className = 'inline-check';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checked;
+        cb.addEventListener('change', () => onChange(cb.checked));
+        const span = document.createElement('span');
+        span.textContent = labelText;
+        l.append(cb, span);
+        if (noteBadge) {
+          const b = document.createElement('span');
+          b.className = 'badge-note';
+          b.textContent = noteBadge;
+          l.append(b);
+        }
+        return l;
+      }
+
+      function buildSectionBody(id) {
+        const body = document.createElement('div');
+        body.className = 'card-body';
+
+        if (id === 'intro') {
+          const h = document.createElement('input');
+          h.className = 'input';
+          h.value = state.intro.heading;
+          h.addEventListener('input', () => { state.intro.heading = h.value; updateOutputs(); });
+
+          const t = document.createElement('textarea');
+          t.className = 'textarea';
+          t.style.minHeight = '58px';
+          t.value = state.intro.tagline;
+          t.addEventListener('input', () => { state.intro.tagline = t.value; updateOutputs(); });
+
+          body.append(
+            fieldEl('Heading', h),
+            checkEl('Add waving hand emoji', state.intro.wave, (v) => { state.intro.wave = v; updateOutputs(); }),
+            fieldEl('Tagline', t)
+          );
+        }
+
+        if (id === 'about') {
+          const t = document.createElement('input');
+          t.className = 'input';
+          t.value = state.about.title;
+          t.addEventListener('input', () => { state.about.title = t.value; updateOutputs(); });
+
+          const ta = document.createElement('textarea');
+          ta.className = 'textarea';
+          ta.value = state.about.bullets;
+          ta.addEventListener('input', () => { state.about.bullets = ta.value; updateOutputs(); });
+
+          const hint = document.createElement('p');
+          hint.className = 'hint';
+          hint.textContent = 'One bullet per line. Supports **bold**, `code`, and [text](url).';
+          body.append(fieldEl('Section Title', t), fieldEl('Bullets', ta), hint);
+        }
+
+        if (id === 'tech') {
+          const t = document.createElement('input');
+          t.className = 'input';
+          t.value = state.tech.title;
+          t.addEventListener('input', () => { state.tech.title = t.value; updateOutputs(); });
+
+          const row = document.createElement('div');
+          row.className = 'grid-2';
+          const search = document.createElement('input');
+          search.className = 'input';
+          search.placeholder = 'Filter icons...';
+          search.value = state.tech.query;
+
+          const per = document.createElement('select');
+          per.className = 'select';
+          [6, 8, 10, 12, 15].forEach((n) => {
+            const o = document.createElement('option');
+            o.value = String(n);
+            o.textContent = `${n} per row`;
+            if (n === state.tech.perLine) o.selected = true;
+            per.append(o);
+          });
+          per.addEventListener('change', () => { state.tech.perLine = Number(per.value); updateOutputs(); });
+          row.append(fieldEl('Search', search), fieldEl('Icons per row', per));
+
+          const selectedInfo = document.createElement('div');
+          selectedInfo.className = 'selected-techs';
+          const grid = document.createElement('div');
+          grid.className = 'tech-grid';
+
+          function paintTech() {
+            const q = state.tech.query.trim().toLowerCase();
+            selectedInfo.textContent = `Selected: ${state.tech.selected.length}`;
+            grid.innerHTML = '';
+            TECH_CATALOG.filter(([k, name]) => !q || k.includes(q) || name.toLowerCase().includes(q)).forEach(([k, name]) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = `tech-chip${state.tech.selected.includes(k) ? ' selected' : ''}`;
+              btn.textContent = name;
+              btn.addEventListener('click', () => {
+                if (state.tech.selected.includes(k)) {
+                  state.tech.selected = state.tech.selected.filter((x) => x !== k);
+                } else {
+                  state.tech.selected = [...state.tech.selected, k];
+                }
+                paintTech();
+                updateOutputs();
+              });
+              grid.append(btn);
+            });
+          }
+          search.addEventListener('input', () => { state.tech.query = search.value; paintTech(); });
+          paintTech();
+
+          body.append(fieldEl('Section Title', t), row, selectedInfo, grid);
+        }
+
+        if (id === 'socials') {
+          const hint = document.createElement('p');
+          hint.className = 'hint';
+          hint.textContent = 'Leave blank to hide. Paste a username/handle or a full URL.';
+          body.append(hint);
+          SOCIAL_CATALOG.forEach((meta) => {
+            const row = document.createElement('div');
+            row.className = 'social-row';
+            const lbl = document.createElement('span');
+            lbl.className = 'social-name';
+            lbl.textContent = meta.label;
+            const inp = document.createElement('input');
+            inp.className = 'input';
+            inp.placeholder = meta.placeholder;
+            inp.value = state.socials[meta.key] || '';
+            inp.addEventListener('input', () => { state.socials[meta.key] = inp.value; updateOutputs(); });
+            row.append(lbl, inp);
+            body.append(row);
+          });
+        }
+
+        if (id === 'projects') {
+          const t = document.createElement('input');
+          t.className = 'input';
+          t.value = state.projects.title;
+          t.addEventListener('input', () => { state.projects.title = t.value; updateOutputs(); });
+
+          const listWrap = document.createElement('div');
+          listWrap.style.display = 'flex';
+          listWrap.style.flexDirection = 'column';
+          listWrap.style.gap = '8px';
+
+          function paintProjects() {
+            listWrap.innerHTML = '';
+            state.projects.items.forEach((proj, idx) => {
+              const box = document.createElement('div');
+              box.className = 'project-item';
+              const top = document.createElement('div');
+              top.className = 'project-row-top';
+              const nameInp = document.createElement('input');
+              nameInp.className = 'input';
+              nameInp.placeholder = 'Project name';
+              nameInp.value = proj.name;
+              nameInp.addEventListener('input', () => { state.projects.items[idx].name = nameInp.value; updateOutputs(); });
+              const del = document.createElement('button');
+              del.type = 'button';
+              del.className = 'btn icon-only danger ghost';
+              del.title = 'Remove project';
+              del.textContent = '×';
+              del.addEventListener('click', () => {
+                state.projects.items.splice(idx, 1);
+                paintProjects();
+                updateOutputs();
+              });
+              top.append(nameInp, del);
+
+              const urlInp = document.createElement('input');
+              urlInp.className = 'input';
+              urlInp.placeholder = 'https://github.com/...';
+              urlInp.value = proj.url;
+              urlInp.addEventListener('input', () => { state.projects.items[idx].url = urlInp.value; updateOutputs(); });
+
+              const descInp = document.createElement('input');
+              descInp.className = 'input';
+              descInp.placeholder = 'Short description';
+              descInp.value = proj.desc;
+              descInp.addEventListener('input', () => { state.projects.items[idx].desc = descInp.value; updateOutputs(); });
+
+              box.append(top, urlInp, descInp);
+              listWrap.append(box);
+            });
+          }
+          paintProjects();
+
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button';
+          addBtn.className = 'btn small';
+          addBtn.textContent = '+ Add Project';
+          addBtn.addEventListener('click', () => {
+            state.projects.items.push({ name: '', url: '', desc: '' });
+            paintProjects();
+          });
+
+          body.append(fieldEl('Section Title', t), listWrap, addBtn);
+        }
+
+        if (id === 'stats') {
+          const t = document.createElement('input');
+          t.className = 'input';
+          t.value = state.stats.title;
+          t.addEventListener('input', () => { state.stats.title = t.value; updateOutputs(); });
+
+          const note = document.createElement('p');
+          note.className = 'hint';
+          note.textContent = 'Cards marked "third-party" rely on free Vercel hosts that occasionally go down or rate-limit.';
+
+          body.append(
+            fieldEl('Section Title', t),
+            checkEl('Streak Stats (streak-stats.demolab.com)', state.stats.streak, (v) => { state.stats.streak = v; updateOutputs(); }),
+            checkEl('Profile Views badge (komarev.com)', state.stats.views, (v) => { state.stats.views = v; updateOutputs(); }),
+            checkEl('GitHub Stats Card', state.stats.readmeStats, (v) => { state.stats.readmeStats = v; updateOutputs(); }, 'third-party'),
+            checkEl('Top Languages Card', state.stats.topLangs, (v) => { state.stats.topLangs = v; updateOutputs(); }, 'third-party'),
+            checkEl('Profile Trophies', state.stats.trophies, (v) => { state.stats.trophies = v; updateOutputs(); }, 'third-party'),
+            checkEl('Hide card borders', state.stats.hideBorder, (v) => { state.stats.hideBorder = v; updateOutputs(); }),
+            checkEl('Include private commits (Stats card)', state.stats.includePrivate, (v) => { state.stats.includePrivate = v; updateOutputs(); }),
+            note
+          );
+        }
+
+        if (id === 'game') {
+          const t = document.createElement('input');
+          t.className = 'input';
+          t.value = state.game.title;
+          t.addEventListener('input', () => { state.game.title = t.value; updateOutputs(); });
+
+          const row = document.createElement('div');
+          row.className = 'radio-row';
+          [['snake', 'Snake (Platane/snk)'], ['pacman', 'Pac-Man (abozanona)']].forEach(([val, label]) => {
+            const pill = document.createElement('label');
+            pill.className = `radio-pill${state.game.type === val ? ' active' : ''}`;
+            const r = document.createElement('input');
+            r.type = 'radio';
+            r.name = 'gameType';
+            r.value = val;
+            r.checked = state.game.type === val;
+            r.addEventListener('change', () => {
+              state.game.type = val;
+              row.querySelectorAll('.radio-pill').forEach((p) => p.classList.remove('active'));
+              pill.classList.add('active');
+              updateOutputs();
+            });
+            const s = document.createElement('span');
+            s.textContent = label;
+            pill.append(r, s);
+            row.append(pill);
+          });
+
+          const hint = document.createElement('p');
+          hint.className = 'hint';
+          hint.textContent = 'When enabled, open the "Workflow YAML" tab on the right and add it to your profile repo at .github/workflows/main.yml.';
+
+          body.append(fieldEl('Section Title', t), row, hint);
+        }
+
+        return body;
+      }
+
+      function renderSections() {
+        const container = $('sectionsContainer');
+        container.innerHTML = '';
+        state.order.forEach((id, idx) => {
+          container.append(makeCard(id, idx, buildSectionBody(id)));
+        });
+      }
+
+      // Global settings listeners
+      $('usernameInput').addEventListener('input', (e) => { state.username = e.target.value; updateOutputs(); });
+      $('cardThemeSelect').addEventListener('change', (e) => { state.cardTheme = e.target.value; updateOutputs(); });
+      $('badgeStyleSelect').addEventListener('change', (e) => { state.badgeStyle = e.target.value; updateOutputs(); });
+      $('alignSelect').addEventListener('change', (e) => { state.align = e.target.value; updateOutputs(); });
+
+      // Templates
+      document.querySelectorAll('[data-template]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const fn = TEMPLATES[btn.dataset.template];
+          if (!fn) return;
+          state = fn(state);
+          syncSettingsInputs();
+          renderSections();
+          updateOutputs();
+          showToast(`Applied ${btn.textContent} template`);
+        });
+      });
+
+      // Reset
+      $('resetBtn').addEventListener('click', () => {
+        if (!confirm('Reset all sections back to defaults?')) return;
+        state = createDefaultState();
+        syncSettingsInputs();
+        renderSections();
+        updateOutputs();
+        showToast('Reset to defaults');
+      });
+
+      // Tabs
+      document.querySelectorAll('.tab').forEach((btn) => {
+        btn.addEventListener('click', () => setTab(btn.dataset.tab));
+      });
+
+      // Copy & Download
+      $('copyBtn').addEventListener('click', async () => {
+        const text = activeTab === 'yaml' ? buildWorkflowYaml() : buildMarkdown();
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(activeTab === 'yaml' ? 'Workflow YAML copied' : 'Markdown copied');
+        } catch {
+          showToast('Copy failed - select text manually');
+        }
+      });
+
+      $('downloadBtn').addEventListener('click', () => {
+        const md = buildMarkdown();
+        const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'README.md';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Downloaded README.md');
+      });
+
+      // Init
+      syncSettingsInputs();
+      renderSections();
+      updateOutputs();
+    })();
+  </script>
+</body>
+</html>
