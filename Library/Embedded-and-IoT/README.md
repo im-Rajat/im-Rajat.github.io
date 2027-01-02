@@ -10,5 +10,6 @@ Learning notes, proofs of concept (POCs), and internal projects I worked on duri
 - **[Functional Safety](Functional-Safety/README.md)**: Functional safety concepts and notes.
 - **[ModBus](ModBus/README.md)**: Modbus–BACnet bridge notes and C programs.
 - **[Networking Protocols](Networking-Protocols/README.md)**: MQTT, TCP, TLS server/client, UDP, and Zigbee notes and demos.
+- **[Notes](Notes/README.md)**: Book notes (Computer Networks, Linux Kernel, TCP/IP Illustrated), C/C++ math libraries list, and RTOS training plan.
 - **[QT](QT/README.md)**: Qt/C++ learning notes and exercises.
 - **[Yocto](Yocto/README.md)**: Embedded Linux with Yocto, recipes, and WSL2 setup.
