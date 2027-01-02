@@ -41,11 +41,11 @@ jobs:
             docs/.github docs/mkdocs.yml docs/index.html docs/LICENSE \
             docs/assets/404.html docs/assets/robots.txt docs/assets/sitemap.xml docs/assets/og-image.png \
             docs/Resume docs/Tools/fck-mdr docs/Tools/ig-unfollowers docs/Tools/html-preview docs/Tools/profile-readme \
-            docs/Tools/Websites/index.html docs/AI/Prompts/index.html
+            docs/Tools/Websites/index.html docs/Tools/Prompts/index.html
 
       # Turn markdown sources into the JSON files loaded by /Prompts/ and /Websites/
       - run: |
-          python docs/AI/Prompts/build.py
+          python docs/Tools/Prompts/build.py
           python docs/Tools/Websites/build.py
 
       # Build /Notes/ into site/Notes/ (--clean: fresh build, --strict: fail on broken links/images)
@@ -60,7 +60,7 @@ jobs:
           mkdir -p site/Websites
           cp Tools/Websites/index.html docs/Tools/Websites/websites.json site/Websites/
           mkdir -p site/Prompts
-          cp AI/Prompts/index.html docs/AI/Prompts/prompts.json site/Prompts/
+          cp Tools/Prompts/index.html docs/Tools/Prompts/prompts.json site/Prompts/
           mkdir -p site/fck-mdr
           cp Tools/fck-mdr/index.html site/fck-mdr/
           mkdir -p site/ig-unfollowers

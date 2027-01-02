@@ -70,9 +70,9 @@ docs_dir: 'docs'
 # so they shouldn't become pages. Excluding the folder's *.md also stops a README there from
 # replacing that folder's index.html.
 exclude_docs: |
-  AI/Prompts/*.md
-  AI/Prompts/categories/
-  AI/Prompts/build.py
+  Tools/Prompts/*.md
+  Tools/Prompts/categories/
+  Tools/Prompts/build.py
   Tools/Websites/*.md
   Tools/Websites/build.py
   # OneNote and PowerPoint archives stay in the repo but aren't copied to the website

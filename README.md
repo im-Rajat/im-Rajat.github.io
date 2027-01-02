@@ -31,7 +31,6 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 🤖 [AI](AI/README.md)
 
 * **[Generative AI for Beginners](AI/Courses/Generative-AI-for-Beginners.md)**: Course notes on fundamentals, tools, and prompts.
-* **[Prompts](https://im-rajat.github.io/Prompts/)**: Searchable prompt library for work, learning, images and personal use.
 * **[Computer Vision](AI/Computer-Vision/README.md)**: Part of the Python repository.
 
 ## 🎯 [Interviews](Interviews/README.md)
@@ -55,6 +54,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 🛠️ [Tools](Tools/README.md)
 
 * **[Useful Websites](https://im-rajat.github.io/Websites/)**: Curated list of useful websites, tools, and extensions.
+* **[Prompt Library](https://im-rajat.github.io/Prompts/)**: Searchable prompt library for work, learning, images and personal use.
 * **[Resume Builder](https://im-rajat.github.io/Resume/)**: Free ATS-friendly resume builder with live preview and PDF export. Data stays in your browser.
 * **[fck-mdr (Split UPI Payments)](https://im-rajat.github.io/fck-mdr/)**: Accept UPI payments directly with ₹0 fees by splitting amounts over ₹2,000 to bypass MDR.
 * **[IG Unfollowers Checker](https://im-rajat.github.io/ig-unfollowers/)**: Compare Instagram followers and following locally in your browser. Zero login, zero uploads.

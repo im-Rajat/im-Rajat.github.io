@@ -42,7 +42,7 @@
 ### Movies, TV, Games & Social
 
 - Online Free Netflix    →    <https://netmirror.app/> | <https://net20.cc/>
-- Search these website names Google (Bcz these sites URLs keep changing with time) - Bollyflix, showbox media, desiremovies, moviebox, VegaMovies, MyFlixer, soap2day, YTS, Torrent, pvrplay.in, framextv.cc
+- Search these website names Google (Bcz these sites URLs keep changing with time) - Bollyflix, showbox media, desiremovies, moviebox, VegaMovies, MyFlixer, soap2day, YTS, Torrent, pvrplay, framextv
 - 90s TV Feeling    →    <https://www.myretrotvs.com/>
 - Live TV & movies    →    <https://gptrtv.site/>
 - HD Streamz: Android Application for Live TV, Sports
