@@ -5,7 +5,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 💻 [Programming](Programming/README.md)
 
 * **[C](Programming/C/README.md)**: Language basics, I/O, and pointers.
-* **[C++](Programming/CPP/README.md)**, **[Java](Programming/Java/README.md)**, **[Python](Programming/Python/README.md)**, **[SQL](Programming/SQL/README.md)**: Each lives in its own repository. Python also includes Django & Computer Vision.
+* **[C++](Programming/CPP/README.md)**, **[Java](Programming/Java.md)**, **[Python](Programming/Python.md)**, **[SQL](Programming/SQL.md)**: Each lives in its own repository. Python also includes Django & Computer Vision.
 
 ## 🏗️ [Software Design](Software-Design/README.md)
 
@@ -16,7 +16,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 🚀 [DevOps](DevOps/README.md)
 
 * **[Git & GitHub](DevOps/Git/README.md)**: Version control commands, workflows, and Pages setup.
-* **[GitHub Actions](DevOps/Github-Actions/README.md)**: Lives in its own repository.
+* **[GitHub Actions](DevOps/Github-Actions.md)**: Lives in its own repository.
 * **[Docker](DevOps/Docker/README.md)**: Containerization basics, commands, and images.
 * **[CI/CD & Jenkins](DevOps/CICD/README.md)**: Pipelines, Jenkins setup, and automation.
 
@@ -31,7 +31,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 🤖 [AI](AI/README.md)
 
 * **[Generative AI for Beginners](AI/Generative-AI-for-Beginners.md)**: Course notes on fundamentals, tools, and prompts.
-* **[Computer Vision](Programming/Python/README.md)**: Part of the Python repository.
+* **[Computer Vision](Programming/Python.md)**: Part of the Python repository.
 
 ## 🎯 [Interviews](Interviews/README.md)
 
