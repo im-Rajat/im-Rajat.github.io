@@ -1,7 +1,5 @@
 # Git
 
-Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOps/Git/html/git-notes.html)
-
 - Git is a version control system.
 - Git helps us to keep track of code changes.
 - Git is used to collaborate on code.
@@ -60,8 +58,6 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - We can download Git for free from the following website: https://www.git-scm.com/
 - To check git version:
     - `git --version`
-    - Output will look like 
-- To configure Git, you m
 - To configure Git, we must define some global variables: **user.name** and **user.email**. Both are required for you to make commits:
     - `git config --global user.name "<USER_NAME>"`
     - `git config --global user.email "<USER_EMAIL>"`
@@ -115,7 +111,7 @@ Interactive version: [Git & GitHub Notes](https://im-rajat.github.io/Notes/DevOp
 - To check status of the working tree:
     - `git status`
     - `git status --short` - to see the changes in a more compact way
-- To stage all ll files in the current directory to the Staging Environment:
+- To stage all files in the current directory to the Staging Environment:
     - `git add .` or
     - `git add --all`
     - The shorthand command for `git add --all` is `git add -A`

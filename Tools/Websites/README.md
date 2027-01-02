@@ -39,13 +39,28 @@
 
 ---
 
-### Movies | Live TV (Sports)
+### Movies, TV, Games & Social
 
 - Online Free Netflix    →    <https://netmirror.app/> | <https://net20.cc/>
 - Search these website names Google (Bcz these sites URLs keep changing with time) - Bollyflix, showbox media, desiremovies, moviebox, VegaMovies, MyFlixer, soap2day, YTS, Torrent, pvrplay.in, framextv.cc
 - 90s TV Feeling    →    <https://www.myretrotvs.com/>
+- Live TV & movies    →    <https://gptrtv.site/>
 - HD Streamz: Android Application for Live TV, Sports
 - SmartTubeNext: Adfree YouTube for Android TV    →    <https://github.com/yuliskov/SmartTubeNext#Installation>
+- Online Gaming    →    <https://poki.com>
+- Play vice city online    →    <https://quenq.com/>
+- Play online games    →    <https://bitrunlog.com/>
+- Online Cricket07    →    <https://cricket07.dhaiwat.com>
+- Play NFS Most wanted online    →    <https://nfsmwonline.com/>
+- Playtesting Mobile Games    →    <https://www.playtestcloud.com>
+- Download Old Games    →    <https://oldgamesdownload.com>
+- Download any game    →    <https://repack-games.com/>
+- Play games in browser directly    →    <https://ported2browser.com/>
+- Play GTA games online    →    <https://fiveplay.lol/>
+- PC games on your iPhone    →    <https://playport.dev/>
+- SocialBrandHub: Buy Follows, Likes, etc    →    <https://socialbrandhub.com>
+- Like4Like: Get Likes and Followers    →    <https://www.like4like.org>
+- Soc-Promotion: Free Likes    →    <https://soc-promotion.com/free-instagram-promotion>
 
 ---
 
@@ -68,7 +83,6 @@
 - Problem Solver    →    <https://www.wolframalpha.com>
 - Projects + Source code    →    <https://www.kashipara.com>
 - Get different projects    →    <https://nevonprojects.com>
-- OSINT4ALL: Curated masterboard and toolkit for Open Source Intelligence    →    <https://start.me/p/L1rEYQ/osint4all>
 - Simple Wikipedia    →    <https://simple.wikipedia.org/wiki/Main_Page>
 - Library    →    <https://libgen.li>
 - Create Simple Websites without coding    →    <https://carrd.co>
@@ -79,17 +93,22 @@
 
 ---
 
-### Softwares
+### Apps & Software
 
 - Useful tools    →    <https://im-rajat.github.io/Notes/Tools/>
 - Open Source Tools. No Signups. Right in our browser    →    <https://nosignups.net/>
 - Everything you need. Right in your browser.    →    <https://jellykit.site/>
-- FileCR: Download software/apps    →    <https://filecr.com>
-- Google index search: Provide Links    →    <https://lumpysoft.com>
+- OSINT4ALL: Curated masterboard and toolkit for Open Source Intelligence    →    <https://start.me/p/L1rEYQ/osint4all>
 - Find serial numbers    →    <https://smartserials.com>
 - Online File Converter    →    <https://cloudconvert.com>
 - Tools for PDF, Image, Video    →    <https://www.sejda.com> | <https://tools.pdf24.org/en/> | <https://tinywow.com>
 - Find public files in Google Drive    →    <https://www.dedigger.com>
+- Microsoft Powertoys: Add extra features in windows    →    <https://apps.microsoft.com/store/detail/microsoft-powertoys/XP89DCGQ3K6VLD>
+- Windows Sandbox: Run any application in isolation    →    `Turn on using windows features`
+- EspacioAPK: Mod APKs    →    <https://espacioapk.com>
+- Double Side Camera    →    <https://play.google.com/store/apps/details?id=com.bagestudio.doublesidecamera&hl=en_IN&gl=US>
+- TravelBoast    →    `Create distance travelling animated video`
+- Temporary Email Address    →    <https://dropmail.me/en> | <https://temp-mail.io/en>
 
 ---
 
@@ -107,6 +126,8 @@
 - Free photos & videos    →    <https://www.pexels.com/>
 - Free Medical Certificate    →    <https://medicalcertificategenerator.com/>
 - Transfer your Spotify playlists to YouTube Music    →    <https://wemor.vercel.app/>
+- Remove Image & Video Watermark    →    <https://remove.mosmo.in/>
+- Uizard: Edit Screenshot using AI    →    <https://uizard.io>
 
 ---
 
@@ -124,7 +145,6 @@
 - Adobe AI Voice enhancer    →    <https://podcast.adobe.com/enhance>
 - ChatDOC: Chat with Documents    →    <https://chatdoc.com>
 - Kodezi: AI for Programmers    →    <https://kodezi.com>
-- Uizard: Edit Screenshot using AI    →    <https://uizard.io>
 - Futurepedia: AI Tools    →    <https://www.futurepedia.io>
 - Search clips by quotes    →    <https://getyarn.io/>
 
@@ -145,47 +165,6 @@
 - Captcha Solver for Humans    →    <https://chrome.google.com/webstore/detail/buster-captcha-solver-for/mpbjkejclgfgadiemmefgebjfooflfhl>
 - GrowBot Automator for Instagram    →    <https://chrome.google.com/webstore/detail/growbot-automator-for-ins/abhcgokmndbiegmmbjffdlpihgdmeejf>
 - Notebook: Quick and Simple Notes    →    <https://chromewebstore.google.com/detail/notebook-quick-and-simple/nggbjicdihmpiacmeelgajdjjofmfchl>
-
----
-
-### Windows Applications
-
-- Microsoft Powertoys: Add extra features in windows    →    <https://apps.microsoft.com/store/detail/microsoft-powertoys/XP89DCGQ3K6VLD>
-- Windows Sandbox: Run any application in isolation    →    `Turn on using windows features`
-
----
-
-### Android/IOS Applications
-
-- EspacioAPK: Mod APKs    →    <https://espacioapk.com>
-- Double Side Camera    →    <https://play.google.com/store/apps/details?id=com.bagestudio.doublesidecamera&hl=en_IN&gl=US>
-- TravelBoast    →    `Create distance travelling animated video`
-- PC games on your iPhone    →    <https://playport.dev/>
-- Live TV & movies    →    <https://gptrtv.site/>
-
----
-
-### Games
-
-- Online Gaming    →    <https://poki.com>
-- Play vice city online    →    <https://quenq.com/>
-- Play online games    →    <https://bitrunlog.com/>
-- Online Cricket07    →    <https://cricket07.dhaiwat.com>
-- Play NFS Most wanted online    →    <https://nfsmwonline.com/>
-- Playtesting Mobile Games    →    <https://www.playtestcloud.com>
-- Download Old Games    →    <https://oldgamesdownload.com>
-- Download any game    →    <https://repack-games.com/>
-- Play games in browser directly    →    <https://ported2browser.com/>
-- Play GTA games online    →    <https://fiveplay.lol/>
-
----
-
-### Social Media
-
-- Temporary Email Address    →    <https://dropmail.me/en> | <https://temp-mail.io/en>
-- SocialBrandHub: Buy Follows, Likes, etc    →    <https://socialbrandhub.com>
-- Like4Like: Get Likes and Followers    →    <https://www.like4like.org>
-- Soc-Promotion: Free Likes    →    <https://soc-promotion.com/free-instagram-promotion>
 
 ---
 
