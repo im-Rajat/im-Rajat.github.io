@@ -9,7 +9,7 @@ Interview prep. Questions and explainers live with their topic notes; this page 
 - **[Computer Networks](../Systems/Computer-Networks/README.md)**: TCP vs UDP, typing google.com, DNS, IP vs MAC, HTTP(S), IPv4 vs IPv6, subnetting.
 - **[DBMS](../Systems/DBMS/README.md)**: ACID, scaling, normalization, indexing, locking, concurrency control.
     - **[SQL Interview Questions](https://im-rajat.github.io/SQL/900-Interview-Questions/)**
-- **[C](../Programming/C/README.md)** and **[C++](../Programming/CPP/README.md)**: Memory layout, storage classes, access specifiers, array indexing.
+- **[C](../Programming/C/README.md)** and **[C++](../Programming/CPP.md)**: Memory layout, storage classes, access specifiers, array indexing.
 
 ## Coding
 
