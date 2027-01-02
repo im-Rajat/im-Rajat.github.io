@@ -1,3 +1,7 @@
+---
+title: Generative AI for Beginners
+---
+
 # [Generative AI for Beginners: Fundamentals, Tools & Prompts](https://udemy.com/course/generative-ai-for-beginners-fundamentals-tools-prompts/)
 
 **Creates New Content:** Generative AI is a type of artificial intelligence designed to make entirely new things.
