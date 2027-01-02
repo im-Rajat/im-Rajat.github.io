@@ -5,7 +5,7 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 ## 💻 [Programming](Programming/README.md)
 
 * **[C](Programming/C/README.md)**: Language basics, I/O, and pointers.
-* **[C++](Programming/CPP/README.md)**, **[Java](Programming/Java/README.md)**, **[Python](Programming/Python/README.md)**, **[Django](Programming/Django/README.md)**, **[SQL](Programming/SQL/README.md)**: Each lives in its own repository. Django is part of the Python repository.
+* **[C++](Programming/CPP/README.md)**, **[Java](Programming/Java/README.md)**, **[Python](Programming/Python/README.md)**, **[SQL](Programming/SQL/README.md)**: Each lives in its own repository. Python also includes Django & Computer Vision.
 
 ## 🏗️ [Software Design](Software-Design/README.md)
 
@@ -30,8 +30,8 @@ Welcome to my personal notes repository. Browse the site at **<https://im-rajat.
 
 ## 🤖 [AI](AI/README.md)
 
-* **[Generative AI for Beginners](AI/Courses/Generative-AI-for-Beginners.md)**: Course notes on fundamentals, tools, and prompts.
-* **[Computer Vision](AI/Computer-Vision/README.md)**: Part of the Python repository.
+* **[Generative AI for Beginners](AI/Generative-AI-for-Beginners.md)**: Course notes on fundamentals, tools, and prompts.
+* **[Computer Vision](Programming/Python/README.md)**: Part of the Python repository.
 
 ## 🎯 [Interviews](Interviews/README.md)
 
